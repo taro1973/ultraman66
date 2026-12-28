@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta name="game-version" content="0.6.1-2d">
+<meta name="game-version" content="0.7.0-2d">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a2333'/%3E%3Cpath fill='%23f5ce82' d='M32 3Q36 29 60 32Q36 35 32 61Q28 35 4 32Q28 29 32 3Z'/%3E%3C/svg%3E">
 <title>몬스터 리벨리온 2D · 가마턱과 잉걸의 우산</title>
@@ -886,9 +886,76 @@ body.high .kiln.jam-side.field-mode .jam-paper>*:not(.rain-deck){background:#080
 .kiln.wings.jam-side.field-mode .jam-paper{background:none;box-shadow:none}
 body.high .kiln.wings .jam-paper{background-color:#051828;background-image:none;border-color:#ffe5a7}
 body.high .kiln.wings.jam-side.field-mode .jam-paper{background:none}
+
+/* One extra journey next to the field guide. Preserve full-height buttons on a small phone. */
+.post-row,.post-next{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.painted .chapters .post-row button,.jamip .post-next button{display:flex;align-items:center;justify-content:center;gap:5px;color:#ffefd2;font-weight:700;min-height:52px;line-height:1.28;padding:3px 5px;position:relative;letter-spacing:0;font-size:14px;border:1px solid #eea66b;border-radius:4px 14px;background:linear-gradient(122deg,#651e34,#43234c)}
+.painted .chapters .post-row .folio-entry{background:linear-gradient(125deg,#103942,#144451);border-color:#9ed8c2}
+.post-row small{display:block;color:#ffe591;margin:0;font-size:12px}
+.painted .chapters .post-row button .ink-icon{position:static;transform:none;width:37px;height:37px;flex:none}
+.jamip .post-next{margin:7px 0}
+.jamip.kiln .post-next .next-rain{margin:0;width:auto}
+.jamip .post-next .ink-icon{width:30px;height:30px}
+.post-row button:focus-visible,.post-row button:hover,.post-next button:focus-visible,.post-next button:hover{filter:brightness(1.27)}
+.jamip.kiln.office{--salt:#ffeb9f;--rim:#efba85;background:linear-gradient(#100e269e,transparent 26%,transparent 50%,#120928bb)}
+.kiln.office .jam-paper{background:linear-gradient(135deg,#30192ffc,#20172efa 70%,#162645);border-color:#efb26ada;box-shadow:0 12px 44px #080b21a4,inset 0 0 0 4px #130e29,inset 0 0 0 5px #e8b17752}
+.office .jam-paper .jam-voice,.office .jam-hint{color:#ffda8c}
+.office .jam-nav strong{color:#fff0bb}
+.kiln.office .jam-buttons button:not(.primary,.gold,.target){background:linear-gradient(155deg,#463052,#262043);border-color:#e9b8ab96}
+.office .jam-buttons button:not(.primary,.target) small{color:#ffeac2}
+.office.p-action .jam-paper{max-width:754px;padding:10px 18px 15px}
+.office .post-pair,.post-vitals,.post-beats{padding:5px 8px;display:flex;align-items:center;justify-content:space-evenly;gap:5px;background:#160e22da;font-weight:700;font-size:clamp(14px,1.3vw,19px);text-align:center;line-height:1.36;border-radius:6px 16px}
+.post-pair>span{padding:5px 9px;flex:1;border:1px solid transparent}
+.post-pair .current{border-color:currentColor;border-radius:5px;background:#fda6501b}
+.office .s0,.office .post-crew .s0:not(.target) small{color:#90faf1}
+.office .s1,.office .post-crew .s1:not(.target) small{color:#ffbd91}
+.office .s2,.office .post-crew .s2:not(.target) small{color:#ffe668}
+.office .post-crew .target,.office .post-pulse.gold{background:#ffdf83;color:#201231;border-color:#fffbd8;box-shadow:0 0 10px #ffc17380}
+.office .post-crew .target small{color:#402618}
+.office .post-crew .target:before{content:'◆';margin-right:2px}
+.post-vitals{position:absolute;top:calc(max(env(safe-area-inset-top),2.2vh) + clamp(55px,4.3vw,74px));left:50%;width:min(706px,94vw);transform:translateX(-50%);border:1px solid #ffce7b82;text-shadow:0 2px 3px #140e21;box-shadow:0 2px 12px #190e2f6e}
+.post-vitals b:first-child{color:#a0f9ea}.post-vitals b:last-child{color:#ffde84}
+.jam-side .post-vitals{left:29%;width:53%}
+.kiln.office .post-help{padding:5px 9px;min-height:40px;font-size:14px;color:#fff2be}
+.post-beats{display:block;margin-top:5px;color:#feeacb}
+.post-beats span{display:inline-block;min-width:136px;color:#91fff0}
+.office.p-action .jam-voice{font-size:15px;line-height:1.27}
+.office.p-action .jam-voice .ink-icon{width:29px;height:30px}
+.office.p-action .jam-paper p{font-size:clamp(14px,1.3vw,18px);line-height:1.36;margin:0}
+.office .post-crew{gap:6px;margin-top:8px}
+.office .post-crew button{min-height:53px;gap:5px}
+.office .post-crew .post-pulse,.office .post-crew .post-pulse:disabled{min-height:64px;font-size:19px;opacity:1}
+.office.p-share .jam-buttons,.office .post-crew.n4{grid-template-columns:repeat(3,minmax(0,1fr))}
+.office .post-crew.n4>button:last-child{grid-column:1/-1;min-height:44px;padding:3px}
+.office .post-crew.n4>button:last-child small{display:inline;margin-left:9px}
+.office .jam-buttons .ink-icon{max-width:40px;max-height:40px}
+.office.p-action .jam-buttons .ink-icon{max-width:32px;max-height:32px}
+body.high .kiln.office .jam-paper{background:#110d1e;border-color:#ffe893}
+body.high .office .post-pair .current{outline:2px solid #fff}
+@media(max-width:760px),(max-height:560px){
+ .office.p-action .jam-paper{padding:8px 10px 10px;max-height:49vh;max-height:49dvh}
+ .office.jam-side.p-action .jam-paper{max-height:100%}
+ .office.p-action .post-pair,.post-vitals,.post-beats{font-size:13px;gap:3px;padding:3px 5px}
+ .office.p-action .post-pair .stamp{padding:5px 2px}
+ .office .post-crew button,.office .jam-buttons button{padding:6px 3px;gap:2px;min-height:48px;font-size:14px;letter-spacing:-.01em}
+ .office .post-crew button small{font-size:12px}
+ .office .post-crew{gap:4px;margin-top:6px}
+ .office.p-action .jam-voice{font-size:14px;margin:3px 0}
+ .office .jam-buttons .ink-icon,.office.p-action .jam-buttons kbd,.office .post-help kbd{display:none}
+ .kiln.office .post-help{min-height:41px;padding:3px 7px;font-size:12px}
+ .office.jam-side .jam-nav{right:42%}
+ .jamip .post-next button,.painted .chapters .post-row button{font-size:13px;padding:4px 3px;word-break:keep-all}
+}
+@media(max-width:368px),(max-height:520px){
+ .jamip .post-next button .ink-icon,.office.p-action .jam-voice .ink-icon{display:none}
+ .office .post-crew .target:before{display:none}
+ .office .post-pair .stamp{font-size:12px}
+ .office.p-action .jam-paper p,.office.p-action .jam-voice{font-size:13px}
+ .painted .chapters .post-row button .ink-icon{max-width:29px}
+}
 </style></head><body>
 <div aria-hidden="true" id="ink-plates"></div>
-<canvas aria-label="물비늘 초원 2D"></canvas><div id="hud" hidden></div><div id="touch" hidden></div><div id="panes"><div class="shade" role="status"><div style="text-align:center"><h2>몬스터 리벨리온</h2><p>여울마을 · 잠잎 숲 · 가마턱 · 잉걸의 비행　0.6.1-2d</p><p>여정 수첩을 펼치고 있습니다.</p><noscript>이 게임은 자바스크립트를 사용하는 브라우저에서 열어 주세요.</noscript></div></div></div>
+<canvas aria-label="물비늘 초원 2D"></canvas><div id="hud" hidden></div><div id="touch" hidden></div><div id="panes"><div class="shade" role="status"><div style="text-align:center"><h2>몬스터 리벨리온</h2><p>여울마을 · 잠잎 숲 · 가마턱 · 잉걸의 비행　0.7.0-2d</p><p>여정 수첩을 펼치고 있습니다.</p><noscript>이 게임은 자바스크립트를 사용하는 브라우저에서 열어 주세요.</noscript></div></div></div>
 <script>
 (()=>{
 'use strict';
@@ -1165,7 +1232,7 @@ const TXT = {
 
 ;
 // Public-facing text and game data. IDs remain stable across saves.
-const TITLE = 'Monster Re:Vellion', VERSION = '0.6.1-2d'
+const TITLE = 'Monster Re:Vellion', VERSION = '0.7.0-2d'
 const BOOK = {
   bellflower:{name:'물종꽃',tip:'수문이 열린 뒤 동쪽 물가에 피는 꽃. 고인 물이 마르기 전에 빈 잔을 받친다.'},
   tea:{name:'돌림차',tip:'이솔과 처음 마신 후에는 합동기 사용 시 온의 체력을 6 회복한다.'},
@@ -1523,7 +1590,7 @@ const Growth={
   if(s.plot){
    if(s.clock<s.plot.ready)return this.note(TXT.growth36)
    let plan=this.gardenPlan(),item=plan.item,n=plan.total
-   const plum=!this.practice&&seesShelter(this)&&s.roster[s.pet]?.kind==='cinder';this.give(item,n);if(plum)this.give('plum',1);s.plot=null;this.note(TXT.growth37+BOOK[item].name+' +'+n+(plum?' · 벌꿀매실 +1':''),'get')
+   const apple=!this.practice&&postKnown(this)&&s.roster[s.pet]?.kind==='hearth',plum=!this.practice&&seesShelter(this)&&s.roster[s.pet]?.kind==='cinder';this.give(item,n);if(plum)this.give('plum',1);if(apple)this.give('apple',1);s.plot=null;this.note(TXT.growth37+BOOK[item].name+' +'+n+(plum?' · 벌꿀매실 +1':apple?' · 첫눈사과 +1':''),'get')
   }else{
    if(!r||!this.count(k))return this.note(TXT.growth38)
    this.give(k,-1);const heat=!this.practice&&s.roster[s.pet]?.kind==='cinder';s.plot={kind:k,ready:s.clock+max(1,r.delay-(heat?10:0))}
@@ -2076,6 +2143,10 @@ class Soundscape {
         if(last)this.voice(t+.11,370,55,.41,.188,'noise',.015,-.14)
         break
       }
+      case 'postLong':
+        v(273,143,.45,.15,'triangle',.014)
+        this.bell(t+.022,391.995,.115,.18)
+        break
       case 'settle':
         v(108,43,.23,.174,'triangle',.011)
         this.voice(t+.024,391,92,.25,.142,'noise',.009,.07)
@@ -2162,6 +2233,7 @@ class Soundscape {
     if(['fern','hearth','bough','stove'].includes(this.mode))return playJamip(this,t,step)
     if(['smoke','copper','shower'].includes(this.mode))return playKiln(this,t,step)
     if(['eaves','raft'].includes(this.mode))return playWing(this,t,step)
+    if(['redbox','seals','lasttrain'].includes(this.mode))return playStationTheme(this,t,step)
     const fight = this.mode === 'battle' || this.mode === 'boss'
     const boss = this.mode === 'boss', bar = Math.floor(step / 6), i = step % 6
     const base = [0, -2, -5, -7, 0, 3, -5, -2][bar]
@@ -2197,7 +2269,7 @@ class Soundscape {
     const t = this.ctx.currentTime
     if (this.next < t) this.next = t + .006
     if (this.next > t + .09) return
-    const beat = mode==='eaves'?.311:mode==='raft'?.176:mode==='smoke'?.228:mode==='copper'?.149:mode==='shower'?.367:mode==='hearth'?.365:mode==='bough'?.186:mode==='stove'?.16:mode==='fern'?.276:mode === 'boss' ? .16 : mode === 'battle' ? .1875 : .305
+    const beat = mode==='redbox'?.316:mode==='seals'?.155:mode==='lasttrain'?.409:mode==='eaves'?.311:mode==='raft'?.176:mode==='smoke'?.228:mode==='copper'?.149:mode==='shower'?.367:mode==='hearth'?.365:mode==='bough'?.186:mode==='stove'?.16:mode==='fern'?.276:mode === 'boss' ? .16 : mode === 'battle' ? .1875 : .305
     this.beat(this.next, this.step)
     this.step = (this.step + 1) % 48
     this.next += beat
@@ -2298,7 +2370,7 @@ function brushes(ctx){
   let c=cache.get(key)
   if(!c||c.width!==w||c.height!==h){
    if(key.startsWith('table-'))for(let k of cache.keys())if(k.startsWith('table-'))cache.delete(k)
-   if(key.startsWith('story-'))for(let k of cache.keys())if(k.startsWith('story-'))cache.delete(k)
+   if(key.startsWith('story-'))for(let k of cache.keys())if(k.startsWith('story-')||k.startsWith('snow-'))cache.delete(k)
    if(key.startsWith('canal-'))for(let k of cache.keys())if(k.startsWith('canal-'))cache.delete(k)
    if(key.startsWith('field'))for(let k of cache.keys())if(k.startsWith('field'))cache.delete(k)
    c=owner.createElement('canvas');c.width=w;c.height=h
@@ -2327,6 +2399,8 @@ function artVector(draw,identity='motion'+(++inkID)){
  return (defs?'<defs>'+defs+'</defs>':'')+'<g stroke-linejoin="round" stroke-linecap="round">'+s+'</g>'
 }
 function portraitArt(d,key){
+ if(key==='owl')return d.G(55,93,0,.37,.37,()=>postOwl(d,{t:.53,unfold:.24,safe:.5}))
+ if(['ticket','apple','starpie','parcel'].includes(key))return d.G(50,51,0,1,1,()=>postParcel(d,{t:.4,open:1,kind:key==='starpie'?'pie':key==='parcel'?'crate':key}))
  if(key==='doro')return d.G(44,77,0,.574,.574,()=>shelterCrab(d,{t:1.3,joy:1,repair:.27}))
  if(key==='plumtea')return d.G(50,55,0,.946,.946,()=>wingGift(d,{kind:4,t:1.66,open:1}))
  if(key==='umbrella')return d.G(50,51,0,.69,.69,()=>wingGift(d,{kind:0,t:.73,open:1}))
@@ -2342,7 +2416,7 @@ function portraitArt(d,key){
  else if(SPECIES[key])d.G(50,85,0,.674,.674,()=>creatureArt(d,key,{t:.38,segments:3}))
  else itemArt(d,key)
 }
-function pictureIds(){return [...Object.keys(BOOK),'blade','blade2','suit','rune','egg','on','isol','bio','doram','receipt','boot','board','ryu','umbrella','address',...Object.keys(SPECIES)]}
+function pictureIds(){return [...Object.keys(BOOK),'blade','blade2','suit','rune','egg','on','isol','bio','doram','receipt','boot','board','ryu','umbrella','address','ticket','parcel',...Object.keys(SPECIES)]}
 function inkLibrary(){
  return '<svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>'+pictureIds().map(key=>'<symbol id="art-'+key+'" viewBox="0 0 100 100">'+artVector(d=>portraitArt(d,key),'plate-'+key)+'</symbol>').join('')+'</defs></svg>'
 }
@@ -3877,8 +3951,8 @@ function drawField(d,scene){
 const FOLIO={
  title:'그림 도감',cover:'여울마을 이야기',demo:'그림 도감 · 요리와 장비',
  tabs:['요리','장비','재료','동행'],
- pages:[['broth','grill','soup','tea','tonic','sunrice','leafrice','plumtea'],['blade','blade2','suit','rune'],['seed','leaf','ore','fish','meat','hide','horn','pearl','wool','bellflower','egg','board','receipt','boot','plum','umbrella','address'],['on','isol','mote','ram','lord','hearth','bio','doram','ryu','cinder','doro']],
- notes:{umbrella:['잠잎 우산','비오가 잠잎 셋을 붙여 우산을 꿰맸다. 가루귀와 누룽 모양이 날개를 덮어 준다.'],address:['첫 주소표','발신인 칸에 작은 집게 자국이 있다. 가마턱에서 받은 첫 편지.'],ryu:['류안','한철미를 만든 재배 기술자. 씨앗을 하나씩 셀 때마다 손가락이 입을 먹여 살린 수를 기억한다.'],bio:['비오','잠잎 숲의 견습 우편배달부. 오래된 우편 가방보다 달리는 솥잔등을 더 잘 다룬다.'],doram:['도람','숲의 이동 식당을 맡은 요리사. 그릇을 두 번 두드리고 밥을 낸다.'],receipt:['구휼원 영수증','그을린 작은 글씨가 남은 영수증.'],boot:['노란 장화','크기가 다른 두 짝의 장화. 안쪽에는 새 발자국이 있다.'],board:['키 눈금','글을 배우기 전에는 새 그림을 그렸다.'],egg:['점박이 알','서쪽 둥지의 알을 구조하세요. 볕씨로 데우거나 야영한 뒤 부화실에서 만날 수 있어요.'],on:['온','여울마을의 견습 요리사. 볕날 도끼를 들고 오래된 물길을 찾아 나선다.'],isol:['이솔','숨풀로 부상자를 보살핀다. 물종꽃의 첫 잔에는 동생과의 추억이 담겨 있다.']},
+ pages:[['broth','grill','soup','tea','tonic','sunrice','leafrice','plumtea','starpie'],['blade','blade2','suit','rune'],['seed','leaf','ore','fish','meat','hide','horn','pearl','wool','bellflower','egg','board','receipt','boot','plum','umbrella','address','apple','ticket','parcel'],['on','isol','mote','ram','lord','hearth','bio','doram','ryu','cinder','doro','owl']],
+ notes:{ticket:['첫눈역 승차권','한 사람과 옆자리 하나. 겨울이 오면 좌석 번호가 떠오른다.'],parcel:['일곱 개의 사과','밀랍 자국이 있는 상자다. 모서리에서 깃털이 나왔다.'],umbrella:['잠잎 우산','비오가 잠잎 셋을 붙여 우산을 꿰맸다. 가루귀와 누룽 모양이 날개를 덮어 준다.'],address:['첫 주소표','발신인 칸에 작은 집게 자국이 있다. 가마턱에서 받은 첫 편지.'],ryu:['류안','한철미를 만든 재배 기술자. 씨앗을 하나씩 셀 때마다 손가락이 입을 먹여 살린 수를 기억한다.'],bio:['비오','잠잎 숲의 견습 우편배달부. 오래된 우편 가방보다 달리는 솥잔등을 더 잘 다룬다.'],doram:['도람','숲의 이동 식당을 맡은 요리사. 그릇을 두 번 두드리고 밥을 낸다.'],receipt:['구휼원 영수증','그을린 작은 글씨가 남은 영수증.'],boot:['노란 장화','크기가 다른 두 짝의 장화. 안쪽에는 새 발자국이 있다.'],board:['키 눈금','글을 배우기 전에는 새 그림을 그렸다.'],egg:['점박이 알','서쪽 둥지의 알을 구조하세요. 볕씨로 데우거나 야영한 뒤 부화실에서 만날 수 있어요.'],on:['온','여울마을의 견습 요리사. 볕날 도끼를 들고 오래된 물길을 찾아 나선다.'],isol:['이솔','숨풀로 부상자를 보살핀다. 물종꽃의 첫 잔에는 동생과의 추억이 담겨 있다.']},
  guide:'화덕 체험은 여정에 저장되지 않습니다.',
  craft:'제작 체험',cook:'조리 체험',taste:'맛보기',again:'다시 체험',needs:'재료',ready:'완성',wear:'착용',more:'이 재료로 만들 수 있어요',
  perm:'영구',time:'95초',blade2:'볕날 도끼 · 뿔 보강',gear:'장착 중',short:'부족',stock:'보유',unarmed:'여행 도끼',herb:'마셔 보기'
@@ -3890,7 +3964,7 @@ function illustratedTitle(g,opt){
  const has=!!g.read()
  return '<div class="title painted"><div><div class="identity">'+crest()+'<h1><small>Monster</small><span>Re:Vellion</span></h1><h3>몬스터 리벨리온</h3><div class="story-hook">'+MAIL_TEXT.subtitle+'</div></div><div class="chapters">'+
  (has?btn('load',UI.continue,'primary'):'')+btn('new',UI.restart+' · '+MAIL_TEXT.heading,has?'':'primary')+
- forestTitleButton(g)+wingButtons(g)+btn('album',picture('broth')+'<span>'+FOLIO.demo+'</span>','folio-entry')+
+ forestTitleButton(g)+wingButtons(g)+'<div class="post-row">'+postTitle(g)+btn('album',picture('broth')+'<span>'+FOLIO.demo+'</span>','folio-entry')+'</div>'+
  '<div class="row title-labs">'+btn('impact',picture('blade2')+'<span>타격 연습</span>','drill-start')+btn('drill',picture('lord')+'<span>보스 연습</span>','drill-start')+btn('ferry',picture('mote')+'<span>'+DELIVERY.lesson+'</span>','drill-start')+'</div>'+
  '<div class="row">'+btn('guide',UI.help)+btn('sound',TXT.ui03+optLabel(opt.sound))+'</div></div><small class="imprint">'+UI.chapter+'　/　'+VERSION+'</small></div></div>'
 }
@@ -9200,6 +9274,7 @@ function validParcel(r){
 function validForest(s){
  validCinder(s)
  wingCheck(s)
+ validOwl(s)
  if(s.grove===undefined){
   if(s.roster.some(a=>a.kind==='hearth')||s.eggs.some(a=>a.kind==='hearth'))throw Error('unknown calf')
   return
@@ -9223,14 +9298,14 @@ function readForest(storage,slot=FOREST_SLOT,validateNote=validParcel,blank=blan
 function woodRecord(g){
  const w=g.wood,r=w.base
  if(w.guest){
-  const slot=w.wingOnly?WING_SLOT:w.directRain?RAIN_SLOT:FOREST_SLOT
+  const slot=w.postOnly?POST_SLOT:w.wingOnly?WING_SLOT:w.directRain?RAIN_SLOT:FOREST_SLOT
   if(w.blocked)return false
   try{
    const db=g.storage
    if((db.getItem(slot)??null)!==w.a||(db.getItem(slot+'.prev')??null)!==w.b){
     w.notice='다른 창에 새 기록이 있어 이번 창에서는 저장을 멈췄습니다.';w.blocked=true;return false
    }
-   const data=JSON.stringify(w.wingOnly?wingValidate(r):w.directRain?validKiln(r):validParcel(r))
+   const data=JSON.stringify(w.postOnly?validPost(r):w.wingOnly?wingValidate(r):w.directRain?validKiln(r):validParcel(r))
    if(w.a!==data){
     if(!w.recovered&&w.a){db.setItem(slot+'.prev',w.a);w.b=w.a}
     db.setItem(slot,data);w.a=data;w.recovered=false
@@ -9296,17 +9371,24 @@ function forestReturn(g){
  forestPage(g,'home','',false)
 }
 function forestPet(g){return g.s.roster.find(a=>a.kind==='hearth')}
-function forestMeal(g,k){return g.plateDemo||(k==='plumtea'?seesShelter(g):!FOREST_FOOD.includes(k)||!!g.s.grove?.end)}
+function forestMeal(g,k){return g.plateDemo||(k==='starpie'?postKnown(g):k==='plumtea'?seesShelter(g):!FOREST_FOOD.includes(k)||!!g.s.grove?.end)}
 function installGrove(){
  const p=Session.prototype,petName=p.petName,make=p.make,assist=p.assist,roll=p.roll,objective=p.objective,goal=p.goal
  p.petName=function(a){return a?.kind==='hearth'?'누룽':petName.call(this,a)}
  p.make=function(k){if(forestMeal(this,k))return make.call(this,k)}
  p.objective=function(){
   if(!this.practice&&this.s.letter?.home&&!this.s.grove?.end)return ['우리 집을 잡아 주세요','화덕의 야영 탭에서 잠잎 숲으로 떠나세요.','camp']
+  if(!this.practice&&this.s.grove?.page==='home'){
+   const book=this.s.grove.kiln
+   if(book?.step!=='home')return [KILN_TITLE,'야영 탭에서 가마턱으로 가세요.','camp']
+   if(book.post?.page!=='platform')return [POST_TITLE,'야영 탭에서 0번 창구의 소포를 살피세요.','camp']
+   if(book.wing?.page!=='porch')return [WING_TITLE,'야영 탭에서 잉걸과 수로를 날아 보세요.','camp']
+  }
   return objective.call(this)
  }
  p.goal=function(){
   if(!this.practice&&this.s.letter?.home&&!this.s.grove?.end)return CAMP
+  if(!this.practice&&this.s.grove?.page==='home'&&(this.s.grove.kiln?.post?.page!=='platform'||this.s.grove.kiln?.wing?.page!=='porch'))return CAMP
   return goal.call(this)
  }
  p.roll=function(){
@@ -9538,6 +9620,15 @@ function forestKey(g,code){
  return n>=0?forestChoices(g)[n]?.[0]:null
 }
 function forestInput(g,opt,id){
+ if(['campKiln','campWing','campStation'].includes(id)){
+  const r=g.s.grove
+  if(g.screen==='menu'&&g.tab===0&&r?.page==='home'&&(id==='campKiln'||r.kiln?.step==='home')){
+   forestEnter(g,false)
+   if(g.screen==='forest'&&!g.wood.guest){rainEnter(g);if(id==='campWing')wingStart(g);else if(id==='campStation')postStart(g)}
+  }
+  return true
+ }
+ if(id==='station'&&g.screen==='title'){postStart(g,true);return true}
  if(id==='wings'&&g.screen==='title'){wingStart(g,true);return true}
  if(id==='rain'&&g.screen==='title'){rainEnter(g,true);return true}
  if(activeKiln(g))return kilnAction(g,opt,id)
@@ -10021,6 +10112,15 @@ function forestTitleButton(g){
  const tag=r.end?'배달 수첩':r.page==='ask'?'바로 시작':'이어서'
  return btn('forest',picture('hearth')+'<span>2장　'+FOREST_TITLE+'</span><small>'+tag+'</small>','fern-entry')
 }
+function campWays(r){
+ if(r?.page!=='home')return ''
+ const b=r.kiln
+ const first=btn('campKiln',b?.step==='home'?'가마턱 일지':b?'3장 계속':'3장 가마턱으로','slim')
+ if(b?.step!=='home')return first
+ const next=btn('campWing',b.wing?.page==='porch'?'수로 편지함':b.wing?'비행 계속':'잉걸 비행','slim')
+ const post=btn('campStation',b.post?.page==='platform'?'첫눈역행':b.post?'소포 계속':'0번 창구','slim')
+ return first+post+next
+}
 function forestCard(g,home){
  const s=g.s,r=s.grove
  if(!s.letter?.home)return ''
@@ -10029,6 +10129,7 @@ function forestCard(g,home){
    (s.spoon?'어머니의 숟가락에 그려진 지도. ':'골안개에서 온 두 번째 주소. ')+'비가 오면 나무가 집을 옮기는 숲으로 가자.'
  return '<div class="delivery grove-card">'+picture('hearth')+'<div><b>'+name+'</b><p>'+tip+'</p></div><div class="row">'+
  (home?btn('jamip',r?.end?'숲으로 돌아가기':r?'의뢰 계속':'잠잎 숲으로','primary'):btn('return',TXT.touchHome))+
+ (home?campWays(r):'')+
  (home&&forestReceipt(g)?btn('jamReceipt','완주한 2장 가져오기'):'')+
  (r?.end?btn('tab:2','새 조리법')+(forestPet(g)?btn('tab:3','누룽 만나기'):''):'')+'</div></div>'
 }
@@ -13214,7 +13315,8 @@ function newKiln(){
 }
 function validKiln(r){
  const n=RAIN_STEPS.indexOf(r?.step),from=x=>n>=RAIN_STEPS.indexOf(x)
- if(!r||typeof r!=='object'||Array.isArray(r)||r.v!==1||n<0||Object.keys(r).length!==14+ +(r.wing!==undefined))throw Error('bad rain ledger')
+ if(!r||typeof r!=='object'||Array.isArray(r)||r.v!==1||n<0||Object.keys(r).length!==14+ +(r.wing!==undefined)+ +(r.post!==undefined))throw Error('bad rain ledger')
+ if(r.post!==undefined&&(r.step!=='home'||!validPost(r.post)||r.post.page==='box'))throw Error('early parcel')
  if(r.wing!==undefined&&(r.step!=='home'||!wingValidate(r.wing)||r.wing.page==='parcel'))throw Error('early shelter receipt')
  const caps={lead:2,x:1840,pal:1,sites:3,first:2,finds:7,flow:3,medal:3,oath:2,seen:7,best:3,help:1}
  for(let k in caps)if(!Number.isInteger(r[k])||r[k]<0||r[k]>caps[k])throw Error('bad rain '+k)
@@ -13236,6 +13338,7 @@ function rainGift(g,r){
  const s=g.s
  if(!r?.oath||s.roster.some(a=>a.kind==='cinder'))return
  wingGrant(g,r.wing)
+ postGrant(g,r.post)
  s.known.cinder=true
  const a=g.addPet('cinder',g.rand(),[r.flow-1,r.first-1,r.oath-1])
  a.heart=2;a.meals=1;a.path=r.first===2?-1:1
@@ -13601,6 +13704,7 @@ function kilnFightStep(g,k,f,dt){
 function rainStep(g,dt){
  const k=activeKiln(g)
  if(!k||g.wood.paused||!(dt>0))return false
+ if(k.post)return postTick(g,dt)
  if(k.wing)return wingStep(g,dt)
  const before=kilnHUDKey(g)
  if(k.life>0){k.life=max(0,k.life-dt);if(!k.life)k.note=''}
@@ -13910,6 +14014,7 @@ function kilnFight(d,g,actor,quiet){
 
 ;
 function kilnView(d,scene){
+ if(postActive(scene.g))return postView(d,scene)
  if(activeWing(scene.g))return wingView(d,scene)
  const {g,w,h,side,quiet}=scene,k=g.wood.kiln,r=k.r
  const f=k.fight,a=k.walk,play=!!(a||f),t=k.t
@@ -14178,7 +14283,9 @@ function rainHold(g,key,act,down=true){
 }
 function kilnKeyboard(g,code){
  const k=activeKiln(g)
+ if(k.post)return postKey(g,code)
  if(k.wing)return wingKey(g,code)
+ if(code==='KeyP'&&k.r.step==='home'&&!k.log&&!k.again&&!g.wood.paused)return 'kiln:post'
  if(code==='KeyR'&&k.r.step==='home'&&!k.log&&!k.again&&!g.wood.paused)return 'kiln:tunnel'
  if(code==='Escape')return 'kiln:pause'
  if(rainLive(g)){
@@ -14218,7 +14325,9 @@ function kilnHUDKey(g){
 }
 function kilnAction(g,opt,id){
  const k=activeKiln(g),w=g.wood,r=k.r
+ if(k.post)return postAction(g,opt,id)
  if(k.wing)return wingAction(g,opt,id)
+ if(id==='kiln:post'){postStart(g);return true}
  if(id==='kiln:tunnel'){wingStart(g,false);return true}
  if(['sound','shake','fps','high'].includes(id)){click(g,opt,id);return true}
  if(id==='kiln:pause'||id==='kiln:resume'){
@@ -14272,6 +14381,7 @@ function rainTitle(g){
  return btn('rain',picture('cinder')+'<span>3장　'+KILN_TITLE+'</span><small>'+(r.step==='home'?'빗물 일지':r.step==='note'?'바로 시작':'이어서')+'</small>','fern-entry volcano')
 }
 function rainPanel(g,opt){
+ if(postActive(g))return postPanel(g,opt)
  if(activeWing(g))return wingPanel(g,opt)
  const w=g.wood,k=w.kiln,r=k.r,a=k.walk,f=k.fight,play=rainLive(g)
  const [who,text,key]=kilnCaption(g),pal=r.pal?'누룽':forestName(g)
@@ -14298,7 +14408,7 @@ function rainPanel(g,opt){
   title=KILN_UPSHOT[r.flow]
   hint=w.directRain?'2장 완주 뒤 가마턱에서 이 기록을 가져올 수 있다.':w.guest?'여울마을 여정에 이으면 잉걸도 합류한다.':reward
   extra='<div class="forest-badges"><span>갈래 '+forestCount(k.book.seen)+'/3</span><span>징수종 '+('★'.repeat(k.book.best)+'☆'.repeat(3-k.book.best))+'</span></div>'
-  if(!k.again)extra+=btn('kiln:tunnel',(opt.touch?'':'<kbd>R</kbd>')+picture('umbrella')+'잉걸로 날기　·　'+(r.wing?'수로 이어가기':'우산 한 칸'),'next-rain')
+  if(!k.again)extra+='<div class="post-next">'+btn('kiln:tunnel',(opt.touch?'':'<kbd>R</kbd>')+picture('umbrella')+'잉걸로 날기　·　'+(r.wing?'수로 이어가기':'우산 한 칸'),'next-rain')+btn('kiln:post',(opt.touch?'':'<kbd>P</kbd>')+picture('apple')+'0번 창구　·　'+(r.post?'이어서':POST_TITLE),'next-post')+'</div>'
  }else if(r.step==='due')hint=KILN_TOOL[r.flow]
  else if(r.step==='note')hint=w.directRain?'제3장 바로 시작　·　별도 저장':'잠잎 숲에서 이어지는 여정'
  else if(r.step==='rain')title='잉걸과 한 식구가 된 날'
@@ -14333,6 +14443,7 @@ function rainPanel(g,opt){
 // After the heat dies the same line returns in longer, widely spaced drops.
 function rainMusic(g){
  const w=g.wood,k=w.kiln
+ if(k.post)return postMusic(g)
  if(k.wing)return w.paused?'quiet':k.wing.run?'raft':'eaves'
  if(w.paused||k.fight?.lost||k.fight?.finish||k.r.step==='truth')return 'quiet'
  if(k.fight||k.r.step==='due')return 'copper'
@@ -16111,6 +16222,1868 @@ function playWing(a,t,step){
 }
 
 ;
+// The nocturnal postmaster. +x points towards its tail, y=0 is the ground.
+// The body and the two ankles remain independent of the head strike.
+// A folded pair of wings is a sealed letter. The secondary quills carry its fold.
+// For contact, rotate (-58,27) by (.064*ready-.037*thrust) around the mandible,
+// add (-17,7), rotate by pitch, then translate by (hx,hy).
+// Chest bands can follow the body group, locally centred on (-6,-1).
+function postOwl(d,o={}){
+ const {G,L,lin,rad,fade}=d,{cos,sin,atan2,hypot,max,min,abs}=Math
+ const sat=x=>max(0,min(1,x||0)),t=o.t||0,k=sat(o.kneel),safe=sat(o.safe),hurt=sat(o.hurt)
+ const thrust=sat(o.lunge)*(1-.7*k),ready=sat(o.charge)*(1-thrust)*(1-.7*k)
+ const open=sat(o.unfold)*(1-.58*k),still=1-.64*k
+ const puff=sin(t*(2.17+.95*ready)),flutter=sin(t*4.65),swing=sin(t*2.74)
+ const blink=o.blink==null?sat((.082-abs((t+.83)%4.17-.19))/.052):sat(+o.blink)
+ const bodyX=5+8*ready-17*thrust+9*hurt
+ const bodyY=-96+31*k+11*ready+8*thrust-6*hurt+1.62*puff*still
+ const bodyR=.054*ready-.119*thrust+.103*hurt+.017*swing
+ const hx=bodyX-18+9*ready-39*thrust+4*hurt-5*k
+ const hy=bodyY-65-5*ready+36*thrust-4*hurt+12*k+3*safe-.64*puff
+ const pitch=.14*ready+.24*thrust+.177*hurt-.145*k-.079*safe-.024*swing
+ const ink='#16172f',dark='#1e2042',navy='#272955',plum='#522e69',berry='#783c79',orchid='#bd739b'
+ const paper='#fff4d2',white='#ffffed',grey='#a9b6d4',slate='#66729e',edge='#433659'
+ const amber='#ffb445',gold='#ffdb79',cream='#fff3ac',copper='#a85832',brown='#65303c'
+ const wax='#d32936',scarlet='#f6573b',ruby='#8f1c39',coral='#ff8d62'
+ const pine='#0d4657',sea='#248a8c',aqua='#68ffdd',mint='#c9ffed'
+ const p=(s,c,b=ink,w=2.28)=>d.P(s,c,b,w),f=(s,c)=>d.P(s,c,null)
+ const e=(x,y,a,h,c,l=null,w=1.6)=>d.E(x,y,a,h,c,l,w),dot=(x,y,r,c)=>e(x,y,r,r,c)
+ const g=(x,y,r,a,z)=>G(x,y,r,a,a,z)
+ const gilt=(x,y,X,Y)=>lin(x,y,X,Y,white,gold,amber,copper,brown)
+ const dusk=(x,y,X,Y)=>lin(x,y,X,Y,orchid,berry,plum,navy,ink)
+ const ivory=(x,y,X,Y)=>lin(x,y,X,Y,white,paper,'#e8d9ca',grey,slate)
+ function gleam(x,y,k){
+  g(x,y,0,k,()=>f('M0 -8 Q.79 -1.07 6 0 Q.66 1.34 0 8 Q-.8 1 -6 0 Q-.93 -.86 0 -8Z',white))
+ }
+ function pin(x,y,k){
+  g(x,y,0,k,()=>{
+   e(0,0,5,5,gilt(-2,-4,2,5),ink,1.31)
+   e(.25,.1,2.92,2.7,sea,brown,1.14)
+   dot(-.95,-1.06,1.39,white)
+  })
+ }
+ function seal(x,y,r,k){
+  g(x,y,r,k,()=>{
+   p('M-11 1 Q-14 -5 -9 -7 Q-7 -13 0 -11 Q5 -14 8 -9 Q14 -9 12 -2 Q15 4 10 7 Q9 13 3 11 Q-3 15 -7 10 Q-14 10 -11 1Z',lin(-6,-11,2,12,coral,scarlet,wax,ruby,brown),brown,1.59)
+   e(0,.12,8.9,8.5,wax,ruby,1.5)
+   f('M-7 -3 Q-5 -1 -2 -2 L0 -6 2 -2 Q6 -2 8 -4 L5 2 1 3 0 6 -2 3 -5 2Z',gold)
+   L('M-9 -6 L-5 -9 M1 -10 L4 -10 M1 9 L5 8',paper,1.15)
+  })
+ }
+ function satchel(x,y){
+  p('M27 -26 Q45 -34 60 -28 L59 -21 Q41 -25 29 -20Z',lin(32,-30,43,-19,copper,brown,ink),ink,1.51)
+  L('M29 -24 L34 -26 M36 -26 L48 -27',gold,1.23)
+  g(x,y,.06+.033*flutter-.19*thrust+.17*hurt-.16*k,1,()=>{
+   p('M-13 -13 L14 -10 16 8 Q15 13 9 13 L-13 12 Q-17 8 -13 -13Z',lin(-7,-10,4,14,copper,brown,ink),ink,1.92)
+   for(let n of [-1,1])g(n*5,-10,.28*n,.86,()=>{
+    p('M-10 -7 L10 -7 10 7 -10 7Z',ivory(-4,-7,3,13),brown,1.38)
+    L('M-9 -6 L0 2 9 -6',copper,1.19);dot(0,1,1.9,wax)
+   })
+   p('M-15 -7 Q-3 -10 14 -7 L16 6 Q16 12 11 13 L-10 13 Q-16 13 -16 6Z',lin(-4,-7,-3,15,brown,'#bc613b',brown),ink,1.85)
+   p('M-15 -7 Q-3 -10 14 -7 L15 -.5 Q3 7 -15 1Z',lin(1,-8,4,5,'#db8649','#a34735',brown),brown,1.49)
+   L('M-13 -5 L-8 -6 M-5 -6 L0 -6 M7 -6 L11 -5 M-12 5 L-11 9 10 9 12 6',amber,1.07)
+   seal(1,3,-.26,.51)
+   pin(-11,-1,.37);pin(10,-2,.37)
+   g(13,1,.14*flutter+.36*thrust,.84,()=>{
+    L('M0 -2 Q6 3 3 7',brown,3);L('M0 -2 Q6 3 3 7',amber,1.2)
+    p('M3 5 L7 10 3 16 -1 10Z',sea,ink,1.24)
+    L('M2 10 L3 8 5 10',aqua,1.13)
+   })
+  })
+ }
+ function foot(near){
+  const x=near?33:-31,z=near?0:-2,heel=z-7.62-2.15*k
+  const kneeX=x+5+12*k+.23*(bodyX-5)-thrust*3,y=-29+8*k+3*ready-2*hurt
+  const ax=bodyX+(near?21:-23),ay=bodyY+28
+  G(ax,ay,atan2(ax-kneeX,y-ay),near?1:.89,hypot(kneeX-ax,y-ay)/40,()=>{
+   p('M-18 -5 Q-23 13 -13 27 L-16 28 -9 34 -8 41 0 38 6 42 9 34 15 33 13 27 Q23 15 16 -6Z',dusk(-7,-8,5,38))
+   f('M-14 7 L-6 16 -5 10 4 24 14 11 9 23 14 26 7 29 3 36 -2 31 -7 33 -6 27 -12 23Z',near?slate:plum)
+   L('M-11 21 L-5 25 M1 29 L6 24 M7 18 L12 12',near?grey:berry,1.27)
+  })
+  G(x,heel,atan2(kneeX-x,heel-y),near?1:.87,hypot(x-kneeX,heel-y)/23,()=>{
+   p('M-7 1 L-8 -22 0 -26 8 -21 7 -8 11 -2 7 3Z',near?gilt(-9,-13,9,-14):lin(-9,-2,8,1,amber,copper,brown),ink,1.89)
+   L('M-6 -9 Q-.5 -7 6 -10 M-5 -5 L0 -4 6 -6',brown,1.32)
+   p('M-10 -21 Q2 -19 10 -21 L9 -13 Q-1 -10 -10 -13Z',lin(-8,-17,10,-17,'#da703e',brown,ink),ink,1.66)
+   L('M-7 -15 L6 -15',amber,1.31)
+   if(near)pin(-4,-16,.72)
+  })
+  g(x,z,.01,near?1:.92,()=>{
+   p('M-14 -5 Q-8 -12 -2 -12 Q7 -13 13 -9 L18 -2 -18 -2Z',near?amber:copper,ink,1.84)
+   for(let n of [-1,0,1])g(n*11,-1.04-n*n,.01,.95,()=>{
+    p('M-9 -1 C-10 -9 -2 -11 4 -8 Q10 -6 9 -1 Q6 1 -9 -1Z',near?gilt(-3,-10,1,3):lin(0,-10,3,1,amber,copper,brown),ink,1.75)
+    p('M-5 -6 Q-12 -6 -14 .58 L-8 -1 -5 -.5Z',navy,ink,1.31)
+    L('M-11 -2 L-8 -4 M-2 -7 L2 -6',near?paper:amber,1.21)
+   })
+  })
+ }
+ function tail(){
+  for(let i=0;i<3;i++)G(30,5,-.4-.27*i-.08*swing-.12*ready-.32*k,1,(.83+.06*i)*(1-.21*k),()=>{
+   p('M-11 -6 Q-23 26 -2 52 L-7 52 Q3 68 19 69 Q16 53 12 48 L17 51 Q16 28 9 -2Z',dusk(-15,6,13,59))
+   f('M-4 44 Q6 56 12 44 L16 67 Q4 61 1 55 L5 56Z',ivory(-4,44,9,68))
+   f('M-3 27 L4 30 8 22 7 31 3 36Z M9 38 L11 34 8 25 12 29Z',orchid)
+   L('M3 26 L7 42 11 38 M8 51 L13 62',gold,1.64)
+  })
+ }
+ function breast(){
+  p('M-54 -5 C-56 -37 -37 -58 -10 -59 Q23 -60 45 -42 C61 -27 64 8 49 27 L55 26 45 40 41 38 28 53 17 47 7 56 -5 51 -15 55 -23 47 -34 46 -36 40 -46 41 -53 25 -49 23 -58 14Z',rad(-9,-21,83,plum,navy,ink),ink,3.16)
+  f('M-48 -8 Q-45 9 -37 13 L-38 7 -25 21 -24 13 -11 23 8 19 16 20 32 9 31 17 49 0 40 30 30 33 30 39 22 38 16 46 8 42 -1 49 -11 43 -19 46 -27 35 -34 37 -40 29 -47 29Z',lin(-22,-12,18,43,berry,plum,navy))
+  p('M-40 -28 Q-31 -13 -12 -12 L18 -20 31 -28 36 5 29 3 22 17 32 13 21 29 16 25 12 35 10 32 3 43 -7 36 -15 41 -23 28 -24 33 -33 20 -30 18 -41 15Z',ivory(-16,-20,4,41),dark,1.97)
+  f('M-32 8 L-21 18 -24 8 -7 21 4 17 18 9 14 16 23 13 10 27 6 24 1 31 -6 23 -9 26 -20 19 -19 26 -30 17Z',paper)
+  L('M-38 25 L-33 32 -27 30 M-14 34 L-9 31 2 38 6 34 M20 38 L24 33 M28 29 L34 25',gold,1.58)
+  f('M-45 2 L-36 12 -34 7 -30 23 -39 17Z M21 27 L36 17 34 22 44 12 38 26 32 28 28 31Z M-30 31 L-22 39 -26 31 -18 35 -21 40Z',plum)
+  L('M-40 23 L-33 28 M-36 17 L-33 20 M23 40 L27 37 M33 32 L39 27',orchid,1.22)
+  L('M-45 9 L-41 15 M-28 22 L-26 26 M19 18 L15 24 M-9 44 L-2 48 4 45',slate,2.34)
+ }
+ function fold(far){
+  // Two hinged leaflets meet under the seal, then rise with the shoulders.
+  const u=open,rx=far?-1:1
+  G(-4+rx*(43+6*u),-19-10*u,rx*(.047+1.01*u+.036*flutter+.11*hurt),rx,1-.22*k,()=>{
+   p('M-6 -14 Q10 -8 13 12 Q18 25 12 36 L8 31 Q2 44 -10 51 L-8 43 Q-14 49 -34 51 L-45 46 -46 22 Q-28 12 -6 -14Z',lin(-8,-7,1,47,white,paper,grey,slate),ink,1.94)
+   f('M11 10 Q13 31 6 31 L4 28 Q2 43 -6 45 L-3 35 -14 43 -35 46 -25 38 -2 30Z',grey)
+   p('M-45 24 Q-17 4 -8 -15 L11 -3 13 9 Q-2 17 -9 25 L-8 19 -23 28 -19 22 -32 30 -45 29Z',lin(-4,-11,-17,23,berry,plum,navy),edge,1.52)
+   f('M-44 26 L-19 12 3 1 6 5 -15 13 -17 17 -26 18 -32 23Z',orchid)
+   f('M-38 28 L-13 18 -20 23 -4 17 -15 29 -19 28 -27 34Z M2 32 L-10 40 -8 37 -16 39Z',white)
+   L('M-43 26 Q-9 9 6 2 M-14 22 L-1 15 M4 32 L7 21',gold,1.65)
+   L('M-44 44 L-25 32 -9 44 M-18 38 L-8 29 M3 23 L9 19',slate,1.6)
+   L('M-40 44 L-28 37 M-20 37 L-12 43 M-4 30 L1 26',paper,1.62)
+   g(-1,7,-.41,.86,()=>{p('M-7 .5 L-.5 -5 7 -1 -2 4Z',sea,ink,1.43);dot(-.63,-.71,1.48,aqua)})
+  })
+ }
+ function collar(){
+  g(-6,-27,-.038-.055*swing,.99,()=>{
+   p('M-39 -13 Q-9 -50 38 -25 L55 -12 45 -7 49 -1 35 3 37 7 24 12 22 17 11 21 1 38 -10 24 -15 24 -23 13 -30 14 -33 7 -46 1 -42 -7 -48 -11Z',lin(-18,-15,21,22,orchid,berry,plum,ink))
+   f('M-39 -13 Q-10 -10 3 -4 Q27 -4 42 -17 L38 -5 44 -6 31 3 32 0 11 14 0 25 -9 14 -11 16 -22 4 -23 8 -34 1 -31 0Z',ivory(-20,-14,8,21))
+   f('M-27 1 L-16 4 -8 2 1 8 18 1 13 8 23 6 5 17 1 21 -8 14Z',white)
+   f('M-36 -4 L-23 2 -26 -2 -15 5 -20 5 -17 9 -28 4Z M9 2 L33 -7 25 0 30 -1 14 8Z',paper)
+   L('M-27 -1 L-7 8 1 11 16 5 M31 -3 L40 -9',grey,1.51)
+   L('M-37 1 L-12 17 0 31 13 15 40 -1',gold,2.12)
+   p('M-12 23 L-17 45 -8 39 -7 45 0 32 13 42 13 36 20 39 11 22Z',lin(-8,23,14,39,ruby,wax,ruby),brown,1.36)
+   seal(0,26,.07,.94)
+  })
+ }
+ function primary(i,far){
+  // A long dark shaft, a paper-white curl, and a slit along the trailing edge.
+  const leading=i<2||i>3
+  p('M-5 -4 C-22 9 -20 37 -8 52 L-13 50 Q-10 65 3 74 Q17 58 12 32 L16 37 Q17 10 5 -2Z',lin(-11,3,13,66,far?plum:berry,navy,ink,plum),ink,2.31)
+  f('M-14 18 Q-4 35 10 13 Q8 31 4 36 L11 31 6 43 Q-6 48 -15 23 L-9 27Z',lin(-3,20,6,39,slate,berry,navy))
+  p('M-15 28 Q-8 46 11 28 Q10 43 6 50 L11 46 Q13 60 3 72 Q-5 63 -10 53 L-4 56 Q-13 43 -15 28Z',ivory(0,28,4,71),edge,1.22)
+  f('M-9 38 Q-3 44 6 37 L2 49 4 45 1 63Z',white)
+  f('M-9 48 Q-3 51 4 44 L-1 52 8 48 1 55 1 60Z',far?'#b1bdcf':'#c4ddd9')
+  L('M4 54 L6 51 M-5 39 L-2 41 5 39',mint,.98)
+  if(far)fade(.23,()=>f('M-14 17 L8 37 10 47 3 69 -4 60 -7 55 -3 57 -12 42Z',plum))
+  f('M3 69 L6 52 10 50 8 61Z M-5 46 L-3 51 -9 47Z',grey)
+  L('M-7 13 Q-1 27 1 39 M-10 35 Q-2 43 8 34',leading?gold:orchid,1.47)
+  L('M-3 8 L-1 13 M-10 40 L-6 46 M6 56 L5 63',paper,1.37)
+  if(!leading){
+   f('M-9 26 L-3 29 6 25 2 31 -3 34Z M7 14 L10 9 9 16Z',orchid)
+   dot(-3,30,1.34,gold)
+  }
+  if(leading){
+   p('M-7 24 L-2 19 3 24 -1 33Z',sea,ink,1.39)
+   f('M-6 24 L-2 21 1 24 -1 29Z',aqua)
+  }
+ }
+ function wing(far){
+  const side=far?-1:1,r=far?.975:1
+  const u=open*(.94+.034*sin(3.71*t+.31*side))+.025*hurt
+  const sway=.09*thrust+.021*sin(t*4.33+.18*side)*still
+  const wx=53-30*u+25*u*u+(far?6*u:0),wy=-7-51*u+6*ready+(far?10:0)*u
+  G(0,0,0,side*r,r,()=>{
+   G(wx,wy,0,1,1-.14*k,()=>{
+    for(let i=5;i>=0;i--){
+     const a=.996-.197*i-u*(1.99+.186*i)+sway+.009*i*swing+u*.044*sin(t*5.7-i*.5+side)
+     const len=.981-.071*i+u*(.169*i-.214)
+     G(0,0,a,1-.021*i,len,()=>primary(i,far))
+    }
+   })
+   // Bent ulna and folded coverts hide the quill sockets.
+   const ex=41-4*u,ey=-30-4*u
+   G(ex,ey,atan2(ex-wx,wy-ey),1,hypot(wx-ex,wy-ey)/23,()=>{
+    p('M-11 0 Q-9 -20 3 -13 Q18 -11 13 13 L16 16 Q13 29 5 34 L3 31 -1 34 Q-18 26 -11 0Z',dusk(-6,0,14,33))
+    L('M-9 18 Q0 26 9 17 M-9 23 Q-.5 32 9 22',gold,1.78)
+   })
+   for(let i=2;i>=0;i--)G(46-2*u,-19-25*u,.56-.34*i-u*(1.12+.26*i)+sway,1.08,1-.08*i,()=>{
+    p('M-9 0 Q-17 23 -5 38 L-9 38 Q-6 48 1 50 Q16 35 11 6Z',dusk(-11,4,7,49),ink,1.88)
+    f('M-9 20 Q-4 31 11 21 Q9 34 1 44 L1 39 -2 43 Q-4 35 -9 32Z',ivory(-9,19,6,46))
+    L('M-8 17 L-4 22 7 17 M1 32 L3 27',gold,1.49)
+   })
+   g(35,-27,-.2-.42*u,1.02,()=>{
+    p('M-12 -9 Q7 -22 24 -8 Q36 -2 35 12 L29 8 30 18 25 16 18 22 12 16 4 20 -9 13 -17 18Z',lin(-6,-13,13,23,orchid,plum,navy,ink))
+    f('M-7 -6 Q18 -20 29 -1 L17 -5 19 0 11 -2 8 4Z',berry)
+    p('M-7 -9 Q6 -18 19 -10 Q7 -9 5 -5 L10 -4 -3 3Z',ivory(0,-13,7,3),slate,1.25)
+    L('M-2 8 L7 13 13 9 20 15 29 11 M21 -7 L28 -2',gold,1.67)
+    pin(18,3,.96)
+   })
+  })
+ }
+ function eye(far){
+  const look=sin(t*2.1)*.83*(1-thrust),relax=safe*(.84+.13*flutter)
+  const shut=max(blink,o.blink==null?sat((relax-.876)/.09):0)
+  G(far?-33:7,far?-7:-6,far?.16:-.08,far?.69:1,far?.9:1,()=>{
+   p('M-20 -9 Q-17 -20 -2 -21 Q14 -22 22 -14 L28 -14 22 -9 Q24 11 11 19 L-.7 23 -14 18 Q-22 12 -20 -9Z',lin(0,-19,0,18,navy,ink,dark,berry),ink,1.72)
+   f('M-16 9 Q-8 24 11 15 L19 9 20 14 14 14 14 18 1 21 -8 20Z',orchid)
+   G(0,1.16*relax,0,1,(1-.77*hurt)*(1-.88*shut)*(1-.08*relax),()=>{
+    e(0,0,17.62,18.17,rad(-2,-8,26,cream,amber,copper),ink,2.02)
+    e(-.1,0,15.14,15.91,lin(0,-14,1,16,pine,sea,aqua),brown,1.23)
+    f('M-13 1 Q-8 15 8 9 Q2 15 -6 13Z M8 -11 L12 -8 14 -1 11 -5Z',mint)
+    L('M-15 -1 L-12 .1 M-13 5 L-10 4 M8 10 L12 12 M-1 13 L0 15 M5 -11 L7 -14 M9 4 L14 6',gold,1.57)
+    G(-3.2+look-1.3*thrust,1.06+1.49*safe-.67*ready,0,1+.14*relax-.25*ready,1,()=>{
+     e(0,0,9.72,12.83,rad(1,7,17,plum,ink,'#0c132e'),pine,1.3)
+     f('M-8 4 Q1 9 7 3 Q3 13 -4 10Z',navy)
+     L('M-4 8 Q0 12 4 7',sea,1.19)
+     dot(-3.2,-7.6,4.17,white)
+     dot(4.62,-3.53,1.89,mint);dot(-5,3.52,1.32,gold)
+     gleam(3.6,4.7,.46+safe*.16)
+    })
+    L('M-11 10 Q-3 20 9 12 M8 -14 L11 -11',cream,1.51)
+    fade(.24,()=>f('M-13 -6 Q-6 -17 7 -13 L-11 1Z M-8 2 L11 -11 13 -8Z',white))
+   })
+   const v=13-1.26*relax
+   G(0,v,0,1,1,()=>{
+    f('M-17 -6 Q-6 5 16 -1 Q10 12 -11 8Z',dark)
+    L('M-16 -4 Q-.51 5 15 -.46',grey,1.75)
+   })
+   if(shut>.61||hurt>.68){
+    e(.4,0,18.8,11.8,navy)
+    L(relax>.74?'M-15 3 Q-3 -8 15 2':'M-16 -.2 Q-5 5 15 -.4',gold,2.42)
+    L('M7 5 L15 2',slate,1.51)
+   }
+   // A downturned brow exposes the entire iris once the return bands are cut.
+   const tilt=(far?1:-1)*(.29+.11*ready+.08*thrust-.56*relax)
+   G(.4,-8.5-7.03*relax+1.23*ready,tilt,far?-1:1,1,()=>{
+    p('M-23 -9 Q-12 -13 -3 -11 Q11 -7 26 -18 L24 -11 32 -13 Q26 -6 16 -3 L21 -2 Q18 2 6 1 Q-7 -.52 -19 4Z',ivory(-4,-14,-1,6),ink,1.93)
+    f('M-17 -7 Q-4 -5 7 -7 L-2 -4 9 -4 -11 -2Z',white)
+    L('M-18 2 Q-6 -2 12 -1',gold,1.76)
+   })
+  })
+ }
+ function plume(far){
+  const slant=(far?-.38:.63)*(1+.35*safe)+.18*thrust+.13*hurt+.036*swing
+  G(far?-30:31,-28,slant,far?-.8:1,far?.89:1,()=>{
+   p('M-16 7 C-15 -14 -1 -24 4 -35 L5 -29 Q16 -42 12 -54 C26 -46 24 -29 21 -21 L29 -29 Q28 -11 14 -4 L17 -6 14 5 1 16Z',dusk(-4,-45,8,13),ink,2.47)
+   p('M-10 1 Q-12 -12 -1 -20 L-1 -15 Q15 -26 15 -47 Q24 -31 10 -10 L17 -12 8 -1Z',ivory(-5,-25,15,-5),edge,1.57)
+   f('M-4 -8 Q11 -16 15 -34 L12 -17 5 -6Z',white)
+   L('M6 4 L16 -6 M21 -12 L25 -21 M-4 -20 L2 -27',gold,1.65)
+   L('M19 -32 L18 -24 M4 -7 L10 -13',mint,1.4)
+  })
+ }
+ function mask(){
+  plume(true);plume(false)
+  p('M-51 -1 C-56 -27 -37 -48 -17 -48 L-24 -53 -11 -51 Q3 -56 14 -48 L16 -52 27 -45 Q47 -45 50 -25 L55 -30 52 -17 60 -19 Q58 -7 52 -2 L57 0 Q55 8 46 15 L50 16 Q43 24 36 25 L34 32 21 31 Q5 41 -15 36 Q-32 36 -42 22 L-49 23 -46 17 Q-56 10 -51 -1Z',rad(-10,-37,68,berry,plum,navy,ink),ink,2.68)
+  f('M-40 -28 L-29 -37 -33 -32 -21 -35 -26 -29Z M2 -39 L24 -44 15 -38 33 -37 18 -32Z M42 -19 L52 -21 45 -13 54 -14 47 -6Z',orchid)
+  p('M-49 -9 Q-49 -32 -33 -32 Q-26 -31 -20 -22 Q-8 -33 8 -33 Q25 -35 35 -22 L48 -24 39 -14 48 -15 Q46 -2 40 1 L44 1 Q42 9 34 13 L39 14 28 21 26 27 17 28 4 35 -4 29 -15 31 -27 24 Q-48 19 -49 -9Z',ivory(-10,-19,9,36),ink,1.95)
+  f('M-46 -5 Q-47 -21 -39 -26 Q-43 -12 -39 7 L-45 1 -42 7 -36 12Z M14 -27 Q33 -25 38 -17 L32 -15 40 -16 Q38 -5 35 -4 L38 -5 35 4 27 7 22 14 19 13 13 20 6 23 1 20 -3 21 -7 17 0 17Z',white)
+  f('M-6 17 Q8 30 31 9 L24 19 31 15 21 24 16 22 6 29 2 26 -5 23Z',grey)
+  L('M14 25 L16 22 21 22 M31 8 L37 2 M38 -6 L42 -12 M-40 10 L-37 14',white,1.78)
+  // Folded forehead feathers form a half moon that points into the bill.
+  p('M-24 -46 L-14 -41 Q-2 -50 16 -43 L8 -40 14 -38 Q-6 -34 -17 -21 L-29 -36 -24 -35Z',lin(-21,-47,2,-29,paper,white,slate),ink,1.58)
+  p('M-24 -32 L-12 -39 -1 -36 Q-13 -28 -17 -17Z',lin(-20,-36,-16,-17,gold,amber,copper),edge,1.66)
+  f('M-20 -32 L-13 -37 -9 -35 -17 -28Z',cream)
+  if(safe>0)fade(safe*.46,()=>{
+   e(21,14,11,5.4,coral)
+   e(-42.5,9,3.31,3.04,coral)
+  })
+  e(24,15,8,3.44,safe>.35?coral:'#e9ab87',null)
+  L('M19 17 L21 14 M24 17 L26 14 M30 15 L31 13',paper,1.1)
+  L('M32 -34 L43 -31 M34 23 L42 18 M50 2 L53 -7 M40 26 L45 24',gold,1.51)
+  dot(36,10,2.41,gold);dot(34,15,1.23,amber)
+  eye(true);eye(false)
+  if(safe>.14)fade(safe,()=>{
+   const rain=.37+.63*safe
+   g(21,11+.9*puff,.14,rain,()=>{
+    p('M0 -3.2 Q-4 1 -2 3 Q0 6 2 3 Q4 1 0 -3.2Z',lin(0,-3,0,4,mint,aqua,sea),pine,.79)
+    dot(-.67,.52,1.09,white)
+   })
+   gleam(28,14,.43+.16*puff)
+  })
+ }
+ function bill(){
+  // The upper bill is a hooked nib, the lower pouch folds to catch a letter.
+  const gape=.026+.43*ready+.17*hurt+.118*safe+.018*flutter
+  G(-17,7,0,1,1,()=>{
+   p('M-49 9 L2 -3 2 19 -16 26 -42 13Z',brown,ink,1.77)
+   if(ready>.03)G(0,0,-gape*.44,1,1,()=>{
+    p('M-46 -1 Q-35 3 -1 -2 L2 12 -15 22 -43 26 -35 15Z',lin(-4,1,-25,22,ink,brown,ruby),ink,1.53)
+    f('M-38 21 Q-22 11 -12 17 L-31 22Z',coral)
+   })
+   G(0,0,-gape*.69,1,1,()=>{
+    p('M-48 11 L4 2 3 16 Q-12 33 -43 18Z',lin(-14,5,-17,22,ink,brown,ruby),ink,1.43)
+    f('M-39 16 Q-26 9 -4 15 Q-13 26 -39 16Z',coral)
+   })
+  })
+  G(-17,7,-gape,1,1,()=>{
+   p('M7 5 Q9 25 -7 31 Q-23 42 -42 24 L-50 8 Q-10 -6 7 5Z',lin(-16,11,-11,36,wax,ruby,brown,ink),ink,2.31)
+   f('M-43 18 Q-32 29 -16 25 Q3 23 5 12 Q4 26 -14 31 Q-26 36 -43 18Z',lin(-20,20,-17,33,coral,scarlet,ruby))
+   L('M-35 23 Q-25 32 -12 29 M-6 27 L-2 24',coral,1.71)
+   p('M3 .7 Q1 10 -14 15 Q-30 18 -52 10 L-48 17 Q-25 24 -10 18 Q6 13 3 .7Z',gilt(-9,12,-8,22),brown,1.91)
+   f('M-43 18 Q-21 25 -7 17 L-16 22 -29 23Z',ruby)
+  })
+  G(-17,7,.064*ready-.037*thrust,1,1,()=>{
+   p('M-2 -12 Q-11 -5 -12 -3 C-27 1 -50 -2 -57 10 Q-64 17 -58 27 Q-50 16 -41 17 C-23 19 -11 16 4 9 L10 5 6 -7Z',rad(-20,-6,37,coral,scarlet,wax,ruby),ink,2.26)
+   f('M-59 22 Q-56 10 -46 9 Q-20 14 3 4 Q-11 16 -37 14 Q-52 12 -59 22Z',lin(-41,9,-13,12,amber,coral,ruby))
+   f('M-9 -4 L-2 -10 2 -8 -1 -2 4 -4 -4 4 -20 6 -13 3 -39 6 -44 8 -50 7 Q-42 2 -31 2Z',lin(-30,0,0,5,'#ff9d6e',coral,scarlet))
+   p('M-8 -.8 Q-6 -5 -1 -4 Q2 -3 1 0 Q-2 5 -8 -.8Z',ruby,brown,1.39)
+   L('M-7 -.7 Q-3 3 0 -1 M-52 9 Q-48 4 -38 4 M-33 4 L-21 2 M-59 17 L-57 13',paper,1.57)
+   L('M-46 13 L-34 14 M-30 14 Q-14 13 2 7',brown,1.16)
+   f('M-57 23 L-51 17 -54 17 -56 19 -54 11 -58 15Z',gold)
+   dot(-11,3.6,1.49,white)
+   gleam(-46,6,.77)
+  })
+ }
+ foot(false);foot(true)
+ G(bodyX,bodyY,bodyR,1,1-.14*k,()=>{
+  tail();breast();wing(true);wing(false);fold(true);fold(false);collar()
+ })
+ satchel(53+2.1*k,-19.5+1.35*k)
+ g(hx,hy,pitch,1,()=>{mask();bill()})
+}
+
+;
+// Sorting room at the confluence. The actors and the first snow move over this plate.
+function postStation(d){
+ const {P,E,L,G,lin,rad}=d,{sin,cos,PI}=Math,r=seedInk(75047),n=k=>Math.floor(r()*k)
+ const F=(s,c)=>P(s,c,null),O=(x,y,w,h,c)=>E(x,y,w,h,c,null),B=(x,y,w,h,c)=>rectInk(d,x,y,w,h,c)
+ const ink='#15152e',dark='#261831',wine='#542039',red='#8e2e39',amber='#e89042',gold='#ffcc71',cream='#fff8c1',snow='#bacde6'
+ const brass=(x,y,u,v)=>lin(x,y,u,v,'#633241','#c66b39','#ffcf77','#a95130','#5a2a38')
+ function haze(x,y,w,h,c,a=0){
+  G(x,y,a,w,h,()=>O(0,0,1,1,rad(0,0,1,c,c.slice(0,7)+'00')))
+ }
+ const pin=(x,y,k)=>E(x,y,k,k,gold,wine,1.4)
+ // Mountain light and the snowy shoulders of the valley.
+ B(0,0,1280,720,lin(0,9,0,402,'#272252','#6755a0','#c26396','#ff986d','#ffce84','#b35c79','#61355c','#322446'))
+ haze(702,159,231,161,'#ffbf62c2')
+ O(704,157,26,26,lin(724,116,756,173,'#fff9bd','#ffe185','#ffb361'))
+ E(704,157,33,33,null,'#ffefab98',.89)
+ for(let j=0;j<65;j++)O(320+n(633),45+n(88),.6+r(),.6+r(),'#ffedcfb3')
+ for(let j=0;j<21;j++){
+  const x=371+n(552),y=82+n(102)
+  G(x,y,-.025,.31+n(94)*.01,.2+n(28)*.01,()=>{
+   F('M-102 3Q-81 -6 -59 -6Q-43 -21 -15 -12Q-6 -32 24 -14Q43 -17 51 -8L87 -5L63 0L114 3L-8 7Z',j%2?'#ffb68485':'#ffe5a871')
+  })
+ }
+ F('M323 196L415 99L482 171L547 124L607 193L649 169L714 211L777 156L836 180L866 144L978 237L988 378L306 379Z',lin(0,125,0,265,'#824786','#cc6d78','#ed9865'))
+ F('M532 143L547 125L587 174L562 156L555 165L548 148L519 167Z',gold)
+ F('M302 239L436 118L469 129L498 162L510 155L562 213L599 190L665 245L701 228L754 195L780 211L841 133L897 147L960 227L943 359L318 340Z',lin(0,140,0,307,'#59467d','#854e83','#bb6681','#925874'))
+ F('M424 137L438 120L466 133L499 171L515 161L552 211L509 187L511 174L491 199L481 161L453 155L449 140L410 180Z',lin(436,128,474,202,'#ffcd98','#aaa0cb','#8f6598'))
+ F('M841 135L889 149L924 184L882 168L862 183L836 157L831 185L815 180L798 200L813 167Z',lin(815,137,843,190,'#ffd4a6','#a49cca','#8a659f'))
+ F('M443 160L443 196L478 189L485 213L523 215L496 232L420 275L455 211L399 247Z M839 172L837 206L796 243L835 224L859 235L854 202Z','#524074')
+ F('M616 196L649 169L680 190L660 183L663 189L646 178L640 188L634 186Z M458 167L454 187L465 176L485 185L476 166Z M827 156L821 181L837 165L842 185L851 159Z','#ffe2ad81')
+ haze(636,233,194,58,'#ffab737d')
+ for(let j=0;j<3;j++){
+  let s='M287 406 '
+  for(let x=295;x<=975;x+=23)s+='L'+x+' '+Math.floor(240+27*j-62*Math.abs(x-640)/331+11*cos(x*.057+j)-n(23))
+  F(s+'L995 412Z',lin(0,191+j*26,0,359,['#49335e','#382d5b','#25244a'][j],['#916486','#644a7d','#54355c'][j]))
+ }
+ // The upper channel hangs between two out-of-phase sluices.
+ F('M434 267C541 165 761 277 893 184L814 223Q738 238 663 230Q506 211 434 277Z',lin(445,232,838,198,'#7999c4','#96c6e0','#fde6ac','#73a9d6'))
+ L('M477 238C603 177 774 277 903 175','#ffddaf',1.37)
+ F('M571 221Q592 217 606 222L596 246L594 222L588 248L584 227Z M783 225L803 218L791 248L790 228L784 266Z','#cfe9ea8a')
+ for(let j=0;j<18;j++){
+  const x=339+j*35,y=257+n(34)+Math.round(6*sin(j*.72))
+  G(x,y,0,.45+n(50)*.01,.4+n(44)*.01,()=>{
+   F('M-29 7L-29 -28L-17 -28L-16 -51L-7 -54L-4 -42L11 -42L19 -23L29 -22L29 5Z','#332348')
+   F('M-31 -31L-22 -35L-15 -54L-3 -57L12 -44L23 -28L9 -28L-9 -42L-18 -31Z','#7783ae')
+   for(let i=0;i<4;i++)B(-19+i*11,-24,4,10,i%2?'#dc875b':gold)
+  })
+ }
+ for(let x=339;x<950;x+=60)G(x,275,0,1,1,()=>{
+  F('M0 73L0 -2L61 -2L61 72L55 72L54 30C53 6 11 3 6 29L4 73Z','#211e44')
+  L('M0 -1L60 -1M6 32C9 4 52 6 54 27','#756489',1.7)
+  L('M0 4L60 4M0 -2L0 -7L60 -7L60 0',ink,2.6)
+  O(1,-10,2.4,4,gold)
+ })
+ B(275,318,750,96,lin(0,319,0,397,'#544875','#23254e','#221d38'))
+ for(let j=0;j<92;j++)O(365+n(550),314+n(65),2+n(18),.3+r()*.75,j%3?'#6a77a98a':'#ffbd6566')
+ for(let j=0;j<5;j++){
+  G(440+105*j,329+6*cos(j),sin(j*7)*.22,.68+sin(j*2)*.21,1+cos(j*.87)*.18,()=>{
+   F('M-33 2Q-5 -21 -19 -29C-64 -64 -12 -66 4 -89C23 -65 -42 -67 -9 -41Q28 -27 13 2Z',lin(0,-85,0,-8,'#edc9e000','#ecd3ef42','#fed2d008'))
+  })
+ }
+ haze(640,328,316,36,'#8da6e044')
+ B(216,169,819,267,lin(0,170,0,378,'#281d4900','#2f285a41','#14193891'))
+
+ F('M390 277Q416 275 438 247L447 248Q428 279 390 287Z','#6091bf')
+ L('M390 277Q416 275 440 247','#bfe1f2',2.1)
+ L('M440 250C531 144 763 285 878 182','#97e1ec',7.3)
+ L('M440 247C531 142 763 282 878 179','#fff2da',1.5)
+ L('M440 254C531 148 763 289 878 186','#4083a399',1.8)
+ F('M588 206Q590 268 583 271L581 206Z M764 214Q757 238 760 249L754 218Z','#85e4f2b8')
+ haze(643,210,145,59,'#ffc46f5b')
+ // Brass sluice spires and a little frost on the sill.
+ for(let s of [1,-1])G(s===1?0:1280,0,0,s,1,()=>{
+  G(487,s===1?241:229,0,.82,.85,()=>{
+   F('M-30 26L-20 -32L-27 -36L-17 -47L-9 -53L0 -84L9 -57L19 -43L26 -36L19 -31L21 25Z','#35274f')
+   L('M-27 -36L26 -36M-21 -30L19 -30M-17 -46L5 -59L16 -48',snow,2.61)
+   L('M-20 -28L17 -28M1 -88L1 -98',gold,2.4)
+   for(let i=-1;i<=1;i++)B(i*9-2,-22,4,18,amber)
+   O(0,-46,4,4,gold)
+  })
+ })
+ L('M417 325L447 317M451 313L467 294M478 289L502 256M781 315L862 223M811 317L862 260','#efd6e21e',9)
+ haze(710,184,133,93,'#ffe0763f')
+ // Rose window. Seven garnet hearts in a compass of brass.
+ for(let s of [1,-1])G(s===1?0:1280,0,0,s,1,()=>{
+  F('M-8 -3L641 -3L641 25Q481 40 402 137L384 353L-5 456Z',lin(0,-6,0,347,'#12122b','#341832','#422039','#241b32'))
+  const rib='M643 25C564 78 414 59 388 221L375 364'
+  L(rib,ink,27);L(rib,'#762936',18)
+  L('M643 29C564 83 415 65 393 223L382 362',gold,3.4)
+  L('M642 17C552 68 413 55 380 216L369 358','#b95b3a',4.2)
+  F('M391 321L400 184C423 111 481 85 575 67Q524 117 483 169Q461 124 433 179L413 194L409 321Z','#48203e7c')
+  L('M395 214Q407 164 461 129Q497 141 512 204L511 359M461 129Q522 109 569 101L611 104',ink,10)
+  L('M395 211Q405 163 461 129Q496 143 510 196M464 128Q507 113 560 105','#ce7841',2)
+  L('M510 208C530 112 579 112 641 123',ink,8.7)
+  L('M514 191C531 120 598 108 641 125',gold,1.7)
+  L('M402 297L404 172M511 296L387 296','#36213788',3.4)
+  L('M509 214L509 357','#ae6049',1.8)
+  P('M314 354L322 197L331 163L317 147L347 57L356 64L371 159L394 170L386 210L395 360Z',brass(321,212,381,214),ink,3.2)
+  F('M341 353L345 210L331 195L378 190L369 225L371 352Z',lin(341,195,373,195,wine,'#932836','#421d36'))
+  L('M350 209L345 342M365 209L364 343','#de6944',2.1)
+  for(let j=0;j<6;j++)pin(355,224+j*19,2.36)
+  L('M324 173L392 181M322 184L390 192',ink,6)
+  L('M326 171L390 179M324 182L389 190',gold,1.72)
+  P('M317 192L269 160L265 -4L526 -5Q415 37 394 114L355 145L336 179Z',lin(317,-32,402,109,'#6f233b','#27172e','#541c33'),ink,4.5)
+  L('M23 145Q143 105 245 -14M108 194Q261 117 278 -6M200 227Q305 139 344 -16M341 143Q355 36 470 -5',ink,18)
+  L('M24 138Q133 105 243 -14M104 191Q259 111 276 -5M199 224Q301 140 341 -14M342 136Q354 39 465 -6','#af6138',2.65)
+  L('M25 141Q149 105 240 -11M105 196Q269 110 276 -3M198 230Q305 141 345 -11M349 139Q362 44 466 -2','#854039',2.53)
+  L('M324 188Q430 140 398 78Q345 49 392 5',ink,5.4)
+  L('M326 181Q422 138 395 81Q342 49 387 5',amber,2.1)
+  for(let j=0;j<8;j++)G(465+17*j,73-6*j,.82,.67,.67,()=>{
+   F('M-5 0L0 -10L6 0L0 10Z','#ed9249')
+  })
+ })
+ G(640,70,0,1,1,()=>{
+  E(0,0,62,62,lin(-19,-43,21,47,'#36132f','#8a233b','#58273a'),ink,5)
+  E(0,0,57,57,null,gold,2.6)
+  E(0,0,49,49,ink,ink,2)
+  for(let j=0;j<7;j++)G(0,0,j*PI*2/7,1,1,()=>{
+   P('M0 -14Q-25 -39 0 -51Q25 -39 0 -14Z',lin(0,-14,0,-51,'#c23f46','#511937','#372850'),amber,2.1)
+   P('M-1 -20Q-14 -31 -9 -39Q-4 -42 0 -39Q7 -44 10 -36Q12 -27 2 -20Z','#d84643',wine,1.8)
+   F('M-1 -39Q1 -46 8 -46Q6 -39 -1 -39Z','#96b764')
+   O(-5,-34,2.5,3.4,'#ffa066')
+   pin(0,-54,2.03)
+  })
+  E(0,0,18,18,brass(-11,-18,14,21),ink,2.5)
+  O(0,0,13,13,wine)
+  starInk(d,0,0,1.56,cream)
+ })
+ // The dark lower sash keeps the stage quiet even at dusk.
+ P('M270 337Q640 352 1010 337L1038 369L249 369Z',lin(0,338,0,369,'#4c2c40','#241a31','#3e2030'),ink,4)
+ L('M313 342Q653 355 970 342','#c27c4f',2.1)
+ L('M410 344L457 345L478 342L494 346L506 346M709 348L757 347L788 342L812 345L883 344',snow,3.5)
+
+ for(let side of [1,-1])G(side===1?0:1280,0,0,side,1,()=>{
+  for(let j=0;j<7;j++)G(400+j*15,342+j*.3,.12*cos(j*4),.67,(1-.12*j)*(.81+.19*sin(j*4+side)),()=>{
+   F('M-8 0Q-3 -8 -5 -27L0 -18L4 -46L6 -14L17 -25L12 -8L18 -3L9 1Z','#b7cef394')
+   F('M-3 -3L4 -17L4 -6L14 -10L12 0Z','#fff8e6bd')
+  })
+  starInk(d,401,317,.68,cream)
+ })
+ // Oak boards give way to a wool runner with a chevron border.
+ B(0,364,1280,358,rad(630,457,552,'#633553','#3c2340','#392038','#211627','#15162c'))
+ for(let x=-1540;x<2960;x+=155){
+  const u=640+.176*(x-640)
+  L('M'+u+' 367L'+x+' 722','#191329',2.46)
+  L('M'+u+' 370L'+(x+6)+' 722','#613044',1.5)
+ }
+ for(let i=0;i<7;i++){
+  const y=404+14*i+i*i*6
+  L('M0 '+y+'L1280 '+y,ink,2.35)
+  L('M0 '+(y+3)+'L1280 '+(y+3),'#724049',1.24)
+ }
+ F('M497 411L783 411L1101 723L179 723Z',lin(0,425,0,719,'#46223c','#693344','#75293e','#461934'))
+ for(let s of [1,-1])G(s===1?0:1280,0,0,s,1,()=>{
+  F('M480 429L513 431L288 723L181 723Z','#231833')
+  L('M492 423L189 722M509 423L276 722','#a15739',3.2)
+  L('M521 423L306 722M532 423L318 722','#c47f4b',1.45)
+  for(let i=0;i<12;i++){
+   let y=i*9.8+i*i*1.23,k=.41+y*.0024
+   G(481-.883*y,444+y,-.21,k,k,()=>{
+    F('M-23 1L0 -14L23 0L0 11Z','#9d4d39')
+    F('M-13 1L0 -5L14 0L0 5Z','#38223d')
+    O(0,0,4,2.81,'#eeab65')
+   })
+  }
+ })
+ E(640,527,193,46,null,'#b95d464f',1.55)
+ E(640,528,174,39,null,'#be785161',3.12)
+ for(let j=0;j<12;j++)G(640,527,0,1,.228,()=>G(0,0,PI*j/6,1,1,()=>{
+  F('M0 -164Q28 -96 1 -37Q-22 -98 0 -164Z','#fbab6922')
+  L('M0 -26L0 -138','#e5af7532',1.84)
+ }))
+ haze(672,463,271,72,'#dda07334')
+ // Ranks of pigeonholes and heavy sprung latches, with some drawers still open.
+ function tray(x,y,k,state){
+  G(x,y,0,k,k,()=>{
+   P('M-32 -19L32 -19L32 19L-32 19Z',lin(0,-19,0,18,'#974436','#642535','#2b1932'),ink,3)
+   L('M-28 -15L28 -15L28 13L-28 13Z','#ba6240',1.38)
+   for(let i of [-25,25])pin(i,-12,1.9)
+   if(state===2){
+    F('M-27 -15L27 -15L28 8L-28 7Z','#181329')
+    P('M-22 0L-25 -11L19 -15L23 0Z','#ffd193',wine,1)
+    L('M-20 -10L-4 -3L14 -13','#a25337',1.75)
+    O(-4,-3,3,3,red)
+    P('M-30 0L28 -2L35 19L-35 23Z',brass(-27,11,31,5),ink,2.3)
+    L('M-30 3L30 2',cream,1)
+   }else{
+    P('M-18 -12L19 -12L22 0L-21 0Z',brass(-17,-8,12,2),wine,1.8)
+    B(-16,-8,32,5,state?'#352034':'#ecac5f')
+   }
+   L('M-9 4Q-1 17 9 4',ink,4)
+   L('M-9 4Q-1 15 9 4','#faad51',2)
+   for(let i of [-9,9])pin(i,4,2.37)
+  })
+ }
+ P('M306 361L976 362L994 427L286 427Z',lin(0,362,0,421,'#33182c','#341834','#1d1429'),ink,3)
+ for(let j=0;j<14;j++)tray(341+46*j,388,.66,j%5===4?2:1)
+ L('M260 364L1014 364M260 416L1014 416',wine,12)
+ L('M262 362L1010 362M262 411L1010 411','#98523c',1.72)
+ B(286,363,711,58,'#1f1b3b9c')
+ for(let s of [1,-1])G(s===1?0:1280,0,0,s,1,()=>{
+  P('M-6 90L116 133L268 181L388 257L411 431L-7 567Z',lin(42,337,325,270,'#401b31','#28172c','#592538'),ink,6)
+  for(let j=0;j<5;j++){
+   const k=1.32-j*.127,x=44+91*j-4.1*j*j,y=164+j*24
+   G(x,y,0,k,k,()=>{
+    P('M-39 -16Q-27 -42 0 -54Q19 -46 39 -16L39 221L-40 240Z',lin(-41,0,39,0,'#4d1d32','#9a3937','#35172e'),ink,4.6)
+    L('M-34 -14L-34 232M34 -14L34 221','#be6d47',1.85)
+    P('M-22 -16L-17 -29L-6 -35L0 -42L6 -35L17 -29L22 -16Z',brass(0,-41,0,-13),ink,2)
+    F('M-13 -20L0 -36L13 -20Z',wine)
+    starInk(d,0,-27,.65,gold)
+    for(let m=0;m<6;m++)tray(0,12+37*m,.96,n(11)===1?2:n(2))
+   })
+  }
+  P('M-3 478L348 412L409 416L430 433L380 460L-3 591Z',lin(191,450,226,553,'#6b2634','#34172e','#24152c'),ink,6)
+  L('M-5 481L361 413L414 420L-4 524',ink,10)
+  F('M-5 478L361 412L415 420L-4 519Z',lin(0,480,390,418,'#48243b','#943b38','#442039'))
+  L('M0 479L359 413L411 420M-3 521L418 419','#e3874c',2.85)
+  L('M-2 535L418 431M-2 551L414 440',ink,3)
+  for(let j=0;j<8;j++)pin(13+49*j,542-12.4*j,3.11)
+ })
+
+ // Sloped brass carrier rails, geared winches and hooded pendant lamps.
+ function rail(p,w){
+  L(p,ink,w+4);L(p,'#743339',w);L(p,'#c56535',w*.62);L(p,gold,w*.22)
+ }
+ function jack(x,y,k){
+  G(x,y,0,k,k,()=>{
+   E(0,0,32,32,brass(-28,-9,33,6),ink,3)
+   E(0,0,25,25,'#31213c',wine,2)
+   for(let i=0;i<8;i++)G(0,0,i*PI/4,1,1,()=>{
+    F('M-5 -29L-5 -36L4 -36L5 -29Z','#9b4935')
+    L('M0 -20L0 -9',amber,4.5)
+    pin(0,-29,2.51)
+   })
+   E(0,0,12,12,gold,wine,2.7)
+   O(0,0,7,7,ink)
+   starInk(d,0,0,.68,cream)
+  })
+ }
+ function light(x,y,k){
+  G(x,y,0,k,k,()=>{
+   L('M0 -266L0 -41',ink,4);L('M0 -266L0 -43','#d0793d',1)
+   E(0,-45,6,9,ink,amber,2)
+   P('M-22 -22L-8 -34L0 -44L10 -32L23 -22L16 -16L-18 -16Z',brass(-21,-29,19,-18),ink,3)
+   P('M-18 -19L18 -19L14 14L0 29L-13 16Z',rad(-4,0,25,'#fffef0','#fff79b','#fe9429','#cc3a2e'),ink,3)
+   L('M-10 -18L-6 17M10 -19L6 17M-14 4L14 4',wine,2.4)
+   F('M-18 12L-8 15L0 10L9 15L17 11L13 21L0 30L-13 21Z',dark)
+   L('M-20 -22L18 -22M-13 19L0 26L13 19M0 29L0 41',gold,2.3)
+   pin(0,42,3.4)
+   haze(0,0,88,86,'#ff97377e')
+   haze(0,-2,38,54,'#ff9d2e97')
+  })
+ }
+ for(let s of [1,-1])G(s===1?0:1280,0,0,s,1,()=>{
+  rail('M-15 74Q126 58 197 101L334 163L357 171',14)
+  rail('M-15 44Q154 34 214 78L342 135',8)
+  L('M35 72L44 97M124 77L131 126M215 109L210 157M280 142L280 188M339 164L342 219',ink,8)
+  L('M36 71L45 97M125 77L132 126M214 109L211 157M280 142L281 188M339 164L343 219',amber,2)
+  for(let i=0;i<5;i++)pin(44+91*i-4.1*i*i,96+i*30.85,5.2-i*.47)
+  jack(39,64,.95);jack(127,76,.77);jack(212,105,.71);jack(280,135,.59);jack(340,163,.54)
+  // Tucked red cloth and the weave of the brass cord.
+  P('M-12 -6L353 -6Q294 18 247 57Q138 37 92 71Q67 148 40 209L22 215L-7 190Z',lin(124,-12,155,74,'#41162e','#8e2541','#662439','#2e182c'),ink,3)
+  F('M-5 120L-1 -6L101 -4Q71 27 92 51Q52 38 36 17Q33 84 -5 120Z','#651a35')
+  F('M78 -8L283 -5Q218 28 197 49Q180 22 121 38Q144 22 175 3L87 19Z','#9b3242')
+  L('M74 120Q113 35 170 51Q251 77 332 4M-2 186L18 201L39 196L55 177M6 156L20 171L48 170','#e59244',3)
+  L('M80 83Q107 37 171 46Q258 59 313 4M12 127Q62 49 38 6M52 61Q50 20 32 2','#b44848',4)
+  for(let j=0;j<7;j++)pin(114+j*24,55+4*sin(j*.8),2.8)
+  light(403,119,.94)
+  light(100,211,1.09)
+  haze(291,299,144,197,'#ed562325')
+  L('M11 492L167 457M34 496L271 443M307 437L387 421','#ffd48441',1.7)
+  haze(91,473,215,87,'#ff942454')
+ })
+ // The last undelivered bundles sit on the broad sorting ledges.
+ function packet(x,y,k,a){
+  G(x,y,a,k,k,()=>{
+   P('M-31 -24L26 -27L39 -16L35 6L-37 4L-40 -15Z',lin(-4,-13,-3,6,'#d99052','#ffcf85','#83423a'),ink,3.2)
+   L('M-36 -8L32 -6M-33 -4L32 -2M-34 0L32 2','#aa623e',1.7)
+   P('M-37 -18L-25 -32L30 -33L38 -15L-37 -12Z',lin(-22,-31,0,-13,'#db9c5c','#ffe299'),wine,2)
+   L('M-23 -30L1 -16L28 -31M-27 -13L-6 -20M27 -16L12 -22','#ac5a39',1.42)
+   L('M-36 -22L34 -24M-9 -31L-13 -11L-12 5',red,3.62)
+   E(-10,-19,6.5,5,'#bc322d',wine,1.4)
+   starInk(d,-10,-19,.45,cream)
+  })
+ }
+ packet(38,487,1.2,-.07);packet(103,485,.98,-.18);packet(45,444,1.05,.1)
+ packet(254,446,.8,-.04);packet(303,433,.68,.1)
+ packet(1145,476,1.03,.13);packet(1098,463,.85,.1);packet(1061,437,.65,-.07)
+ // Lever at the parcel foot. A curved hook returns the trim weight.
+ G(1214,485,0,1.14,1.14,()=>{
+  P('M-43 3L-33 -8L-7 -17L-7 -90L8 -91L7 -16L32 -7L41 5Z',brass(-15,-33,21,-33),ink,3)
+  L('M-34 -2L35 0M0 -94L0 -12',gold,2.1)
+  jack(1,-67,.94)
+  rail('M-6 -68Q-24 -85 -44 -107L-68 -109',8)
+  E(-67,-108,9,8,'#be3840',ink,2.6)
+  L('M-54 -100L-54 -74M-54 -76L-70 -47M-54 -76L-38 -47',amber,1.42)
+  P('M-75 -48L-33 -48Q-55 -16 -75 -48Z',brass(-68,-51,-48,-29),ink,2.4)
+  L('M-77 -47L-33 -48',gold,2.22)
+ })
+ B(0,0,1280,720,rad(625,284,729,'#49214600','#50123300','#14143118','#110d2670'))
+ // Reflected lanterns stop short of the cast's marks.
+ for(let s of [1,-1])G(s===1?0:1280,0,0,s,1,()=>{
+  haze(245,532,188,35,'#ed64303a',-.32)
+  haze(89,592,144,87,'#c63f2238',-.22)
+  for(let j=0;j<30;j++){
+   const x=n(289),y=619-x*.39+n(73)
+   O(x,y,n(19)+4,.49+r(),j%2?'#cf5b3535':'#ffc8771c')
+  }
+ })
+ // The mail guild mark is woven in the nap of the runner.
+ for(let s of [1,-1])G(640,671,0,s,1,()=>{
+  F('M0 -43L58 -35L162 -72Q168 -58 91 -30L139 -39Q133 -23 82 -18L119 -16Q112 -4 83 0L57 0L0 -2Z','#ff955617')
+  L('M0 -41L69 -34L61 -1L0 2M0 -12L69 -34M0 -32L48 -27M21 -20L61 -1','#f5904538',2.5)
+  L('M15 14Q128 15 203 -62M75 17Q158 6 199 -31','#ffab5c2d',2.3)
+  starInk(d,119,16,1.14,'#ffab5c40')
+ })
+ starInk(d,640,686,1.5,'#ee9e5644')
+ for(let j=0;j<65;j++){
+  const x=325+n(630),y=591+n(128)
+  O(x,y,2+n(15),.62,j%3?'#884a6016':'#420f2715')
+ }
+}
+
+;
+// Seven apples. One fruit silhouette is reused in both rows of the parcel.
+function postParcel(d,o={}){
+ const {G,P,L,E,lin,rad}=d,{sin,cos,min,max,PI}=Math,t=o.t||0,u=max(0,min(1,o.open||0)),a=u*u*(3-2*u)
+ const I='#281d3d',B='#70283d',R='#ba3034',C='#ff5630',A='#d47631',Y='#ffd260',W='#fff2be',M='#fffce6'
+ const T='#164057',J='#107872',F='#44ceb1',H='#befeee'
+ const p=(s,c,b=I,w=1.46)=>P(s,c,b,w),f=(s,c)=>P(s,c,null),e=(x,y,r,c)=>E(x,y,r,r,c,null)
+ const shine=(x,y,k)=>starInk(d,x,y,k,M),gold=(x,y,X,Z)=>lin(x,y,X,Z,A,Y,W,Y,A)
+ const wax=lin(-6,-8,5,7,H,F,J,T),pulse=.5+.5*sin(t*4.1)
+ function seal(x,y,k){
+  G(x,y,0,k,k,()=>{
+   p('M-9 0Q-11 -6 -6 -7Q-2 -12 2 -9Q9 -10 9 -4Q12 1 8 4Q7 10 1 9Q-7 12 -7 6Q-11 5 -9 0Z',wax,T,1.5)
+   E(0,0,6.8,6.8,J,H,.9)
+   p('M-5 -3L5 -3 5 3 -5 3Z',Y,I,.7)
+   p('M-5 -3L0 1 5 -3Z',W,B,.65)
+   e(0,1,1.24,R);shine(-5,-5,.47)
+  })
+ }
+ function apple(tiny){
+  p('M0 -23C-21 -37 -42 -22 -34 6Q-27 34 -10 34Q-3 30 4 33C25 40 40 0 34 -15Q25 -36 0 -23Z',rad(-14,-16,55,'#ffd678',C,'#e41c35','#a51939','#5b2241'),I,tiny?3:1.88)
+  f('M-30 3Q-17 25 6 24L-1 26Q15 31 28 12Q18 35 6 31Q-4 27 -10 31Q-24 30 -30 3Z','#ff7543')
+  f('M-26 -11Q-24 -23 -11 -21L-3 -17Q-16 -18 -19 -6Z M20 -23Q33 -17 30 -4L26 -11Z',Y)
+  E(-19,-13,6.2,3.6,M,null);e(-26,-6,2.38,W)
+  L('M-10 -17Q0 -10 11 -17',B,tiny?3:1.52)
+  p('M-2 -15Q2 -27 -7 -37L-2 -39Q5 -32 2 -15Z',A,I,tiny?2.8:1.44)
+  G(1,-28,.04*sin(3.8*t),tiny? .9:1,tiny? .78:1,()=>{
+   p('M0 2Q4 -16 29 -12Q25 4 0 2Z',lin(10,-12,12,3,'#e9f471','#88ce42',J),T,tiny?3:1.42)
+   L('M2 0L21 -9M10 -4L16 -3',W,tiny?2.8:1.14)
+  })
+  if(tiny)return
+  L('M-27 11L-23 18M-21 21L-16 25M22 16Q29 6 29 -3M-5 -36L-2 -32',W,1.67)
+  f('M-32 -1Q-30 8 -24 6C-16 2 -21 17 -15 16Q-13 15 -15 10Q-17 1 -9 3C-4 6 -6 -3 -2 -8Q-9 -8 -15 1Q-27 5 -32 -1Z',Y)
+  L('M-26 4L-21 3M-17 13L-17 10M-10 0L-6 -3',M,1.32)
+  for(let [x,y] of [[-26,8],[-10,8],[12,18],[22,-7],[24,-4],[18,10],[16,14],[4,-13]])e(x,y,.91,Y)
+  L('M7 25Q14 24 17 21 M17 -14L19 -19',W,1)
+  f('M-14 19Q-8 26 -1 24L-4 22 6 22Q-7 22 -14 19Z','#f3a341')
+  shine(-10,-19,.87+.18*pulse);shine(24,-2,.54)
+ }
+ function crate(){
+  const turn=cos(PI*a)
+  function lid(){
+   if(Math.abs(turn)<.022)return
+   G(0,-17,0,1,turn,()=>{
+    p('M-43 0L43 0 45 31 -45 31Z',lin(0,0,0,31,'#ffe5a1','#d99049','#9c5032'))
+    L('M-41 9L41 9M-42 21L42 21',B,1.46)
+    L('M-41 10L41 10M-42 22L42 22',Y,1)
+    L('M-34 6Q-23 2 -12 5 M14 16L29 13M-27 26Q-21 29 -15 26',A,1.3)
+    if(turn<0){
+     L('M-38 5L-38 26 38 26 38 5Z',B,2)
+     L('M-32 8L-21 23M25 21L35 8M-15 15L16 15',W,1.28)
+     G(0,15,0,1,-1,()=>seal(0,0,.87))
+    }else{
+     L('M-43 14L43 14M-3 1L-3 30',B,5)
+     L('M-43 14L43 14M-3 1L-3 30',W,2.1)
+     G(23,14,.14,1,1,()=>{
+      p('M-12 -7L8 -7 12 -3 11 6 -12 7Z',W,B,1)
+      L('M-9 -1L-5 -3 2 3 8 -3',A,1.1)
+      e(7,-3,1.67,J)
+     })
+     seal(-3,15,1.28)
+    }
+   })
+  }
+  if(turn<0)lid()
+  p('M-43 -18L43 -18 47 14 43 36 36 40 -37 40 -44 35 -47 14Z',lin(-33,-6,27,32,B,I,A),I,1.92)
+  p('M-40 -15L40 -15 43 16 -43 16Z',lin(-12,-20,11,26,B,'#592336',A),A,1.69)
+  if(u>.01){
+   for(let i=0;i<3;i++)G((i-1)*24,-4.65,.15*(i-1),.31,.295,()=>apple(true))
+   for(let i=0;i<4;i++)G((i-1.5)*21.83,7,(i%2?1:-1)*.12,.297,.29,()=>apple(true))
+  }
+  if(turn>0)lid()
+  if(turn<-.5){shine(-37,-11,.31+.12*pulse);shine(37,-13,.23+.13*pulse)}
+  p('M-47 13L47 13 43 36 37 40 -37 40 -44 35Z',lin(0,14,0,41,'#f6aa4f','#ac562e','#783038'))
+  L('M-45 25L44 25 M-41 36L42 36',B,1.41)
+  L('M-45 16L45 16M-41 26L40 26',Y,1.22)
+  L('M-30 22L-20 20M5 32Q16 28 25 31M19 22L24 21',A,1.68)
+  L('M15 20L25 19 M11 34L19 33 M-27 33L-21 34 M-25 18L-17 18',Y,.84)
+  for(let s of [-1,1])G(0,0,0,s,1,()=>{
+   p('M30 13L39 13 36 40 27 40Z',lin(28,20,37,22,B,J,T))
+   p('M29 14L41 14 40 20 29 20Z M28 32L38 32 37 38 27 38Z',gold(30,14,39,36),B,1)
+   L('M34 21L33 29 M37 22L36 27',F,1.05)
+   e(35,17,1.6,B);e(32,35,1.38,B)
+   p('M38 -19L45 -19 45 -14 38 -14Z',Y,B,1)
+  })
+  G(-6,26,-.075,1,1,()=>{
+   p('M-18 -6L8 -7 17 -2 13 6 -18 6Z',W,B,1)
+   L('M-15 2L-9 -3 -6 0 -4 -2 1 2Z',J,1.41)
+   seal(10,0,.74)
+  })
+ }
+ function cut(){
+  // A transverse slice leaves five chambers pointing out from the flower end.
+  G(11,-9,.16,.94,.94,()=>{
+   p('M-34 1Q-38 -27 -17 -29Q-7 -34 5 -31C28 -39 43 -14 37 6Q29 25 4 24Q-20 29 -34 1Z',lin(0,-28,0,27,C,R,B),I,1.97)
+   p('M-33 -4C-35 -23 -20 -34 -2 -29Q15 -34 26 -25Q43 -16 33 2C15 21 -27 16 -33 -4Z',lin(0,-23,1,11,M,W,'#f3b26d'),R,2.73)
+   L('M-22 -24Q-15 -30 -4 -27M8 -28L16 -27M22 18L28 14',W,1.4)
+   p('M5 -22L9 -15 20 -16 12 -11 15 -4 7 -9 3 -6 -5 -14 2 -14Z','#e8ab58',A,1.13)
+   E(6,-16,1.6,3.47,B,null);E(12,-12,2.57,1.67,B,null)
+   e(12,-12,1.03,Y);e(6,-18,.88,M)
+   L('M21 -18L14 -14 M9 -19L11 -17 M23 -2L27 -6',M,1.4)
+  })
+  G(-9,9,-.18,1,1,()=>{
+   p('M-34 -2Q-35 -29 -9 -30L4 -27Q32 -32 35 -6C39 23 25 35 -4 33Q-35 35 -34 -2Z',lin(-35,4,32,5,B,C,R,'#e44633',B),I,1.98)
+   L('M-28 19Q-22 30 -5 30 M5 30Q14 31 22 26',Y,1.78)
+   p('M-34 -8Q-32 -34 -12 -34L2 -31Q25 -36 33 -16C41 6 25 24 7 24Q-5 28 -19 23Q-37 16 -34 -8Z',rad(-13,-9,43,M,'#ffecb0','#f4b854'),R,2.51)
+   L('M-31 -14Q-24 -33 -8 -31 M6 -29Q24 -31 30 -15 M21 17L26 13',M,1.4)
+   G(0,-3,.1,1,.87,()=>{
+    p('M0 -21L6 -7 21 -6 9 4 13 17 0 10 -13 17 -9 4 -21 -6 -6 -7Z',rad(0,0,21,B,'#ae452b',A,Y),'#d88c3a',1.37)
+    for(let n=0;n<5;n++)G(0,0,n*2*PI/5,1,1,()=>{
+     p('M0 -3Q-6 -12 0 -14Q6 -12 0 -3Z',lin(-3,-9,3,-8,I,B,I),B,1.12)
+     E(-.69,-10.2,.76,1.69,Y,null)
+     L('M-5 -12L-2 -18 M3 -19L4 -16',M,1.26)
+     e(-6,-21,1.24,'#f3bf61');e(-1,-22,.89,M)
+    })
+    shine(0,0,.77)
+   })
+   L('M-28 -9Q-32 3 -23 9 M8 18L17 14 M24 8L28 2',Y,1.16)
+   shine(-25,-12,.6+.14*pulse)
+  })
+  E(31,25,5.3,3.88,Y,A,1.04);e(29,24,1.52,M);e(41,28,2.7,W)
+ }
+ function ticket(){
+  p('M-47 -24L-43 -29 42 -29 47 -25 47 -8Q37 0 47 8L47 25 43 29 -43 29 -47 25 -47 8Q-38 0 -47 -8Z',lin(-36,-27,29,28,'#db843f',W,'#f1bb71','#b46439'),I,1.94)
+  p('M-42 -24L23 -24 23 23 -42 23 -42 10Q-34 0 -42 -11Z',lin(0,-21,0,19,I,T,J,F),B,1.36)
+  p('M-40 -22L22 -22 22 -18 -40 -18Z',gold(-40,-22,19,-19),B,.86)
+  E(9,-8,8,8,gold(1,-8,14,-3),null)
+  for(let [x,y] of [[-34,-11],[-18,-14],[0,-11],[18,-13]])shine(x,y,.44)
+  p('M-38 3L-26 -10 -20 -4 -11 -16 1 -4 4 -7 12 0 18 -5 22 6 20 13 -36 12Z',lin(-17,-13,-5,11,H,'#659fa9',T),T,1.03)
+  f('M-32 -4L-26 -11 -21 -5 -25 -6 -26 -4 -27 -7Z M-22 -1L-11 -16 0 -4 -6 -7 -4 -2 -11 -8 -13 -5 -15 -6Z M-1 -2L5 -8 13 1 6 -2 5 -1 3 -5Z',M)
+  f('M-34 8Q-23 0 -18 2Q-14 -3 -5 4L12 2 23 9 21 14 -39 14Z',T)
+  L('M-40 16L20 16 M-40 20L20 20',Y,1.36)
+  // The little engine points to the unpunched half of the stub.
+  for(let j=-2;j<=0;j++)G(j*13-2,9,0,1,1,()=>{
+   p('M-6 -5L5 -5 6 4 -6 4Z',R,I,1.12)
+   L('M-6 -6L5 -6 M-4 -2L-1 -2 M1 -2L4 -2',W,1.76)
+   e(-3,5,1.86,I);e(3,5,1.86,I)
+  })
+  p('M4 4L6 4 6 -2 11 -2 11 4 19 7 19 12 4 12Z',A,I,1.11)
+  L('M4 0L12 0M4 5L14 5 M13 8L17 9',Y,1.32)
+  L('M-36 10L1 10',A,.97)
+  E(9,12,3.68,3.68,I,Y,.96);e(9,12,1.38,W)
+  f('M8 -3Q5 -6 10 -7Q15 -8 12 -11Q17 -8 14 -6L9 -4Z',M)
+  L('M-41 -27L-35 -26M-11 -27L-4 -26M8 26L12 25M-34 27L-26 26','#cd8b45',1.23)
+  L('M-40 -27L-22 -27 M26 -26L41 -26 44 -23M31 26L42 26 44 24',W,1.06)
+  L('M26 -23L26 -18M26 -15L26 -9 M26 -6L26 -1 M26 2L26 8 M26 12L26 17 M26 20L26 24',B,1.19)
+  E(35,-16,4.38,4.38,B,A,1.33);e(35,-16,2.76,I)
+  L('M31 12L39 12M30 15L38 15 M30 20L33 20 M35 20L40 20',B,1.27)
+  L('M-33 -14L-32 -14 M-6 -11L-3 -10M0 18L10 18',H,.87)
+  seal(34,-1,.87)
+  shine(-8,-21,.5+.16*pulse)
+ }
+ function pie(){
+  E(0,12,48,27.3,T,I,1.92)
+  E(0,9,48,26,lin(0,-16,1,38,H,M,W,'#bb7847'),I,1.36)
+  E(0,9,43.4,21.78,null,J,1.39)
+  E(0,11,39,17.38,gold(-25,19,36,12),A,.96)
+  L('M-42 17Q-36 25 -23 28 M-20 29L-11 31M31 24L37 20',M,1.45)
+  // Crisp lower crust and fruit in alternating layers.
+  p('M-35 -15L-15 -27 33 -14 31 11 14 19 -28 24 -37 19Z',lin(-29,-18,-3,24,A,B,R,A),I,1.81)
+  p('M-37 12Q-32 15 -25 12L26 1 32 -4 32 10 12 17 -29 25 -36 20Z',lin(-36,14,32,10,A,W,Y,A,'#a84723'),B,1.4)
+  f('M-34 9L-22 7 -19 10 -8 7 -3 9 8 3 17 4 29 -6 31 2 14 8 -17 15 -25 14 -34 18Z',B)
+  for(let j=0;j<4;j++)G(-27+j*14,12.4-j*2.36,.07*j-.24,1,.89,()=>{
+   p('M-5 0Q0 -10 9 -8Q6 -3 9 1Q2 2 -5 5Z',lin(-2,-8,2,4,Y,'#ff8437',R),B,1.04)
+   L('M-2 0Q2 -3 6 -4',W,1.49)
+   E(8,5,1.95,1.19,B,null)
+  })
+  L('M-30 19L-25 18 M-14 18L-3 15 M4 13L17 11',W,1.52)
+  // Scallops along the high edge catch the light above a star-shaped vent.
+  p('M-39 5L-35 -7Q-21 -33 17 -34L36 -9 33 -2 -25 9 -32 6Z',lin(2,-22,9,9,Y,A,'#a6492d'),I,1.72)
+  p('M-38 2Q-32 -27 12 -35L20 -32 35 -9 29 -6 -34 4Z',rad(-10,-20,43,W,Y,'#ed8a30',A),B,1.09)
+  for(let [x,y,r] of [[-36,-4,-1],[-31,-13,-.84],[-23,-21,-.65],[-14,-27,-.5],[-4,-31,-.29],[7,-34,-.21],[17,-34,.32]]){
+   G(x,y,r,1,1,()=>{
+    p('M-7 2Q-8 -6 -1 -6Q7 -7 7 1L3 4 -3 4Z',lin(-6,-7,2,4,A,Y,A),B,1.12)
+    L('M-5 -3Q0 -7 4 -3',W,1.4)
+    L('M-1 -1L0 2',B,.76)
+   })
+  }
+  p('M0 -28L5 -20 17 -19 9 -13 12 -6 1 -9 -11 -4 -8 -12 -17 -16 -5 -19Z',lin(-8,-18,4,-9,B,R,C,B),B,1.44)
+  f('M-7 -16Q-3 -12 4 -17L6 -13 1 -11 -5 -12Z',Y)
+  L('M-17 -13L-10 -11M-11 -2L0 -7 11 -4 M13 -13L18 -16',M,1.42)
+  L('M-25 -9L-21 -7M-24 -6L-21 -4M19 -14L22 -10M22 -16L25 -11',A,1.33)
+  f('M-16 10Q-4 10 -1 5L4 4Q2 12 -3 13L-10 16Z',C)
+  L('M-12 12L-4 11 -1 9 M6 10L9 8 12 8 M11 6Q17 6 18 2 M-26 13L-18 11',Y,1.81)
+  L('M-6 16Q-4 13 -1 16 M-33 20L-30 21 M-15 21L-12 20 M0 18L6 17',A,1.05)
+  p('M-32 6Q-19 6 -24 12C-26 15 -23 18 -21 15Q-19 12 -18 8Q-9 10 -7 2Z',C,B,1.02)
+  L('M-24 7Q-18 8 -22 13',Y,1.31)
+  for(let [x,y,r] of [[15,21,1.9],[23,17,1.3],[6,24,1.6],[24,14,.99],[-11,-22,.92],[8,-25,1.3],[-10,1,.96]])e(x,y,r,A)
+  G(28,8,.03*sin(t*4),1,1,()=>{
+   p('M0 5Q-13 8 -17 1Q-13 -5 -1 2Q-3 -7 9 -12Q15 -3 0 5Z',lin(5,-9,0,6,'#c8f55b','#72bb50',J),T,1.17)
+   L('M-12 1L-1 4 8 -7M3 -1L4 -5',W,1)
+   E(3,8,5.38,5.78,rad(1,5,9,C,R,B),B,1.12)
+   e(1,6,1.12,M)
+  })
+  L('M-9 28L-5 30 M-4 29L0 31 M3 29L7 29',J,.94)
+  shine(-25,-21,.59+.12*pulse);shine(5,-16,.52);shine(32,13,.57)
+ }
+ switch(o.kind){
+  case 'crate':G(0,-10.5+14.5*max(0,-cos(PI*a)),0,1,1,crate);break
+  case 'ticket':ticket();break
+  case 'cut':cut();break
+  case 'pie':pie();break
+  default:G(0,3,0,1,1,()=>apple(false))
+ }
+}
+
+;
+// The sorting office. The fields record milestones, never a mid-air collision.
+const POST_TITLE='사과가 일곱 개'
+const POST_SLOT=SLOT+'/window0'
+const POST_PAGES=['box','inspect','gate','fight','bill','beat','script','share','answer','platform']
+BOOK.apple={name:'첫눈사과',tip:'서리가 내려도 별 모양 씨방에 단물이 남는다. 0번 창구에서 편지를 보낸 뒤 누룽과 함께 작물을 거두면 얻는다.'}
+BOOK.starpie={name:'별사과 파이',tip:'파이 가운데에 별 하나를 내고 눈 녹은 시럽을 붓는다.'}
+FOOD.starpie={needs:{apple:1,seed:1},method:'돌판에 접어 굽기',stat:'max',gain:10,boost:'fury',power:6,label:'체력',effect:'타격 +6',energy:25,flavor:'불',note:'뜯어 주는 쪽은 가장자리. 잼이 흘러나오는 쪽은 먼저 우는 사람.'}
+SPECIES.owl={name:'봉투리',food:'들쥐와 낙과',role:'앉은자리에서 겨울을 보내는 대신 쌓아 둔 편지의 향을 따라 먼 고개를 건넌다.',body:'접히는 깃과 밀랍 부리',hint:'가마턱에서 0번 창구로 가자. 목과 깃을 휘감은 반송 띠를 풀어 준다.',hp:97,size:1.46,element:'바람',color:'#e9ba84'}
+function newPost(){return {v:1,page:'box',clues:0,first:0,grade:0,reply:0,seen:0,best:0,night:0,guide:0}}
+function validPost(r){
+ const i=POST_PAGES.indexOf(r?.page)
+ if(!r||typeof r!=='object'||Array.isArray(r)||r.v!==1||i<0||Object.keys(r).length!==10)throw Error('bad post')
+ const cap={clues:7,first:3,grade:3,reply:3,seen:7,best:3,night:3,guide:1}
+ for(let n in cap)if(!Number.isInteger(r[n])||r[n]<0||r[n]>cap[n])throw Error('bad window '+n)
+ if(i<3&&r.guide||!i&&r.clues||i>=2&&!r.clues||!!r.clues!==!!r.first||r.first&&!(r.clues&(1<<(r.first-1)))||
+    !!r.grade!==(i>=4)||!!r.reply!==(i>=8)||!!r.best!==!!r.reply||!!r.seen!==!!r.reply||
+    r.reply&&(!(r.seen&(1<<(r.reply-1)))||r.best<r.grade)||r.night&&i!==9)throw Error('impossible parcel')
+ return r
+}
+function postRead(db){return readForest(db,POST_SLOT,validPost,newPost)}
+function postActive(g){return activeKiln(g)?.post}
+function postKnown(g){return !!g.s.grove?.kiln?.post?.reply}
+function validOwl(s){
+ const open=!!s.grove?.kiln?.post?.reply
+ if(!!s.known.owl!==open||!open&&(s.inv.apple||s.inv.starpie||s.ate.starpie||s.made.starpie||s.buff?.key==='starpie'))throw Error('impossible apple')
+}
+function postGrant(g,r){
+ if(!r?.reply||g.s.known.owl)return
+ g.s.known.owl=true;g.give('apple',1)
+}
+function postStart(g,solo=false){
+ if(g.practice||postActive(g)||activeWing(g))return
+ if(solo){
+  if(g.screen!=='title')return
+  const info=postRead(g.storage)
+  g.wood={...info,guest:true,postOnly:true,base:info.r,t:0,age:0,paused:false,peek:-1,kiln:{keys:new Map(),t:0,age:0}}
+  g.screen='forest'
+ }else{
+  const k=activeKiln(g)
+  if(!k||g.wood.paused||k.again||k.log||k.preview||k.r.step!=='home')return
+ }
+ const w=g.wood,k=w.kiln,book=solo?w.base:k.book.post||newPost()
+ const p=k.post={solo,book,r:book,again:false,night:false,t:0,age:0,peek:0,leaf:0,preview:false,offer:null,tries:0,knocks:'',hint:'',fight:null}
+ if(!solo&&!k.book.post&&!w.blocked){
+  const alt=postRead(g.storage)
+  if(!alt.blocked&&!alt.recovered&&alt.r.page==='platform')p.offer=alt
+ }
+ rainClear(g);postPage(g,book.page,'',false)
+}
+function postSave(g){
+ const p=postActive(g)
+ if(!p||p.preview||p.book.page==='box')return false
+ if(p.solo)return woodRecord(g)
+ activeKiln(g).book.post=p.book
+ return rainWrite(g)
+}
+function postExit(g){
+ const w=g.wood,k=w.kiln,p=k.post
+ if(!p.preview&&!p.again)postSave(g)
+ rainClear(g)
+ if(p.solo){g.screen='title';g.wood=null;return}
+ k.post=null;k.age=0;w.paused=w.saved=false
+}
+function postAdopt(g){
+ const w=g.wood,k=w.kiln,p=k.post
+ if(p.solo||p.again||!p.preview||!p.offer||k.book.post||w.blocked)return
+ const other=postRead(g.storage)
+ if(other.recovered||other.blocked||other.a!==p.offer.a||other.b!==p.offer.b){
+  w.notice='다른 창에서 열차표가 바뀌었다. 가마턱에 돌아갔다가 다시 오자.';return
+ }
+ const record={...other.r},old=g.s
+ let ok
+ if(w.guest){
+  k.book.post=record;ok=woodRecord(g)
+  if(!ok)delete k.book.post
+ }else{
+  g.s=JSON.parse(JSON.stringify(old));g.s.grove.kiln.post=record
+  postGrant(g,record);ok=woodRecord(g)
+  if(ok){w.r=w.base=g.s.grove;k.r=k.book=w.base.kiln}
+  else g.s=old
+ }
+ if(!ok){w.notice='열차표를 옮기지 못했다. 원래 기록을 보관했다.';return}
+ p.r=p.book=record;p.offer=null;p.preview=false
+ postPage(g,'platform','join',false)
+}
+function postPage(g,page,cue='softKnock',record=true){
+ const w=g.wood,p=postActive(g)
+ rainClear(g)
+ p.r.page=page;p.age=p.peek=p.leaf=0;p.hint=p.knocks='';p.fight=null;p.knockTime=-1;p.knockLast=-1
+ w.paused=w.saved=false
+ if(page==='fight')postBattle(g,!p.night&&!!p.r.guide)
+ if(page==='beat')postListen(g)
+ if(cue)g.beep(cue)
+ if(record&&!p.again)postSave(g)
+}
+function postSend(g,choice){
+ const p=postActive(g),r=p.r
+ if(r.page!=='share'||r.reply||p.night||![1,2,3].includes(choice))return
+ r.reply=choice;r.seen=p.book.seen|(1<<(choice-1));r.best=max(p.book.best,r.grade)
+ if(p.again){p.book.seen=r.seen;p.book.best=r.best}
+ else if(!g.wood.guest)postGrant(g,r)
+ postPage(g,'answer','callBack',false);postSave(g)
+}
+function postReplay(g,night=false){
+ const p=postActive(g)
+ if(p.book.page!=='platform')return
+ p.again=true;p.night=night;p.tries=0;p.r=newPost()
+ if(night)Object.assign(p.r,{clues:p.book.clues,first:p.book.first})
+ postPage(g,night?'fight':'box','littleBell',false)
+}
+function postFirst(g){
+ const p=postActive(g)
+ p.again=p.night=false;p.r=p.book;p.tries=0
+ postPage(g,'platform','',false)
+}
+
+;
+// The bird is never the damage target. Each counter breaks a paper seal.
+// There is no countdown until the player has placed two partners.
+const POST_ATTACK=['칼바람','쇳덩이','먹그물']
+const POST_FRIEND=['mote','hearth','cinder']
+const POST_MARK=['≈','◆','✣']
+const POST_COLOR=['#90faf1','#ffb680','#ffe668']
+function postName(g,n){return n===0?forestName(g):n===1?'누룽':'잉걸'}
+function postBattle(g,guide){
+ const p=postActive(g),prior=activeKiln(g).book
+ const bonus=p.night?0:prior?.flow||0,life=(p.night?3:4)+ +(bonus===2)
+ const size=p.night?11:7
+ const f=p.fight={size,hp:size,life,max:life,round:0,armor:bonus===1,bond:bonus===3?1:0,bonus,
+  queue:[],cast:null,pair:[],guide,used:guide,perfect:0,bad:0,links:0,lost:false,won:false,
+  reward:0,turn:false,word:'',swing:0}
+ postDeal(p,f)
+}
+function postDeal(p,f){
+ const i=(p.r.first-1+f.round*2+floor(f.round/3)+p.tries+(p.night?1:0))%3
+ const j=(i+1+((p.r.clues+f.round+floor(f.round/2))%2))%3
+ f.turn=f.round>0&&(f.round%2===1||p.night&&f.round%3===2)
+ f.pair=[i,j];f.queue=[];f.cast=null
+}
+function postPlan(f){return f.turn?[f.pair[1],f.pair[0]]:f.pair}
+function postCast(g,p,f,i,team=false){
+ const hit=p.night?.92:team?1.31:i===0?1.25:1.08
+ const opp=postPlan(f)[i]
+ f.cast={i,team,opp,pal:team?3:f.queue[i],t:0,after:0,hit,span:p.night?.236:team?.456:.378,
+  contact:false,last:false,tapped:0,crush:false,land:false,spared:false}
+ f.word=''
+ g.beep(team?'join':i?'warn':'swing')
+}
+function postCommand(g,id){
+ const p=postActive(g),f=p?.fight
+ if(!f||f.won||f.lost||g.wood.paused)return
+ const c=f.cast
+ if(c){
+  if(id==='pulse'&&!c.contact&&!c.tapped){
+   c.tapped=c.t+1e-6>=c.hit-c.span?1:-1
+   g.beep(c.tapped===1?'parry':'softKnock')
+  }
+  return
+ }
+ if(id==='undo'&&f.queue.length){f.queue.pop();g.beep('softKnock');return}
+ if(id==='coach'&&!p.night){
+  f.guide=!f.guide
+  if(f.guide){f.used=true;if(f.queue.length&&f.queue[0]!==postPlan(f)[0])f.queue=[]}
+  p.r.guide=+f.guide
+  if(!p.again)postSave(g)
+  g.beep('twoTaps');return
+ }
+ if(id==='trio'&&f.bond>=3&&!f.queue.length){
+  f.bond=0;f.links++;postCast(g,p,f,0,true);return
+ }
+ const pal=['pal0','pal1','pal2'].indexOf(id)
+ if(pal<0||f.queue.includes(pal)||f.queue.length>=2)return
+ f.queue.push(pal)
+ if(f.queue.length===1)g.beep('littleBell')
+ else postCast(g,p,f,0)
+}
+function postContact(g,p,f,c){
+ if(c.contact)return
+ c.t=c.hit;c.contact=true
+ const guard=c.tapped===1
+ c.land=c.team||c.pal===c.opp
+ c.crush=c.land&&(c.team||guard)
+ if(c.land){
+  if(guard)f.perfect++
+  const damage=c.damage=min(f.hp,c.team?3+ +guard:1)
+  f.hp=max(0,f.hp-damage)
+  if(!c.team)f.bond=min(3,f.bond+1+ +guard)
+  c.last=!f.hp
+  f.word=c.team?'셋이서 띠 '+damage+'겹을 갈랐다!':guard?'정확한 박자!　유대 +2':'띠 한 겹을 끊었다!　유대 +1'
+ }else{
+  f.bad++
+  c.spared=guard||f.armor
+  if(!c.spared)f.life--
+  else if(!guard)f.armor=false
+  f.word=guard?'박자를 맞춰 몸을 피했다.':c.spared?'가마턱의 유리막이 대신 맞았다.':'다른 친구가 필요해!　체력 −1'
+ }
+ g.contactFrame=true
+ const big=c.last||c.crush
+ c.stop=c.last?.126:big?.086:.055
+ f.swing=big?.29:0
+ g.beep(c.last?'impactEnd':big?'impactHard':c.spared?'parry':'impact')
+}
+function postOutcome(g,p,f){
+ const medal=1+ +(!f.bad&&!f.used)+ +(f.perfect>=2&&!!f.links&&!f.used)
+ if(p.night){
+  p.book.night=max(p.book.night,medal);f.reward=medal;f.won=true
+  postSave(g);g.beep('callBack');return
+ }
+ p.r.grade=medal
+ postPage(g,'bill','twoTaps')
+}
+function postMode(c){
+ return !c?0:c.contact?4:c.tapped===1?3:c.tapped<0?2:c.t>=c.hit-c.span?1:0
+}
+function postMotion(g,p,dt){
+ const f=p.fight,c=f.cast
+ if(!c||f.lost||f.won)return false
+ const before=postMode(c)
+ if(!c.contact){
+  c.t=min(c.hit,c.t+dt)
+  if(c.t>=c.hit-1e-8)postContact(g,p,f,c)
+  else if(before===0&&postMode(c)===1)g.beep('littleBell')
+  return before!==postMode(c)
+ }
+ c.after+=dt;f.swing=max(0,f.swing-dt)
+ if(c.last&&c.after>=1.33&&c.after-dt<1.33)g.beep('settle')
+ if(c.after<(c.last?2.19:c.crush?.73:.58))return false
+ if(!f.hp)postOutcome(g,p,f)
+ else if(!f.life){f.cast=null;f.lost=true;g.beep('fall')}
+ else if(!c.team&&c.i===0)postCast(g,p,f,1)
+ else{f.round++;postDeal(p,f)}
+ return true
+}
+function postListen(g){
+ const p=postActive(g)
+ p.knockTime=p.t;p.knockLast=-1;p.knocks='';p.hint='';p.answering=false
+}
+function postTap(g,long){
+ const p=postActive(g)
+ if(p.r.page!=='beat'||p.knockLast!==3||p.answering)return
+ p.knocks+=long?'1':'0';p.hint=''
+ g.beep(long?'postLong':'softKnock')
+ if(p.knocks.length<3)return
+ if(p.knocks==='001'){p.answering=true;p.then=p.t+.68}
+ else{p.knocks='';p.hint='문이 닫혔다. 짧은 소리 두 번, 긴 소리 한 번.'}
+}
+function postTick(g,dt){
+ const p=postActive(g)
+ dt=min(.12,dt);p.t+=dt;p.age+=dt
+ if(p.fight)return postMotion(g,p,dt)
+ if(p.r.page!=='beat')return false
+ if(p.answering&&p.t>=p.then){postPage(g,'script','littleBell');return true}
+ if(p.knockLast===3)return false
+ const sec=p.t-p.knockTime
+ const i=sec<.34?-1:sec<.79?0:sec<1.42?1:sec<2.42?2:3
+ if(i===p.knockLast)return false
+ if(i>=0&&i<3)g.beep(i===2?'postLong':'softKnock')
+ p.knockLast=i
+ return true
+}
+
+;
+const POST_END=['','아침 첫차','한입만','덜 쓴 편지']
+const POST_BACK=[null,
+ ['아침 첫차','첫차의 문이 열리자 작은 쇳조각이 달그락거렸다. 이솔이 싸 온 사과 파이가 한 판 고스란히 기울었다.\n“이걸 언제 다 먹어요?” “난 두 조각만 먹을 건데.” 문 뒤로 코가 열 개나 더 들어왔다.'],
+ ['한입만','봉투리가 앞좌석에 앉았다. 날갯죽지 아래 ‘새장에 넣을 수 있는 새만 탑승 가능’이라는 안내가 찌그러졌다.\n비오가 차장에게 말했다. “새장을 더 크게 만드셔야겠네요.”'],
+ ['덜 쓴 편지','편지 끝에 빈 줄을 남겼다. 정거장 하나를 지날 때마다 이솔이 글자를 하나씩 덧붙였다.\n열세 번째 마을에서 글이 다 찼다. 이솔이 온을 돌아봤다. “종이 더 있어?”']
+]
+function postCaption(g){
+ const w=g.wood,k=w.kiln,p=k.post,r=p.r,f=p.fight
+ const old=!p.solo&&k.book,grove=!p.solo&&!w.directRain&&w.base,wing=old?.wing?.home
+ if(w.paused)return ['역무실　·　잠시 멈춤',p.again?'처음 보낸 답장과 열차표는 보관 중이다.':p.preview?'가져올 기록을 살피고 있다.':f?'계속하면 이 자리에서 이어진다. 역을 나갔다 돌아오면 첫 띠부터 다시 도전한다.':'소포를 살핀 곳과 답장이 수첩에 남는다.','ticket']
+ if(p.preview)return ['바로 시작의 열차표',POST_END[p.offer.r.reply]+'　·　'+('★'.repeat(p.offer.r.best))+'\n이 답장을 가마턱에 잇는다. 바로 시작 기록도 그대로 남는다.','ticket']
+ if(p.leaf&&p.stay===p.leaf)return [POST_END[p.leaf],['',
+   '누룽이 파이 접시를 물고 세 번을 잡아당겼다. 온은 끝에 앉은 이솔을 보고서야 그릇을 하나 더 꺼냈다.\n“우리 자리는 다 챙겼는데 네 접시만 없었네.”',
+   '접힌 의자 뒤편에 표 한 장이 떨어졌다. 승객 한 명, 우편물 없음.\n“손님, 이제부터는 주무셔도 돼요.” 오늘 처음으로 부리 안에서 코 고는 소리가 났다.',
+   '온이 표를 반으로 접었다. “이쪽에 써. 우리 역까지는 아직 멀어.”\n창문에 입김이 찼다. 온이 동그라미를 하나 그리자 이솔이 그 안에 별을 그렸다.'][p.leaf],p.leaf===1?'hearth':p.leaf===2?'owl':'isol']
+ if(p.leaf)return p.book.seen&(1<<(p.leaf-1))?[...POST_BACK[p.leaf],'ticket']:['창밖의 다른 풍경','소포를 다시 열어 다른 문장으로 편지를 시작해 보자.','ticket']
+ if(p.peek)return [null,
+  ['이솔　·　가로로 자르면','반으로 자른 사과 한가운데 별이 떴다. 칼끝을 대지도 않은 나머지 여섯 알에도 반쯤 잘랐다 붙인 자국이 있다.\n“우리 집에선 싸우고 나면 이렇게 잘라서 한쪽을 문 밑에 밀어 넣었어.”','apple'],
+  ['온　·　상자 안감','도장이 일곱 개. 날짜가 전부 이솔 동생의 생일이다. 그런데 찍힌 해는 전부 다르다.\n“올해 것만 물기가 안 말랐어. 잠깐, 이거… 천장에서 떨어지는데?”','receipt'],
+  ['비오　·　받는 칸','“보낸 사람을 잘못 적은 게 아니에요. 돌아오고 또 돌아와서 두 칸이 포개진 거예요.”\n젖은 종이를 들추자 반송 띠 한쪽 끝이 천장 높이 끌려갔다.','bio']
+ ][p.peek]
+ if(f){
+  if(f.lost)return ['온　·　반송 처리','툭. 이마에 도장이 찍혔다. “온. 수취인 없음.”\n'+(p.night?'첫 예고가 오른쪽인 때도 있다. 긴 화살표를 따라가자.':'먼저 온 공격부터 맡기자. 이솔의 힌트를 켜면 다음 친구를 짚어 준다.'),'on']
+  if(f.won)return ['야간 분류　·　'+('★'.repeat(f.reward)),'마지막 봉투를 비우고 나니 봉투리가 비오의 모자에 조심조심 앉았다. 비오가 온에게 손을 뻗었다.\n“무게만 적어 주세요. 번지까지는 제가 갈게요.”','bio']
+  const c=f.cast,slot=f.queue.length
+  if(c){
+   const name=c.team?forestName(g)+' · 누룽 · 잉걸':postName(g,c.pal)
+   return [c.last?'마지막 반송 띠':name+'　·　'+(c.team?'셋이서 한 번에':POST_ATTACK[c.opp]),c.contact?f.word:c.tapped>0?'잡았다!':c.tapped<0?'조금 빨랐다. 친구는 계속 달린다.':postMode(c)===1?'지금!　손뼉을 치자':'두 원이 겹칠 때 손뼉을 치면 유대가 더 찬다.',c.team?'on':POST_FRIEND[c.pal]]
+  }
+  const need=postPlan(f)[slot]
+  return [(f.turn?'오른쪽부터':'왼쪽부터')+'　·　'+(slot?'둘째':'첫째')+' 친구를 고르자',
+   f.guide?POST_ATTACK[need]+'은 '+postName(g,need)+'에게!　빛나는 친구를 고르자.':
+    f.bond===3&&!slot?'유대가 찼다. 셋이 함께 띠 세 겹을 끊을 수 있다.':slot?postName(g,f.queue[0])+' 대기 중. 나머지 한 명을 고르면 바로 출발한다.':
+    f.round?f.word+'　화살표를 따라 두 명을 고르자.':'예고와 같은 무늬를 고르자. 한 합에 친구 두 명이 달린다.',f.guide?POST_FRIEND[need]:'owl']
+ }
+ switch(r.page){
+  case 'box':return ['이솔 앞으로 온 소포','보낸 사람도 이솔. 상자 안엔 사과 일곱 개.\n“해마다 동생한테 사과를 보낸 건 맞아. …근데 난 글로 했는데?”','apple']
+  case 'inspect':return ['비오　·　0번 창구',r.clues===7?'쿵! 천장 위에서 도장이 떨어졌다. 끈 끝에 누가 있다.':grove?.breakfast?'비오가 그린 지도의 끝에서 상자가 왔다. “저, 여기다 우체국 그린 적 없는데요.”':old?.oath===1?'류안이 자백서 맨 밑에 그려 둔 길이다. “범인이 저지른 죄목에 과일 도둑도 있어요?”':'물에 잠긴 골안개로 보낸 우편이 모이는 곳이다. 여기서는 받는 사람이 나타날 때까지 기차가 떠나지 않는다.','bio']
+  case 'gate':return ['봉투리　·　마지막 야간 집배원','천장이 눈을 떴다. 편지를 삼킨다는 봉투리다. 날개가 펼쳐질 때마다 새의 목에 감긴 반송 띠가 한 칸씩 조여 든다.\n'+(old?.flow===1?'서쪽 가마에서 받은 유리막이 첫 실수를 막는다.':old?.flow===2?'살려 낸 둥지의 꿀 한 모금. 체력 한 칸이 더 찼다.':old?.flow===3?'별이 보였던 밤처럼 세 친구가 모였다. 유대 하나로 시작한다.':'“온, 저 종이부터 잘라! 저러다 제 날개에 목이 졸리겠어.”'),'owl']
+  case 'bill':return ['비오　·　영수증 뒷면',(old?.oath?'“어제 잉걸 이름 적은 칸 있죠? 마을이 없어도 이름만 있으면 돌려줄 수 있대요. 일곱 통 전부요.”':'“날개 밑에 묶어 둔 편지 일곱 통. 오늘부터 마을 주소가 없어도 이름만 있으면 돌려줄 수 있대요.”')+'\n부리 안에서 마른 나무 소리가 났다. 이솔이 내 손을 붙들었다.','bio']
+  case 'beat':return ['이솔　·　문 열어 줘',p.answering?'같은 소리가 벽 너머에서 한 번 더 났다.':p.hint||(p.knockLast===3?'방금 들은 세 소리를 차례로 돌려주자. 박자는 천천히 맞춰도 된다.':old?.oath===2?'“그날 줄을 끊고 손에 남은 이 떨림을, 증언할 때도 설명을 못 했어.”':'“동생은 싸우고 나서 내 방문을 꼭 이렇게 두드렸어.”'),'isol']
+  case 'script':return ['배달 예약표　·　수몰 여드레 전','“언니가 또 미안하다고 보내면 배달하는 날 딴 사과로 바꿔 주세요. 반으로 잘라서요.”\n그 아래, 꾹꾹 눌러쓴 글씨. “나머지 반은 제가 먹으러 갈 거예요.”','receipt']
+  case 'share':return ['이솔　·　여덟 번째 편지','“편지를 일곱 장이나 썼는데 걔가 뭐 하고 지내는지 한 번을 안 물었네.”\n이솔이 ‘미안해’를 지웠다. “온, 첫 줄만 같이 써 줘.”','isol']
+  case 'answer':return [POST_END[r.reply],['',
+   '“아침은 먹었어?”\n잠깐 뒤 이솔이 물었다. “온, 나 그거 물어볼 자격 있나?” 온은 다 식은 파이를 내밀었다. “너는 아침 먹었어?”',
+   '“사과가 너무 커. 한입만 먹어 줄래?”\n봉투리가 고개를 쑥 들이밀었다. “넌 편지부터 갖다주고!” 이솔이 웃는 바람에 잼이 코에 묻었다.',
+   '“오늘은 네가 보고 싶어.”\n한참을 기다려도 이솔이 종이를 접지 않았다. “다음 줄에는 화가 났다고 쓸래. 그다음에는 또 보고 싶다고 쓰고.”'][r.reply],r.reply===2?'owl':'isol']
+  case 'platform':return ['첫눈역행　·　한 사람과 한 상자',
+    (wing?['','누가 창을 톡톡 두드렸다. 도롱집게가 물 한 컵을 얹어 두었다.','수문에 걸어 둔 가방에서 파란 집게가 승차권을 내밀었다.','우산 밑 서른여덟 마리가 일제히 작별 인사를 했다.'][wing]:!w.guest&&g.s.spoon?'어머니의 숟가락에 새긴 길 하나가 승차권 위에 포개졌다.':'봉투리가 이솔의 이름 옆에 도장을 찍었다.')+
+    '\n“애는 아직 안 왔는데요?” 차장이 상자의 빈 쪽을 보았다. “그래서 옆자리를 남겨 뒀죠.”','ticket']
+ }
+}
+
+;
+function postTitle(g){
+ const r=postRead(g.storage).r
+ return btn('station',picture('owl')+'<span>0번 창구<small>'+ (r.page==='platform'?'첫눈역 가는 길':r.page==='box'?POST_TITLE:'이어서')+'</small></span>','post-entry')
+}
+function postMenu(g){
+ const w=g.wood,p=postActive(g),r=p.r,f=p.fight
+ function m(id,title,desc='',img='',off=false){return ['kiln:'+id,title,desc,img,off]}
+ const back=m('walkBack',p.solo?'시작 화면으로':'가마턱으로')
+ if(w.paused)return [m('return0','계속하기'),...(p.again?[m('original0','첫 편지로')]:p.preview||r.page==='box'?[]:[m('write0','수첩에 쓰기')]),back]
+ if(p.preview)return [m('skip0','취소'),m('adopt0','이 수첩으로 잇기')]
+ if(p.leaf){
+  const active=p.book.seen&(1<<(p.leaf-1))
+  return [m('before0','앞장'),m('after0','뒷장'),m('fold0','닫기'),...(active?[m('ride0',p.stay?'처음부터 보기':['','접시를 놓는다','의자를 접는다','표를 건넨다'][p.leaf])]:[])]
+ }
+ if(p.peek)return [m('put0','다시 살피기'),m('look0','띠를 잡는다')]
+ if(f){
+  if(f.won)return [m('original0','첫 편지로'),m('night0','다시 도전')]
+  if(f.lost)return [m('retry0','한 번 더'),p.night?m('original0','첫 편지로'):m('guide0','힌트와 도전')]
+  if(f.cast)return [m('pulse',f.cast.contact?'부딪쳤다':f.cast.tapped>0?'정확해!':f.cast.tapped?'조금 일러!':postMode(f.cast)===1?'지금! 손뼉':'손뼉 준비','','',!!f.cast.tapped||f.cast.contact)]
+  return POST_FRIEND.map((img,n)=>m('pal'+n,postName(g,n),POST_MARK[n]+' '+POST_ATTACK[n],img,f.queue.includes(n)||f.guide&&postPlan(f)[f.queue.length]!==n)).concat(
+   f.queue.length?[m('undo','취소')]:[m('trio','셋이 함께','유대 '+f.bond+' / 3','on',f.bond<3)])
+ }
+ switch(r.page){
+  case 'box':return [m('open0','소포를 연다','0번 창구','apple'),...(p.offer&&!p.again?[m('bring0','완주한 열차표 가져오기')]:[])]
+  case 'inspect':return ['사과를 자른다','상자 안감','받는 칸'].map((s,i)=>m('clue'+i,s,r.clues&(1<<i)?'다시 보기':'살펴보기',['apple','receipt','bio'][i])).concat(r.clues?[m('look0','띠를 잡는다','천장 위','owl')]:[])
+  case 'gate':return [m('brave0','띠를 끊는다','직접 지휘','on'),m('guide0','이솔과 도전','힌트 켜기','isol')]
+  case 'bill':return [m('listen0','부리에 귀를 댄다')]
+  case 'beat':{
+   const lock=p.knockLast!==3||p.answering
+   return [m('short0','톡','짧게','',lock),m('long0','토옥','길게','',lock),m('again0','다시 듣기','','',lock)]
+  }
+  case 'script':return [m('writeBack','종이를 건넨다')]
+  case 'share':return [m('line1','아침은 먹었어?'),m('line2','사과가 너무 커.'),m('line3','오늘은 네가 보고 싶어.')]
+  case 'answer':return [m('board0','나머지 반쪽을 싼다','첫눈역행','ticket')]
+  case 'platform':return [m('pages0','기차에 탄다','보낸 편지','ticket'),m('againBox','다른 답장','첫 결정 유지'),m('night0','야간 분류','띠 열한 겹','owl'),back]
+ }
+ return []
+}
+function postKey(g,code){
+ if(code==='Escape')return 'kiln:pause'
+ const p=postActive(g),f=p.fight
+ if(!g.wood.paused&&f&&!f.lost&&!f.won){
+  if(!f.cast&&code==='KeyH'&&!p.night)return 'kiln:coach'
+  if(f.cast&&['Space','KeyF','KeyJ','KeyK','KeyL','Enter'].includes(code))return 'kiln:pulse'
+ }
+ const n=/^Digit[1-4]$/.test(code)?+code[5]-1:['KeyJ','KeyK','KeyL','KeyU'].indexOf(code)
+ const opt=postMenu(g)[n<0&&['KeyF','KeyC'].includes(code)?3:n]
+ return opt&&!opt[4]?opt[0]:null
+}
+function postAction(g,opt,id){
+ const w=g.wood,p=postActive(g),r=p.r
+ if(['sound','shake','high','fps'].includes(id)){click(g,opt,id);return true}
+ if(id==='kiln:pause'||id==='kiln:return0'&&w.paused){
+  rainClear(g);w.paused=!w.paused;w.saved=false;return true
+ }
+ if(id==='kiln:coach'&&p.fight&&!w.paused){postCommand(g,'coach');return true}
+ if(!postMenu(g).some(row=>row[0]===id&&!row[4]))return true
+ const key=id.slice(5)
+ switch(key){
+  case 'walkBack':postExit(g);break
+  case 'write0':w.saved=postSave(g);break
+  case 'bring0':p.preview=true;break
+  case 'skip0':p.preview=false;w.notice='';break
+  case 'adopt0':postAdopt(g);break
+  case 'open0':p.offer=null;postPage(g,'inspect','twoTaps');break
+  case 'clue0':case 'clue1':case 'clue2':
+   p.peek=+key[4]+1;p.age=0
+   if(!r.first)r.first=p.peek
+   r.clues|=1<<(p.peek-1);g.beep(p.peek===1?'ricePuff':'find')
+   if(!p.again)postSave(g)
+   break
+  case 'put0':p.peek=0;p.age=0;break
+  case 'look0':postPage(g,'gate','warn');break
+  case 'brave0':case 'retry0':case 'guide0':{
+   if(p.fight?.lost)p.tries++
+   r.guide=+!!(key==='guide0'||p.fight?.guide)
+   postPage(g,'fight','swing')
+   break
+  }
+  case 'listen0':postPage(g,'beat','');break
+  case 'again0':postListen(g);break
+  case 'short0':case 'long0':postTap(g,key==='long0');break
+  case 'writeBack':postPage(g,'share','littleBell');break
+  case 'line1':case 'line2':case 'line3':postSend(g,+key[4]);break
+  case 'board0':postPage(g,'platform','join');break
+  case 'pages0':p.leaf=r.reply;p.stay=0;p.age=0;break
+  case 'ride0':p.stay=p.stay?0:p.leaf;p.age=0;g.beep(p.stay?'twoTaps':'softKnock');break
+  case 'before0':case 'after0':p.leaf=(p.leaf+(key==='before0'?1:0))%3+1;p.stay=0;p.age=0;g.beep('get');break
+  case 'fold0':p.leaf=0;break
+  case 'againBox':postReplay(g);break
+  case 'night0':postReplay(g,true);break
+  case 'original0':postFirst(g);break
+  default:postCommand(g,key)
+ }
+ return true
+}
+function postPanel(g,opt){
+ const w=g.wood,k=w.kiln,p=k.post,r=p.r,f=p.fight,live=f&&!f.lost&&!f.won&&!w.paused,c=live&&f.cast
+ const [who,text,icon]=postCaption(g),keys=['J','K','L',live?'F':'4']
+ const label=(key,s)=>(opt.touch?'':'<kbd>'+key+'</kbd>')+s
+ const head=w.paused?'0번 창구':p.night?'야간 분류':p.leaf?'첫눈역행 '+p.leaf+' / 3':live?'봉투리':POST_TITLE
+ const opts=w.paused?'<div class="fern-options">'+btn('sound',opt.sound?'소리 끄기':'소리 켜기')+btn('shake','흔들림 '+(opt.shake?'끄기':'켜기'))+btn('high','고대비 '+(opt.high?'끄기':'켜기'))+(opt.touch?btn('fps',opt.fps+' FPS'):'')+'</div>':''
+ let bar='',info='',cue='',hint=w.paused?w.saved?'수첩에 적었다.':'':p.solo&&r.page==='box'&&!p.preview&&!p.again?'바로 시작　·　따로 저장':''
+ if(live){
+  const sign=(n,i)=>'<span class="stamp s'+n+(c&&!c.team&&c.opp===n||!c&&f.queue.length===(f.turn?1-i:i)?' current':'')+'">'+POST_MARK[n]+' '+POST_ATTACK[n]+'</span>'
+  const coaching=p.night||c?'':btn('kiln:coach',label('H',f.guide?'힌트 끄기':'힌트 켜기'),'post-help')
+  bar='<div class="post-vitals"><b>체력 '+f.life+' / '+f.max+(f.armor?' + ◇':'')+'</b><b>반송 띠 '+f.hp+' / '+f.size+'</b><b>유대 '+f.bond+' / 3</b></div>'
+  if(!c)cue='<div class="post-pair">'+sign(f.pair[0],0)+'<b>'+(f.turn?'←':'→')+'</b>'+sign(f.pair[1],1)+coaching+'</div>'
+ }else if(!w.paused&&!p.preview&&!p.leaf){
+  if(r.page==='beat'){
+   const tags=(s)=>'<span>'+[0,1,2].map(i=>i>=s.length?'◇':s[i]==='1'?'토옥':'톡').join('　')+'</span>'
+   info='<div class="post-beats">문 안　'+tags('001'.slice(0,p.knockLast+1))+'<br>문 밖　'+tags(p.knocks)+'</div>'
+  }else if(r.page==='platform'){
+   hint=p.again?'첫 답장은 바뀌지 않는다.':p.solo?'3장 완주 뒤 가마턱의 0번 창구에서 이을 수 있다.':w.guest?'본편으로 가져가면 파이를 구울 수 있다.':'누룽과 작물을 거두면 첫눈사과 +1'
+   bar='<div class="rain-strip">답장 '+forestCount(p.book.seen)+' / 3　·　최고 '+'★'.repeat(p.book.best)+'☆'.repeat(3-p.book.best)+(p.book.night?'　야간 '+'★'.repeat(p.book.night):'')+'</div>'
+  }
+ }
+ const alert=w.notice?'<div role="status" class="jam-warn">'+w.notice+'</div>':''
+ const choices=postMenu(g)
+ const controls='<div class="jam-buttons n'+choices.length+(live?' post-crew':'')+'">'+choices.map(([id,name,desc,img,disabled],i)=>{
+  const cls=c?'post-pulse'+(postMode(c)===1?' gold':''):live?(i<3?'s'+i+(f.guide&&postPlan(f)[f.queue.length]===i?' target':''):f.queue.length?'':'primary'):i?'':'primary'
+  return btn(id,label(c?'F':keys[i],(img?picture(img):'')+'<span>'+name+(desc?'<small>'+desc+'</small>':'')+'</span>'),cls,disabled)
+ }).join('')+'</div>'
+ const nav=w.paused?'':btn('sound',opt.sound?'소리 끄기':'소리 켜기','fern-small')+btn('kiln:pause','Ⅱ 정지','fern-small')
+ return '<div class="jamip kiln office p-'+(w.paused?'pause':p.leaf?'mail':r.page)+(w.paused?' j-pause':'')+(opt.side?' jam-side':'')+(live?' p-action':'')+'"><div class="jam-nav"><div><small>'+(p.again?'다시 읽기':p.solo?'0번 창구':'가마턱　·　우편역')+'</small><strong>'+head+'</strong></div><div>'+nav+'</div></div>'+bar+
+  '<div class="jam-base"><div class="jam-paper">'+cue+'<div class="jam-voice">'+picture(icon)+'<b>'+who+'</b></div><p aria-live="polite">'+text.replaceAll('\n','<br>')+'</p>'+alert+info+opts+(hint?'<div class="jam-hint">'+hint+'</div>':'')+controls+'</div></div></div>'
+}
+
+;
+// The same station plate is cropped around the sorting window. The letter
+// rack and the little flakes move independently. The floor is y=0.
+function postView(d,scene){
+ const {g,w,h,quiet,side}=scene,p=postActive(g),f=p.fight,c=f?.cast
+ const {G,P,E,fade,lin,rad,L}=d
+ const vw=side?w*.59:w,portrait=vw<h,x=vw*.5
+ const y=side?h*.829:portrait?h*(h<=650?.513:.56):h*.569
+ const z=min(vw/554,h/(side?497:portrait?620:637)),range=x/z+55
+ if(p.leaf&&p.book.seen&(1<<(p.leaf-1)))return postTrain(d,scene,p,vw,y,z)
+ const u=max(vw/1224,y/520,min(vw/610,h/630))
+ const t=p.t-(c?.contact?min(c.after,c.stop):0)
+ const lean=quiet?0:sin(t*.39)*7
+ const shake=quiet?0:(f?.swing||0)/.29
+ const zoom=quiet?1:c?.last?1+.095*sin(PI*clamp(c.after/2.19)):1
+ rectInk(d,0,0,w,h,lin(0,0,0,h,'#271936','#140e22'))
+ G(x+lean,y,0,u,u,()=>G(-640,-517,0,1,1,()=>d.layer('story-station',1280,720,postStation)))
+ rectInk(d,0,0,w,y*.49,lin(0,0,0,y*.49,'#170b2c91','#180d2300'))
+ rectInk(d,0,y-130*z,w,h,lin(0,y-130*z,0,y+195*z,'#130a2300','#2a153533','#180e26'))
+ G(x+sin(p.t*93)*shake*7*z,y+cos(p.t*147)*shake*5*z,0,z*zoom,z*zoom,()=>{
+  for(let i=0;i<42;i++){
+   const q=t*(quiet?.36:1)+i,xx=sin(i*41.22)*(range*.85)+cos(q*.7)*25,yy=-((683-i*17-q*(9+i%3*8))%525+525)%525
+   fade(.38+.26*sin(q*1.9),()=>E(xx,yy,.9+i%3,.85+.54*(i%4),i%4===0?'#ffcd7f':'#eaffe9',null))
+  }
+  if(f)postClash(d,g,p,t,quiet)
+  else postTable(d,g,p,t,quiet)
+ })
+ if(side)rectInk(d,vw,0,w-vw,h,'#100920af')
+}
+function postCastArt(d,g,t,who,x,y,z,dir=1,o={}){
+ const {G,E}=d,air=o.air||0,pen=o.flash?porcelain(d):d
+ const w=(who==='hearth'?46:who==='owl'?75:26)*z
+ E(x,y,w*1.21,8*z,'#140a274d',null);E(x,y,w,5*z,'#10092466',null)
+ G(x,y-air,o.tilt||0,z*dir*(o.sx||1),z*(o.sy||1),()=>{
+  const act={t,style:forestStyle(g),...o}
+  if(who==='owl')postOwl(pen,act)
+  else if(who==='hearth')hearthBeast(pen,{...act,baby:true,clear:true})
+  else if(who==='mote')creatureArt(pen,who,act)
+  else if(who==='cinder')kilnBee(pen,act)
+  else if(who==='bio')postKid(pen,act)
+  else peopleArt(pen,who,act)
+ })
+}
+function postSeal(d,n,wrap,t){
+ if(!n||wrap<=0)return
+ const {G,P,L,E,fade}=d
+ const clips=min(3,ceil(n/3))
+ fade(clamp(wrap),()=>{
+  for(let i=0;i<clips;i++)G(-4,-95+i*11,(i===0?-.27:i===1?.23:.085)+.02*sin(3*t),1,1,()=>{
+   P('M-73 -8Q-4 4 68 -8 L66 4Q-2 16 -73 4Z','#9e3947','#37152e',1)
+   L('M-71 -6Q0 5 66 -6','#fdc277',1.2)
+   for(let j=0;j<6;j++)G(-53+21*j,2-3.7*(j/3-1)**2,0,.76,.76,()=>L('M-4 -4L0 0 -4 4M1 -4L5 0 1 4','#ffd89e',1.8))
+  })
+  G(-8,-82,0,1,1,()=>{
+   E(0,0,18,18,'#85283c','#ffbf82',2)
+   for(let i=0;i<7;i++){
+    const a=i*TAU/7
+    E(11*sin(a),-11*cos(a),2.7,2.7,i<n?'#ffea87':'#3c162f',null)
+   }
+   E(0,0,5,5,'#ec5e4e','#ffe9b1',1.4)
+  })
+ })
+}
+function postTable(d,g,p,t,quiet){
+ const {G,P,E,L,lin,rad,fade}=d,r=p.r,s=r.page,index=POST_PAGES.indexOf(s)
+ const entry=clamp(p.age*1.9),late=index>=4,beat=s==='beat',out=s==='platform'||s==='answer'
+ const actor=(...args)=>postCastArt(d,g,t,...args)
+ if(s==='gate'){
+  actor('isol',-189,-8,1.17,1,{offDuty:true})
+  actor('on',-107,6,1.17,1,{guard:true,blade:1})
+  actor('cinder',-61,2,.76,1,{air:185+5*sin(t*5)})
+  actor('owl',116,2,1.06,1,{unfold:entry*.9,charge:.52})
+  G(116,2,0,1.06,1.06,()=>postSeal(d,7,1,t))
+  return
+ }
+ const turn=p.knockTime>=0?p.t-p.knockTime:0
+ const v=beat?max(0,1-abs(turn-.44)*5,1-abs(turn-.89)*5,1-abs(turn-1.64)*2.6):0
+ if(late){
+  actor('owl',127,-7,out?.87:.99,1,{kneel:out?.36:.94,safe:.88,unfold:beat?.27:out?.49+.17*sin(t*3):.07,lunge:v*.37})
+  if(beat&&v)for(let i=0;i<3;i++)fade(v,()=>E(38,-99,16+12*i+10*(1-v),16+12*i+10*(1-v),null,'#fff1b9',2.7))
+ }else actor('bio',154,0,1.64,-1,{mood:p.peek===3?'alert':'smile',letter:true})
+ actor('isol',out?-115:-139,-3,out?1.61:1.89,1,{offDuty:true,tilt:out?.025:-.036})
+ if(out)actor('on',-208,5,1.21,1,{offDuty:true})
+ const z=p.peek||s==='script'||s==='platform'?1.27:late?.83:1.09
+ G(-4,4,0,.86,1.17,()=>{
+  E(0,0,124,14,'#0f0a244f',null)
+  P('M-96 -51 L92 -51 77 4 60 4 56 -30 -58 -30 -62 4 -78 4Z',lin(0,-54,0,6,'#392139','#623147','#33233e'),'#1b1129',3)
+  P('M-96 -78L98 -78 110 -55 108 -43 -108 -43 -110 -55Z',lin(0,-73,0,-43,'#eca273','#954247','#682939'),'#28192d',2.8)
+  L('M-106 -53L108 -53','#ffce80',2.6)
+  for(let i of [-90,-50,50,90])E(i,-49,2.4,2.4,'#fcb66c',null)
+  starInk(d,0,-48,.97,'#ffe59a')
+ })
+ const kind=p.peek===1?'cut':s==='platform'?'ticket':s==='answer'&&r.reply===1?'pie':s==='script'||s==='share'?'cut':late?'apple':'crate'
+ const glow=p.peek||s==='platform'||s==='script'
+ const centerY=-77-34*z+(quiet?0:glow?4*sin(t*2.9):0)
+ if(glow)E(-3,centerY,103,103,rad(-3,centerY,103,'#fff8c9aa','#ffe4a14a','#ffd98200'),null)
+ const lid=s==='box'?.14+.86*clamp(p.age*.98):1
+ G(-3,centerY,glow?.055*sin(t*2.4):0,z,z,()=>postParcel(d,{kind,t,open:lid}))
+ if(p.peek>=2){
+  G(-4,-186,-.22,.93,.93,()=>jamInk(d,'receipt'))
+ }
+ if(beat&&!p.answering){
+  for(let j=0;j<3;j++){
+   const lit=p.knockLast>=j,a=j*34-35
+   G(a,-181,0,1,1,()=>{
+    E(0,0,j===2?18:10,10,lit?'#ffe4a1':'#381933','#ffcc87',2)
+    if(lit)starInk(d,0,0,.56,'#ba6c42')
+   })
+  }
+ }
+ if(s==='platform'||p.leaf){
+  const h=clamp(p.age*.63)
+  for(let i=0;i<7;i++){
+   const a=i*TAU/7+t*.34
+   G(cos(a)*(51+6*h),-126+42*sin(a),a,.62,.62,()=>starInk(d,0,0,.77,'#fff9ae'))
+  }
+ }
+}
+
+// A two-panel beat. Only a lit ribbon is in reach. Two rings use exactly
+// the same clock and threshold as the knock, with silhouettes for mute play.
+function postClash(d,g,p,t,quiet){
+ const f=p.fight,c=f.cast
+ const {G,E,P,L,lin,rad,fade}=d
+ const ease=x=>{x=clamp(x);return x*x*(3-2*x)}
+ const rel=c?clamp(c.t/c.hit):0,latched=!!c?.contact
+ const age=latched?max(0,c.after-c.stop):0,fin=!!c?.last
+ const slow=fin?age*.4:age
+ const attack=ease((rel-.48)/.52)*(1-ease(slow/.4))
+ const rush=ease((rel-.68)/.32)*(1-ease(slow/.24))
+ const hurt=latched&&c.land?(1-ease(slow/.38)):0
+ const kick=latched&&!c.land&&!c.spared?1-ease(age/.44):0
+ const squash=hurt?sin(PI*clamp((slow+.018)/.224)):0
+ const kneel=f.won?1:fin?ease((age-.64)/.64):0
+ const white=!quiet&&hurt&&slow<(fin?.044:.078)
+ const pounce=!c||c.team?0:rush,ready=c&&!latched?sin(PI*rel):0
+ const tilt=fin&&!quiet?sin(age*10)*.09*(1-kneel):0
+ const x=133+hurt*(fin?41:30)*ease(slow/.166)-pounce*21
+ const front=!!(c&&!c.team&&c.pal!==c.opp)
+ const dx=x-(front?49*rush:0)
+ const pose={t,charge:ready,lunge:pounce,unfold:.28+.56*max(ready,rush),hurt,kneel,safe:kneel}
+ E(0,-15,270,33,rad(0,-15,251,'#150c2382','#1d182000'),null)
+ E(dx,3,85,14,'#140a2464',null)
+ G(dx,2,tilt,.98+.128*squash,.98-.155*squash,()=>{
+  postOwl(white?porcelain(d):d,pose)
+  const n=f.hp+(latched&&c.land&&slow<.036?c.damage:0)
+  // Follow the breast rather than the articulated head.
+  G(8*ready*(1-pounce)-17*pounce+9*hurt,11*ready*(1-pounce)+8*pounce-6*hurt,0,1,1,()=>postSeal(d,n,1-kneel,t))
+ })
+ const spotX=front?-100:64,spotY=front?-71:-78
+ const charge=latched?1-ease(slow/.29):ease((rel-.51)/.46)
+ if(c&&charge>0){
+  const color=POST_COLOR[c.opp]
+  fade(.36+.46*charge,()=>G(spotX,spotY,-.22,1,1,()=>{
+   if(c.team)E(0,0,127,111,rad(0,0,128,'#fff8ad','#ffc94f0a'),null)
+   if(c.opp===0){
+    for(let i=0;i<3;i++)G(91*(1-charge)+10*i,-39+28*i,.13*i,1,1,()=>{
+     P('M-15 6Q18 -17 77 -5Q33 -26 -15 6Z',color,null)
+     L('M-31 10Q-3 -7 24 -14','#fff9c1',2)
+    })
+   }else if(c.opp===1)G(19,-164*(1-charge),.05+.12*sin(t*5),.87,.87,()=>{
+    P('M-31 -36L22 -36 36 9 26 19 -39 19Z',lin(0,-24,0,18,'#51213d','#c16d50','#45233d'),color,2.7)
+    E(-7,-39,14,14,null,color,5)
+    L('M-33 7L28 7','#ffdda0',4)
+   })
+   else for(let i=-2;i<=2;i++){
+    G(80*(1-charge),3,.34*i,1,1,()=>{
+     L('M-41 -34Q-9 -4 45 19','#271636',6)
+     L('M-41 -34Q-9 -4 45 19',color,1.4)
+    })
+   }
+  }))
+ }
+ const cast=(...args)=>postCastArt(d,g,t,...args)
+ const step=front?0:attack
+ const hero=-139+step*123-22*kick*ease(age/.16)
+ const suit=f.lost
+ const spec=c?.team?.58:.47,attackT=latched?spec+(1-spec)*ease(slow/.44):spec*rel
+ cast('on',hero,4,1.22,1,{blade:2,attack:attackT,beat:spec,heavy:!!c?.team,hit:!!kick||suit,
+  tilt:suit?-.24:kick?-.14:0,guard:front&&!!c?.spared||!!f.armor&&!c,flash:!quiet&&kick>.92,
+  air:step*(c?.team?28:12),sy:suit?.81:1-.11*kick})
+ if(f.armor&&!c)E(-139,-65,62,79,'#7cecff18','#8fe8ff',1.7)
+ for(let i=0;i<3;i++){
+  const aim=c&&(c.team||c.pal===i),u=aim?attack:0,sel=!c&&f.queue.includes(i)
+  const source=[-216,-60,-134][i],height=[106,3,215][i]
+  const vx=source+(spotX-source-22+(c?.team?[0,-15,-47][i]:0))*u
+  const leaping=sin(PI*u)
+  const air=height*(1-u)+(48+(c?.team?[66,-21,117][i]:i===2?31:0))*u+
+    (i!==1?sin(t*4+2*i)*6:0)+(sel?16:0)+leaping*(i===1?57:38)
+  if(sel||u>.04)E(vx,-air-(i===2?0:35),39,38,rad(vx,-air-25,50,POST_COLOR[i]+'9c',POST_COLOR[i]+'00'),null)
+  cast(POST_FRIEND[i],vx,9,i===1?.9:.79,1,{air,joy:sel||!!u,heat:u,walk:i===1&&leaping>.05?11*u:null,tilt:u*.09})
+  if(sel)starInk(d,vx,-air-(i===2?36:80),.99,POST_COLOR[i])
+ }
+ if(c&&!latched){
+  const radius=33+67*(1-rel),near=postMode(c)===1
+  const hue=c.tapped>0?'#78ffdf':near?'#ffec89':'#f3fffd'
+  G(-29,-193,0,1,1,()=>{
+   E(0,0,46,46,'#0f0e2642',null)
+   E(0,0,33,33,'#18153376','#ffe598',2.7)
+   E(0,0,radius,radius,null,'#2a183a',4.7)
+   E(0,0,radius,radius,null,hue,near?4.5:2.5)
+   for(let i=0;i<4;i++){
+    const a=i*PI/2+t*.93
+    starInk(d,cos(a)*radius,sin(a)*radius,near?.9:.59,hue)
+   }
+   starInk(d,0,0,near?1.5:1,hue)
+  })
+ }
+ if(latched&&slow<.44){
+  const a=slow/.44
+  G(spotX,spotY,-.13,c.crush?1.17:.86,c.crush?1.17:.86,()=>shardRain(d,a,c.crush||fin,c.spared||c.tapped===1))
+  if(c.land){
+   fade(1-a,()=>G(spotX,spotY,-.79,.75+a,.75+a,()=>{
+    P('M-69 -8Q0 -17 101 0Q-21 15 -69 -8Z',lin(-69,0,84,0,'#ffb86b00','#fffde8','#ffae3c00'),null)
+    for(let n=-1;n<=1;n+=2)G((28+70*a)*n,-25*sin(a*PI),a*2.6*n,1,1,()=>{
+     P('M-27 -5L24 -5 16 0 24 6 -27 6Z','#d14a43','#ffd580',1.7)
+     L('M-22 -2L12 -2','#ffe4a7',1.5)
+    })
+   }))
+  }
+ }
+ if(fin&&age>.99&&age<1.72)fade(1-clamp((age-.99)/.73),()=>E(dx,4,85+93*(age-.99),20,null,'#ffeaaa',4))
+}
+
+;
+// Ascending fifth in the sorting hall. The same three notes make a longer phrase on the platform.
+function postMusic(g){
+ const w=g.wood,p=postActive(g)
+ if(w.paused||p.fight?.lost||p.fight?.cast?.last||!p.preview&&['beat','script'].includes(p.r.page))return 'quiet'
+ if(p.fight&&!p.fight.won)return 'seals'
+ return p.fight?.won||p.preview||p.leaf||['share','answer','platform'].includes(p.r.page)?'lasttrain':'redbox'
+}
+function playStationTheme(a,t,step){
+ const cold=a.mode==='seals',dawn=a.mode==='lasttrain',i=step%8,j=floor(step/8)%6
+ const root=[0,-4,-7,-2,-5,0][j],hz=n=>164.81378*Math.pow(2,n/12)
+ const tuple=[[11,14,19,18],[14,16,23,21],[9,11,16,14],[12,16,19,21],[16,14,11,9],[11,14,19,7]][j]
+ if(!i||i===4){
+  const b=hz(root+(i===0?-12:-5))
+  a.voice(t,b,b*.997,cold?.58:1.8,.094,'triangle',cold?.014:.08,-.1,true)
+  if(!cold)a.voice(t,hz(root+7),hz(root+7)*1.002,dawn?2.43:1.38,.04,'sine',.25,.13,true)
+ }
+ const n=[0,1,-1,2,-1,-1,3,-1][i]
+ if(n>=0&&(!dawn||j!==5||n<=1)){
+  const note=hz(tuple[n])
+  a.bell(t,note,n===2?.06:.042,n%2?.28:-.28,true)
+  if(dawn)a.voice(t+.087,note*.5,note*.49996,.74,.057,'triangle',.038,.2,true)
+ }
+ if(cold){
+  if(i===2||i===5||i===7)a.voice(t,1722,218,.076,.048,'noise',.002,i===2?-.23:.23,true)
+  if(!i||i===3||i===6)a.voice(t,108,54,.198,.13,'sine',.003,0,true)
+ }
+}
+
+;
+// First snow, seen from the mail train. Paint this distant plate once.
+function snowRidge(d){
+ const {P,E,L,G,lin,rad}=d,r=seedInk(9416),n=k=>Math.floor(r()*k),F=(s,c)=>P(s,c,null),O=(x,y,w,h,c)=>E(x,y,w,h,c,null)
+ const B=(x,y,w,h,c)=>rectInk(d,x,y,w,h,c),snow='#e2f4fc',milk='#fff7d2'
+ B(0,0,1280,720,lin(0,0,0,277,'#0c1542','#172b65','#2a4f94','#437cb8','#7cc6e5','#fdcbca'))
+ O(692,145,227,227,rad(692,145,227,'#fff8ccad','#89deff6a','#b1def800'))
+ for(let j=0;j<195;j++){
+  let x=n(1280),y=n(177)
+  O(x,y,r()+.4,r()+.4,j%4?snow:'#f6cea1')
+  if(j%17===0)starInk(d,x,y,.38+r()*.6,snow)
+ }
+ O(692,143,73,73,rad(692,143,73,'#ffffe5','#feffdb63','#ffffdf00'))
+ O(692,143,35,35,lin(692,108,692,180,'#fffbe2','#fff6cb','#ffd59f'))
+ O(677,139,7,8,'#fcc09e26')
+ O(684,150,3,4,'#f1ae832b')
+ E(692,143,43,43,null,'#fff4da68',.96)
+ for(let j=0;j<29;j++){
+  const x=340+n(610),y=81+n(111)
+  if(Math.abs(692-x)>41)starInk(d,x,y,r()*.53+.14,snow)
+ }
+ for(let j=0;j<34;j++){
+  let x=n(1380)-50,y=88+n(132)
+  G(x,y,-.031,.41+r()*.71,.25+r()*.46,()=>{
+   F('M-125 8L-90 0Q-61 -15 -28 -11Q-3 -38 28 -18Q56 -18 68 -7L123 -1L104 3L139 7L-88 12Z',j%3?'#f2f6ff3b':'#ffdbdb4a')
+   L('M-97 14L80 9M-16 18L41 16','#ffdbcf73',2)
+  })
+ }
+ // Sunset on successive walls of rock and snow.
+ function peak(x,y,k,ice,shade,foot){
+  G(x,y,0,k,Math.abs(k),()=>{
+   F('M-216 151L-122 74L-89 70L-49 28L-41 38L0 0L46 34L68 31L106 85L128 76L202 140L224 202L-235 204Z',lin(0,4,0,156,shade,foot))
+   F('M-208 146L-122 74L-89 70L-49 28L-41 38L0 0L46 34L68 31L104 83L67 53L71 71L20 26L23 45L6 29L-31 86L-25 53L-54 60L-82 99L-80 77L-134 108L-116 90Z',lin(0,10,0,140,ice,'#94bde256'))
+   F('M-49 29L-40 39L-7 9L-46 55L-43 40L-75 77Z M3 10L39 36L50 56L31 41Z M67 33L92 70L69 50Z M-30 89L8 33L-8 86L-5 62Z',shade)
+   L('M-93 88L-78 80M-71 85L-44 58M-68 91L-46 70M16 27L-13 78M55 54L80 81M61 67L73 81','#d2e0fa65',1.3)
+   F('M-47 34L0 0L43 34L9 12L-6 22L-7 13Z M-98 82L-49 28L-66 58L-69 56Z M45 35L65 32L89 67L63 40Z',ice)
+   F('M23 54L72 95L39 73L50 98Z M-65 113L-41 75L-53 109L-51 93Z M-109 102L-84 87L-104 111Z','#d5dcff57')
+  })
+ }
+ for(let j=0;j<9;j++)peak(j*157,141+n(52),.84,'#f2e0e7','#838eca','#ecd5da')
+ for(let [x,y,k] of [[138,92,1.27],[346,150,.89],[463,120,1.19],[606,186,.83],[851,145,-1.03],[1042,96,-1.3],[1206,139,-.91]])peak(x,y,k,'#f0effb','#536db1','#b0c7e0')
+ B(0,167,1280,162,lin(0,167,0,285,'#b8d9ff00','#c5ddff4b','#ced9faca'))
+ for(let j=0;j<3;j++){
+  let s='M-30 371'
+  for(let x=-20;x<1310;x+=21)s+='L'+x+' '+Math.floor(224+25*j+17*Math.sin(x*.016+j*3)+12*Math.cos(x*.031)-n(13))
+  F(s+'L1330 371Z',lin(0,204+j*22,0,320,['#4c6aa2','#315884','#253b71'][j],['#b4a7c8','#7788ad','#465689'][j]))
+ }
+ for(let i=0;i<32;i++){
+  let x=n(1280),y=256+n(45)
+  O(x,y,33,33,rad(x,y,33,'#ff984e48','#ffa86300'))
+  for(let j=0;j<6;j++)O(x+n(32)-16,y+n(9)-5,r()+.8,r()+.8,j%3?'#ffb464':milk)
+ }
+ for(let j=0;j<5;j++)G(124+264*j,240+j%2*11,0,1,.27,()=>O(0,0,152,152,rad(0,0,152,'#b9dbf846','#b2c8eb00')))
+ // Dark water and the divided path of moonlight.
+ B(0,305,1280,415,lin(0,305,0,711,'#8198bd','#344684','#1a315c','#101a3a'))
+ F('M612 305L794 305L996 720L307 720Z',lin(0,307,0,719,'#f2ecff47','#a8deff00'))
+ for(let i=0;i<290;i++){
+  let y=305+n(379),x=n(1280)
+  O(x,y,3+n(32),r()+.21,Math.abs(690-x)<97?'#d2edff6d':'#bad9f739')
+ }
+ F('M0 532Q344 504 477 544L569 542Q708 562 828 546Q989 516 1280 526L1280 720L0 720Z',lin(0,458,0,680,'#a7c2de','#6e8cbe','#415885','#24345a'))
+ F('M0 584Q263 516 475 576Q801 628 1001 555Q1168 514 1280 531L1280 720L0 720Z',lin(0,528,0,719,'#788fbf','#335186','#161d42'))
+ for(let i=0;i<18;i++){
+  const x=n(1280),y=585+n(60)
+  G(x,y,0,.61+r()*.42,.48+r()*.68,()=>{
+   F('M-36 4Q-22 -1 -9 -2L-5 -13L-1 -8L10 -11L6 -6L24 -3L39 4Z','#294672')
+   F('M-27 2L-10 -5L-7 -13L3 -11L1 -17L15 -10L10 -7L26 -1L1 -3Z','#87a7cf')
+  })
+ }
+ for(let j=0;j<78;j++)O(n(1280),548+n(171),2+n(55),.5+r(),'#d1def737')
+}
+
+// Two independent moving strips. The one-pixel bleed hides fractional joins.
+function firstSnow(d,t=0){
+ const night='#141b3a',wood='#442639',ink='#26284d',blue='#94bcdf',ice='#ddf2fd',amber='#ff9850',lit='#fff4ac'
+ function roll(key,y,h,v,paint){
+  const x=(t*v%1280+1280)%1280,draw=a=>a.G(0,-y,0,1,1,()=>paint(a))
+  for(let p=-x;p<1280;p+=1280)d.G(p,y,0,1,1,()=>{
+   if(d.layer)d.layer('snow-'+key,1281,h,draw)
+   else draw(d)
+  })
+ }
+ function pine(a,x,y,k,c=ink){
+  const {P,G}=a
+  G(x,y,0,k,k,()=>{
+   P('M-3 2L-2 -15L-21 -13L-15 -21L-23 -19L-12 -38L-16 -37L-8 -51L-13 -50L0 -87L11 -57L8 -56L16 -42L11 -42L21 -29L15 -30L25 -17L3 -18L3 1Z',c,null)
+   P('M0 -88L8 -61L2 -67L-4 -59L-3 -64L-13 -50Z M-6 -56L-1 -49L11 -46L3 -45L-2 -48L-16 -37Z M-10 -38L-1 -31L14 -34L19 -29L10 -31L-2 -26L-9 -31L-23 -20Z',blue,null)
+   P('M-4 -70L0 -88L3 -70L-1 -75Z M-14 -39L-6 -55L1 -50L-7 -51Z M-20 -24L-11 -39L-9 -34Z',ice,null)
+  })
+ }
+ roll('hamlet',145,232,17,a=>{
+  const {P,E,L,G,lin,rad}=a,F=(s,c)=>P(s,c,null),O=(x,y,w,h,c)=>E(x,y,w,h,c,null),B=(x,y,w,h,c)=>rectInk(a,x,y,w,h,c)
+  const r=seedInk(341)
+  F('M0 318Q133 294 207 310Q294 313 407 280Q519 268 641 319Q717 342 823 298Q916 270 1028 304Q1101 331 1198 317L1281 318L1281 349L0 349Z',lin(0,277,0,350,'#bddeee','#778dc0','#465d9b'))
+  for(let i=0;i<48;i++)pine(a,30+r()*1220,318+r()*17,.32+r()*.5,'#3b5482')
+  function home(x,y,k,c,b){
+   G(x,y,0,k,Math.abs(k),()=>{
+    F('M11 -57L14 -103L26 -103L26 -58Z',wood)
+    F('M10 -106L30 -106L29 -100L10 -100Z',ice)
+    F('M-51 0L-51 -41L-16 -79L51 -39L51 2Z',lin(-52,-16,6,1,c,wood))
+    F('M8 -45L50 -45L50 1L9 1Z',ink)
+    P('M-60 -37L-20 -83L27 -80L59 -41L5 -38L-20 -71L-45 -37Z','#a1bbdc',ink,2.8)
+    F('M-63 -37L-25 -84L-13 -88L32 -84L60 -42L50 -41L43 -49L28 -48L-19 -77L-46 -40Z',ice)
+    F('M-25 -74L5 -39L7 -24L12 -38L32 -40L36 -29L39 -40L59 -42L61 -38L5 -34Z',blue)
+    F('M-14 -79L18 -61L11 -69L27 -68L39 -58L32 -61L49 -48L14 -47Z','#b4d7ec')
+    L('M-37 -55L-22 -75L-7 -61M15 -44L40 -44L48 -41','#fff8da',2.5)
+    L('M-48 -31L4 -34M-49 -5L5 -4M16 -9L47 -9','#ae6254',2)
+    for(let i of [-40,-12,18,35]){
+     B(i,-26,11,17,i===18&&b?'#3a3555':lit)
+     L('M'+i+' -16L'+(i+11)+' -16M'+(i+5)+' -26L'+(i+5)+' -9',wood,1.61)
+    }
+    if(b){
+     E(-21,-49,8,9,amber,wood,2)
+     L('M-29 -49L-13 -49M-21 -57L-21 -41',wood,1.8)
+     F('M-44 -29L-20 -36L4 -30L-2 -26L-21 -30L-37 -25Z',ice)
+    }else{
+     P('M-30 -40L-28 -54L-22 -61L-14 -53L-13 -40Z',lit,night,2)
+     L('M-21 -59L-21 -40M-28 -49L-14 -49',wood,2.3)
+     P('M-2 -49L9 -61L20 -47Z',ink,wood,1.24)
+     F('M2 -48L8 -56L12 -48Z',lit)
+    }
+    O(-19,-29,47,47,rad(-19,-29,47,'#ff9c3494','#ffb03f00'))
+    if(b)F('M19 -106Q43 -110 32 -120C8 -142 48 -145 81 -141Q39 -135 52 -123Q62 -107 19 -106Z','#b8dced65')
+   })
+  }
+  for(const [x,y,k] of [[86,320,-.79],[173,315,.59],[355,292,.51],[416,293,-.68],[495,288,.77],[575,308,-.48],[802,317,-.64],[927,303,.69],[1084,314,.66],[1173,319,-.66]])home(x,y,k,'#663242',k<0)
+  G(863,311,0,.897,.897,()=>{
+   P('M-23 0L-19 -86L16 -85L22 0Z',lin(-17,0,15,0,'#90423a','#43283d',ink),night,3)
+   P('M-29 -83L-15 -97L-9 -98L0 -155L8 -101L14 -98L26 -81Z','#384578',night,2)
+   F('M-29 -84L-16 -100L-11 -100L0 -154L-5 -99L10 -97L-12 -93Z',ice)
+   P('M-23 -11L-29 -24L-7 -33L9 -31L22 -18L22 -11Z',ink,night,2)
+   F('M-32 -21L-8 -36L10 -33L25 -16L8 -24L-5 -27Z',ice)
+   L('M-26 -83L23 -82M-18 -48L17 -48',blue,3)
+   E(0,-65,12,12,lit,wood,2)
+   L('M-6 -68L0 -65L4 -72M0 -149L0 -164',wood,2)
+   O(0,-162,3,4,lit)
+   starInk(a,0,-162,1.08,lit)
+   for(let j of [-11,-1,9])B(j,-41,5,18,amber)
+   O(0,-59,60,60,rad(0,-59,60,'#ffc55a5f','#ff872d00'))
+  })
+  F('M0 322Q67 309 223 314Q278 315 398 290Q502 277 608 313Q680 346 805 312Q887 278 996 309Q1104 328 1281 322L1281 364L0 364Z',lin(0,288,0,364,'#d3ebfd','#8dadd6','#43588d'))
+  for(let [x,y,k] of [[241,324,1.23],[312,313,.91],[453,313,.93],[591,330,.68],[731,331,.61],[900,317,1.11],[975,326,.79],[1050,331,1.198],[1246,326,.86]])pine(a,x,y,k)
+  home(160,342,-.91,'#85403b',1);home(528,327,.98,'#963f3b',1);home(786,340,.77,'#414070',0);home(1150,343,1.03,'#90403a',1)
+  F('M0 335Q254 343 387 326Q521 309 677 337Q833 319 944 325Q1192 350 1281 335L1281 365L0 365Z',lin(0,319,0,365,'#d7f2ff','#79a0d2','#233d70'))
+  // Tracks in a blue drift.
+  F('M215 340Q304 309 421 323Q331 320 271 341Z M684 341Q747 320 832 338Q772 328 721 341Z','#ccedffb8')
+  for(let i=0;i<15;i++)O(544+i*7,322+i*1.37+(i%2)*2.1,2,1,'#36518096')
+  for(let i=0;i<99;i++)O(29+r()*1222,339+r()*21,r()*28,r()+.21,'#c7e4f465')
+ })
+ roll('arches',182,380,63,a=>{
+  const {P,E,L,G,lin,rad}=a,F=(s,c)=>P(s,c,null),O=(x,y,w,h,c)=>E(x,y,w,h,c,null),B=(x,y,w,h,c)=>rectInk(a,x,y,w,h,c)
+  const brass=lin(-7,0,8,0,'#603038','#dc8b49','#8b4f3e','#2f2139')
+  // The curved iron balusters, snowy cap stones and arch reflections.
+  for(let i=0;i<8;i++)G(80+i*160,389,0,1,1,()=>{
+   F('M-80 -4L81 -4L81 97L68 97C69 -4 -68 -3 -68 97L-80 97Z',lin(0,4,0,99,'#172043','#344272','#131c3a'))
+   L('M-71 94C-71 -10 72 -10 72 94','#6086b6',3)
+   L('M-67 96C-67 2 65 4 66 95','#17182f',4)
+   L('M-63 24L-56 33M-40 12L-36 20M-15 7L-11 14M15 7L12 13M39 12L35 20M61 24L55 32',night,2.3)
+   F('M-80 96L-65 96L-77 112L-70 121L-80 160Z M81 96L66 96L70 108L79 111L73 119L81 160Z',lin(0,94,0,163,'#161e3b88','#37518600'))
+   F('M-55 4L-49 17L-46 7L-35 15L-28 5L-25 20L-22 3L31 7L35 16L41 3Z','#82abd4be')
+   P('M-71 6L-67 -8L-59 -9L-56 4L-62 13Z','#98b5d7',ink,1.8)
+   for(let j=-60;j<80;j+=40)G(j,-21,0,1,1,()=>{
+    L('M-18.5 0Q0 -28 18.5 0M0 -19L0 0',night,3)
+    O(0,-12,2,3,blue)
+   })
+  })
+  B(0,362,1281,32,lin(0,365,0,394,'#c3ebff','#88b2dc','#334f86','#171b39','#2a355e'))
+  for(let y of [346,376,388])B(0,y,1281,5,night)
+  for(let y of [343,362])B(0,y,1281,3.4,ice)
+  for(let y of [379,386])B(0,y,1281,1.56,'#48679b')
+  function lamp(x,k){
+   G(x,366,0,k,k,()=>{
+    P('M-15 2L-12 -9L-7 -14L-4 -69L-11 -75L-8 -81L9 -81L10 -75L5 -68L8 -14L13 -8L16 2Z',brass,night,3)
+    L('M-11 -13L11 -13M-7 -65L7 -65M-11 -75L11 -75',amber,2.3)
+    P('M-12 -78L-19 -115L18 -115L12 -78Z',rad(-5,-98,25,'#fffef0','#fff697','#ff843b'),night,3)
+    L('M-7 -115L-4 -78M7 -115L4 -78M-13 -88L13 -88',wood,2.1)
+    P('M-21 -115L-12 -124L-6 -125L0 -141L7 -126L14 -124L21 -115Z',brass,night,3)
+    F('M-22 -116Q-17 -129 -5 -129L-1 -139L4 -131Q19 -129 21 -116L8 -118L5 -115L-7 -118Z',ice)
+    P('M-5 -133L0 -143L5 -133L0 -129Z',amber,night,1.8)
+    L('M-10 -75Q-23 -72 -15 -62Q-11 -57 -5 -55M10 -75Q23 -72 15 -62Q11 -57 5 -55',night,2.5)
+    L('M-19 -114L19 -114M-15 -79L15 -79','#f6aa62',2)
+    O(0,-96,83,83,rad(0,-96,83,'#ffe3836b','#ff963529','#fa972800'))
+    starInk(a,-7,-101,.92,'#fffcdf')
+    O(0,-96,40,40,rad(0,-96,40,'#ffff9266','#ff902400'))
+    G(0,4,0,1,.17,()=>O(0,0,88,88,rad(0,0,88,'#ffb773d1','#ff8c2600')))
+   })
+  }
+  lamp(106,.94);lamp(423,.85);lamp(897,.98);lamp(1162,.76)
+  for(let i=0;i<8;i++)G(80+160*i,389,0,1,1,()=>{
+   F('M-75 -21Q-67 -27 -48 -22L-6 -25Q6 -34 41 -25L58 -25L67 -21Z',ice)
+   E(0,-4,6,6,lin(-5,-6,3,2,night,amber,wood),night,2)
+   O(0,-4,2,2,lit)
+  })
+ })
+ // A few close flakes move independently of the two cached strips.
+ for(let i=0;i<28;i++){
+  const k=.43+i%5*.21,x=(i*373+134-t*(42+53*k)+9*Math.sin(t+i))%1280
+  const y=(i*467+t*(17+14*k))%720
+  d.E((x+1280)%1280,(y+720)%720,k*1.76,k*1.3,i%3?'#f2fbffba':'#fcf8da9c',null)
+ }
+}
+
+;
+// Three letters, three passengers. A single view through a moving window.
+// Terrain follows elapsed simulation time. The furniture moves only on the suspension.
+function postTrain(d,scene,p,vw,y,z){
+ const {g,h,w,quiet,side}=scene,{P,L,E,G,lin,rad,fade}=d
+ const t=p.t,s=quiet?0:t,u=p.stay?clamp(p.age*1.36):0
+ const sway=quiet?0:sin(t*12)*.64+sin(t*4.65)*1.14
+ const c=p.leaf
+ const windowScale=max(vw/1262,z)
+ const wood='#251731',brass='#f0b672',gold='#fff3b8',felt='#642940',sea='#8ce6e4'
+ rectInk(d,0,0,w,h,lin(0,0,0,h,'#251831','#5e2f43','#291a32'))
+ G(vw/2,y+sway*z,0,windowScale,windowScale,()=>G(-640,-448,0,1,1,()=>{
+  d.layer('story-station-snow',1280,720,snowRidge)
+  firstSnow(d,s)
+ }))
+ G(vw/2,y,z*.00038*sway,z,z,()=>{
+  const wall=(x,y,w,h,c)=>rectInk(d,x,y,w,h,c)
+  const sideWood=lin(0,-386,0,-51,'#2b1429','#994644','#743144','#34162b')
+  const jade=lin(0,-224,0,10,'#21444b','#346265','#1a3547','#18213a')
+  wall(-2000,-1600,4000,1225,'#1f112a')
+  wall(-2000,-87,4000,1800,lin(0,-90,0,194,'#653243','#4e2936','#291c35','#170f27'))
+  for(const sign of [-1,1]){
+   G(0,0,0,sign,1,()=>{
+    wall(242,-451,1800,490,sideWood)
+    for(let i=0;i<8;i++){
+     const x=257+i*52
+     G(x,-202,0,1,1,()=>{
+      L('M0 -166L0 156','#f3975e45',3)
+      L('M4 -166L4 156','#32162693',3)
+      E(28,-101,4,4,brass,wood,1.2)
+     })
+    }
+    G(237,-210,0,1,1,()=>{
+     L('M0 138L0 -111Q0 -142 -43 -142L-240 -142',wood,28)
+     L('M0 138L0 -111Q0 -142 -43 -142L-240 -142',brass,21)
+     L('M-4 138L-4 -111Q-6 -136 -43 -136L-240 -136',gold,2)
+     L('M5 138L5 -111Q5 -146 -43 -146L-240 -146','#aa5840',7)
+     P('M23 -158L-87 -158Q-58 -71 -15 -38Q-31 15 -51 106L12 85Z',lin(-81,1,10,8,'#56233b','#bc4650','#672742','#411934'),wood,2.3)
+     L('M-70 -158Q-59 -101 -19 -53L-2 -45M-7 -28Q-18 22 -29 77','#fa9c7c77',6)
+     L('M-64 -158Q-35 -75 -1 -65L1 -126','#28132977',7)
+     L('M-51 103Q-16 99 9 81',brass,4)
+     P('M-24 -42L23 -51 21 -35 -20 -28Z','#ffbd6c',wood,2)
+     E(-4,-36,8,9,sea,'#a66a40',2)
+    })
+    G(334,-228,0,1,1,()=>{
+     E(0,0,119,133,rad(0,0,119,'#ffd1876d','#f697631c','#f6954b00'),null)
+     L('M0 -57L0 -94',wood,5)
+     P('M-22 -33L-9 -51 10 -51 22 -33 16 13 5 26 -6 26 -16 13Z',lin(0,-42,0,21,'#f69f56','#ffefaa','#fff7c6','#f17e43'),wood,2.8)
+     L('M-28 -34L29 -34M-18 12L18 12',brass,5)
+    })
+    G(185,-59,0,1,1,()=>{
+     P('M-100 11L-94 -72Q-92 -93 -70 -96L140 -84 169 36 -99 57Z',jade,wood,5)
+     L('M-88 11L-83 -68Q-82 -80 -67 -84L130 -73','#fbcd8e',2.4)
+     for(let j=0;j<4;j++){
+      E(-56+j*51,-45,5,5,'#dda978','#182335',2)
+      G(-56+j*51,-45,0,1,1,()=>L('M-20 -14L-5 -3M19 13L5 2','#517570',2))
+     }
+     P('M-118 6L125 0 160 52 -118 52Q-130 40 -118 6Z',lin(0,4,0,48,'#58908d','#30535e','#162643'),wood,3)
+     L('M-116 37L145 37','#7bb4a3',2)
+    })
+   })
+  }
+  wall(-193,-106,386,25,lin(0,-106,0,-81,'#f5d39d','#c68264','#7f433e','#48213b'))
+  L('M-187 -102L187 -102',gold,2)
+  for(let j=0;j<5;j++)L('M-2000 '+(17+36*j)+'L2000 '+(17+36*j),'#130c2290',2)
+  const cast=(...args)=>postCastArt(d,g,t,...args)
+  cast('isol',-150,-4,c===3?1.78:1.65,1,{offDuty:true,tilt:.026*u})
+  if(c===2){
+   cast('owl',131+19*u,-11,1.03,1,{kneel:.28+.72*u,unfold:.53-.5*u,safe:1,blink:u>.85?1:undefined})
+   cast('bio',-32,14,1.05,1,{mood:'smile',letter:true})
+   G(48+62*u,-21-35*u,sin(PI*u)*.9,1,1,()=>{
+    P('M-35 -15L35 -15 35 16 -35 16Z','#f7d393',wood,2)
+    G(0,0,0,.65,.65,()=>postParcel(d,{kind:'ticket',t}))
+   })
+   if(u>.7)for(let j=0;j<3;j++){
+    const phase=(t*.5+j/3)%1
+    fade(sin(phase*PI),()=>E(60+10*sin(phase*TAU),-103-phase*83,3+phase*5,4+phase*6,'#ffc17622',gold,1.2))
+   }
+  }else{
+   cast('on',148,-4,1.54,-1,{offDuty:true,tilt:-.02})
+   const feed=c===1
+   if(feed){
+    cast('cinder',-68,0,.83,1,{air:173+sin(4*t)*4,joy:!!u})
+    cast('mote',62,4,.93,-1,{air:133+5*sin(3*t)})
+   }
+   G(0,-17,0,1,1,()=>{
+    P('M-59 -56L-33 -56 -39 19 -51 19ZM59 -56L33 -56 39 19 51 19Z','#a6544d',wood,2.8)
+    P('M-94 -87L94 -87 108 -58 108 -46 -108 -46 -108 -58Z',lin(0,-87,0,-44,'#e4a569','#bc714a','#673038','#462033'),wood,2.7)
+    L('M-103 -57L103 -57',brass,3)
+    if(feed){
+     G(9,-103,.062,.91,.91,()=>postParcel(d,{t,kind:'pie'}))
+     G(-30-u*50,-74-13*sin(PI*u),0,1,1,()=>{
+      E(0,5,32,11,'#b9b2b4',wood,1.9)
+      E(0,0,35,11,'#fff1c8',wood,1.9)
+      E(0,1,28,7,'#f9e7bf','#50827a',1.4)
+      if(u>.73)G(0,-12,-.14,.43,.43,()=>postParcel(d,{t,kind:'pie'}))
+     })
+    }else{
+     G(44-u*102,-90-23*sin(PI*u),-.14+.21*u,1.08,1.08,()=>postParcel(d,{kind:'ticket',t}))
+     if(u>.58)fade(clamp((u-.58)/.42),()=>{
+      E(14,-216,44,41,rad(14,-216,47,'#efffff7d','#d7fff816'),null)
+      E(14,-216,31,31,null,'#fafeffda',3.2)
+      starInk(d,14,-216,2.3,gold)
+     })
+    }
+   })
+   if(feed)cast('hearth',79-24*u,33,.97,-1,{joy:true})
+  }
+  for(let n of [-1,1])G(n*251,-305,.06*sin(t*2),1,1,()=>{
+   E(0,0,9,10,'#e8a86a','#552131',2)
+   starInk(d,0,0,.79,'#fffbe6')
+  })
+ })
+ rectInk(d,0,0,w,h*.24,lin(0,0,0,h*.24,'#110922b5','#190e2600'))
+ if(side)rectInk(d,vw,0,w-vw,h,'#0e0a22cd')
+}
+
+;
 function direction(g,o){
  const theta=wrap(bearing(g.s.p,o)-g.yaw)
  return ['↑','↗','→','↘','↓','↙','←','↖'][(round(theta*4/PI)+8)%8]
@@ -16489,13 +18462,13 @@ function boot(){
    immediate={id,at:e.timeStamp,pointer:e.pointerId}
    dirty=true;nextDraw=-1;return true
   }
-  if(!b||b.disabled||!['wood:beat','wood:steady','wood:blaze','wood:breeze','wood:chef','wood:jump','wood:slide'].includes(id))return false
+  if(!b||b.disabled||!['wood:beat','wood:steady','wood:blaze','wood:breeze','wood:chef','wood:jump','wood:slide','kiln:pulse'].includes(id))return false
   e.preventDefault();focus=false
   try{ui.setPointerCapture(e.pointerId)}catch{}
   immediate={id,at:e.timeStamp,pointer:e.pointerId}
   select(id);return true
  })
- ui.addEventListener('click',e=>{let b=e.target.closest('button');if(b&&!b.disabled){if(immediate&&e.detail>0&&e.timeStamp-immediate.at<1000&&(e.pointerId===immediate.pointer||immediate.id===b.dataset.id)){immediate=null;return}if(activeKiln(g)&&e.detail>0&&/^kiln:(left|right|hit|link|bond|switch|lift|dive|open|guideWind)$/.test(b.dataset.id))return;if(rideRoad(g)&&e.detail>0&&RIDE_KEYS.includes(b.dataset.id?.slice(5)))return;focus=false;select(b.dataset.id)}})
+ ui.addEventListener('click',e=>{let b=e.target.closest('button');if(b&&!b.disabled){if(immediate&&e.detail>0&&e.timeStamp-immediate.at<1000&&(e.pointerId===immediate.pointer||immediate.id===b.dataset.id)){immediate=null;return}if(activeKiln(g)&&e.detail>0&&/^kiln:(left|right|hit|link|bond|switch|lift|dive|open|guideWind|pulse)$/.test(b.dataset.id))return;if(rideRoad(g)&&e.detail>0&&RIDE_KEYS.includes(b.dataset.id?.slice(5)))return;focus=false;select(b.dataset.id)}})
  function regain(){
   inFocus=!document.hidden&&(!document.hasFocus||document.hasFocus())
   resync=true;last=0;nextDraw=-1
@@ -16630,6 +18603,7 @@ function boot(){
   requestAnimationFrame(loop)
  }
  if(/(?:[?&])play=impact(?:&|$)/.test(window.location?.search||''))enterStrike(g)
+ else if(/(?:[?&])play=post(?:&|$)/.test(window.location?.search||''))postStart(g,true)
  else if(/(?:[?&])play=wing(?:&|$)/.test(window.location?.search||''))wingStart(g,true)
  else if(/(?:[?&])play=rain(?:&|$)/.test(window.location?.search||''))rainEnter(g,true)
  else if(/(?:[?&])play=forest(?:&|$)/.test(window.location?.search||''))forestEnter(g,true)
