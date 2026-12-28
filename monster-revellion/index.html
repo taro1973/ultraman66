@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta name="game-version" content="0.6.0-2d">
+<meta name="game-version" content="0.6.1-2d">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a2333'/%3E%3Cpath fill='%23f5ce82' d='M32 3Q36 29 60 32Q36 35 32 61Q28 35 4 32Q28 29 32 3Z'/%3E%3C/svg%3E">
-<title>몬스터 리벨리온 2D · 내일 내릴 비를 훔칩니다</title>
+<title>몬스터 리벨리온 2D · 가마턱과 잉걸의 우산</title>
 <style>
 *{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:#122027;color:#fdf4d8;font:16px/1.54 "Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}body{--amber:#ffcf77;--mist:#82ebd6;--ink:#0d2027;--muted:#b7cdc7;--thin:1px solid #d5e5c635;user-select:none}canvas,#hud,#panes{position:absolute;inset:0;width:100%;height:100%}canvas{touch-action:none;cursor:crosshair}#hud{pointer-events:none;text-shadow:0 2px 3px #10211f;font-weight:bold;font-size:clamp(13px,1.1vw,18px);background:linear-gradient(#0d262842,transparent 23%,transparent 78%,#0c192466)}#panes:empty{display:none}
 h1,h2,h3,p{margin:0}h1{font:600 clamp(42px,5.8vw,100px)/.91 Georgia,serif;letter-spacing:-.067em;margin:20px 0 12px;color:#fcf5d8;text-shadow:0 5px 24px #0006}h1 span{color:var(--amber)}h2{font:700 clamp(22px,2.65vw,48px)/1.22 Batang,serif}h3{font-size:1.07rem}small{font-size:.86em;color:var(--muted)}strong,b{color:var(--amber)}em{color:var(--mist);font-style:normal}button{color:inherit;background:#152f34;font:inherit;font-weight:bold;padding:.66em 1.15em;border:1px solid #9cb9ab68;border-radius:4px;cursor:pointer;transition:background .12s;min-height:42px}button:hover,button:focus-visible{background:#355259;outline:2px solid var(--amber);outline-offset:2px}button:disabled{opacity:.48;cursor:default}button.active,.primary{background:#f1c378;color:#142727;border-color:#ffe8b0}.primary:hover,.primary:focus-visible,button.active:hover{background:#ffe1a7}button.slim{padding:6px 10px;font-size:.9em}kbd{color:#ffdea1;border:1px solid #bcac8c88;border-bottom-width:2px;background:#162c31ce;padding:.16em .43em;font:700 .95em/1.4 monospace;border-radius:4px;display:inline-block}
@@ -818,9 +818,77 @@ body.high .kiln.jam-side.field-mode .jam-paper>*:not(.rain-deck){background:#080
  .kiln.field-mode .jam-nav strong{font-size:13px}
  .kiln .jam-buttons .ink-icon{display:none}
 }
+
+/* Storm gallery. The wide hit targets stay separate from the scrollable book. */
+.wing-entry{display:grid;gap:7px;grid-template-columns:minmax(0,1.76fr) minmax(0,1fr)}
+.painted .chapters .wing-entry button{display:flex;align-items:center;justify-content:center;gap:4px;min-height:53px;border-radius:4px 14px;padding:5px 6px;position:relative;line-height:1.31;font-size:14px;color:#fff8dd}
+.painted .chapters .wing-entry .ink-icon{position:static;transform:none;width:34px;height:34px}
+.painted .chapters .wing-entry .volcano{background:linear-gradient(122deg,#38263c,#843939 75%,#652d3b);border-color:#fab783;display:grid;grid-template-columns:35px minmax(0,1fr);grid-template-rows:auto auto;column-gap:2px;row-gap:1px}
+.painted .chapters .wing-entry .volcano .ink-icon{grid-row:1/3}
+.painted .chapters .wing-entry .flight-entry{background:linear-gradient(142deg,#136373,#163c56);border-color:#8fe0d1}
+.wing-entry button small{font-size:12px;display:block;opacity:1;color:#fff5b8}
+.painted .chapters .wing-entry button:hover,.painted .chapters .wing-entry button:focus-visible{filter:brightness(1.26)}
+.kiln.k-home .next-rain{color:#fff1cb;background:linear-gradient(135deg,#14666a,#133e5b);border-color:#6bcec2}
+.kiln.k-home .next-rain .ink-icon{width:30px;height:28px}
+.kiln.k-home .jam-hint{font-size:13px}
+.jamip.kiln.wings{--rim:#ffe095;background:linear-gradient(180deg,#062636a6,#06223c02 22%,transparent 57%,#051e3580 72%,#05152ed1)}
+.kiln.wings .jam-paper{background:radial-gradient(ellipse at 15% 15%,#379a8945,transparent 60%),linear-gradient(136deg,#0e3447fc,#091935fb);border-color:#a5e1ceae;box-shadow:0 10px 33px #0922378a,inset 0 0 0 4px #07203a,inset 0 0 0 5px #90e2cb4d}
+.kiln.wings .jam-nav strong{color:#fff4cd}
+.kiln.wings .jam-nav .fern-small,.kiln.wings .rain-strip{background:#09243ee6;border-color:#a3f9df8a}
+.wings .jam-voice .ink-icon{background:linear-gradient(123deg,#2c6b66,#10475c);border-color:#f3cb7d}
+.wings .jam-buttons button:not(.primary),.wing-deck button:not(.primary):not(.active){
+ background:linear-gradient(151deg,#235876,#10374a);border-color:#a5e6d793}
+.wings .jam-buttons button:not(.primary) small{color:#bcf2e8}
+.wings .jam-buttons.n3 button:last-child{min-height:44px}
+.wings .jam-hint{color:#c1f6de}
+.wing-deck{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);gap:clamp(10px,7.6vw,108px);margin:9px 0 0}
+.wing-deck>div{display:grid;gap:7px;grid-template-rows:repeat(2,1fr)}
+.wing-deck button{padding:5px 10px;touch-action:none;line-height:1.34;letter-spacing:-.01em;font-size:clamp(15px,1.3vw,21px);min-height:clamp(52px,6.75vh,67px);gap:7px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.wing-deck small{display:block;color:inherit;font-size:clamp(12px,1vw,14px);font-weight:500}
+.wing-deck button kbd{font-size:13px}
+.wing-deck>div:first-child button:first-child{border-radius:21px 21px 6px 6px}
+.wing-deck>div:first-child button+button{border-radius:6px 6px 21px 21px}
+.wing-deck>div+div button:last-child{border-radius:7px 11px 24px 11px}
+.wing-deck button:active:not(:disabled){box-shadow:inset 0 0 0 3px #fff5c2ac;filter:brightness(1.36)}
+.wings .jam-paper .jam-warn{line-height:1.36}
+.kiln.wings .rain-strip{letter-spacing:0;color:#fff4b8}
+.wings .rain-strip{padding:5px 15px}
+@media(min-width:900px) and (min-height:620px){
+ .wing-deck>div{grid-template-rows:1fr;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wing-deck>div:first-child button:first-child{border-radius:25px 7px 7px 25px}
+ .wing-deck>div:first-child button+button{border-radius:7px 25px 25px 7px}
+ .wing-deck{gap:4vw}
+}
+@media(max-width:380px),(max-height:705px){
+ .wing-deck{margin-top:6px}
+ .wing-deck>div{gap:5px}
+ .wing-deck button{font-size:14px;min-height:45px;padding:4px 6px;line-height:1.25}
+ .wing-deck button small{font-size:11.5px}
+ .painted .chapters .wing-entry button{font-size:13px;padding:5px 3px;min-height:45px}
+ .painted .chapters .wing-entry .ink-icon{height:27px;width:27px}
+ .painted .chapters .wing-entry .volcano{grid-template-columns:29px minmax(0,1fr)}
+}
+@media(max-width:360px){
+ .painted .chapters .wing-entry button{font-size:12px}
+ .painted .chapters .wing-entry button small{font-size:11px}
+ .wing-deck{gap:18px}
+ .jamip.kiln .jam-nav strong{overflow-wrap:anywhere}
+ .wings .jam-paper .jam-buttons{gap:5px}
+ .wings .rain-strip{font-size:12px}
+}
+.kiln.jam-side.field-mode.wings .jam-paper>*:not(.wing-deck){background:#04233ddd;margin-left:61%;padding:4px 6px}
+.kiln.jam-side.field-mode.wings .jam-paper>.wing-deck{background:none;margin-left:0;padding:0;grid-template-columns:25% 39%;justify-content:space-between;gap:0}
+.wings.jam-side .wing-deck>div:first-child{grid-template-rows:1fr;grid-template-columns:1fr 1fr}
+.wings.jam-side .wing-deck>div:last-child{grid-template-rows:1fr;grid-template-columns:1fr 1fr}
+.wings.jam-side .wing-deck button{border-radius:11px;padding:5px;min-height:50px;font-size:14px}
+.wings.jam-side .wing-deck small,.wings.jam-side .wing-deck kbd{display:none}
+.wings.jam-side .rain-strip{font-size:11px;padding:3px 7px}
+.kiln.wings.jam-side.field-mode .jam-paper{background:none;box-shadow:none}
+body.high .kiln.wings .jam-paper{background-color:#051828;background-image:none;border-color:#ffe5a7}
+body.high .kiln.wings.jam-side.field-mode .jam-paper{background:none}
 </style></head><body>
 <div aria-hidden="true" id="ink-plates"></div>
-<canvas aria-label="물비늘 초원 2D"></canvas><div id="hud" hidden></div><div id="touch" hidden></div><div id="panes"><div class="shade" role="status"><div style="text-align:center"><h2>몬스터 리벨리온</h2><p>여울마을 · 잠잎 숲 · 가마턱　0.6.0-2d</p><p>여정 수첩을 펼치고 있습니다.</p><noscript>이 게임은 자바스크립트를 사용하는 브라우저에서 열어 주세요.</noscript></div></div></div>
+<canvas aria-label="물비늘 초원 2D"></canvas><div id="hud" hidden></div><div id="touch" hidden></div><div id="panes"><div class="shade" role="status"><div style="text-align:center"><h2>몬스터 리벨리온</h2><p>여울마을 · 잠잎 숲 · 가마턱 · 잉걸의 비행　0.6.1-2d</p><p>여정 수첩을 펼치고 있습니다.</p><noscript>이 게임은 자바스크립트를 사용하는 브라우저에서 열어 주세요.</noscript></div></div></div>
 <script>
 (()=>{
 'use strict';
@@ -1097,7 +1165,7 @@ const TXT = {
 
 ;
 // Public-facing text and game data. IDs remain stable across saves.
-const TITLE = 'Monster Re:Vellion', VERSION = '0.6.0-2d'
+const TITLE = 'Monster Re:Vellion', VERSION = '0.6.1-2d'
 const BOOK = {
   bellflower:{name:'물종꽃',tip:'수문이 열린 뒤 동쪽 물가에 피는 꽃. 고인 물이 마르기 전에 빈 잔을 받친다.'},
   tea:{name:'돌림차',tip:'이솔과 처음 마신 후에는 합동기 사용 시 온의 체력을 6 회복한다.'},
@@ -1455,7 +1523,7 @@ const Growth={
   if(s.plot){
    if(s.clock<s.plot.ready)return this.note(TXT.growth36)
    let plan=this.gardenPlan(),item=plan.item,n=plan.total
-   this.give(item,n);s.plot=null;this.note(TXT.growth37+BOOK[item].name+' +'+n,'get')
+   const plum=!this.practice&&seesShelter(this)&&s.roster[s.pet]?.kind==='cinder';this.give(item,n);if(plum)this.give('plum',1);s.plot=null;this.note(TXT.growth37+BOOK[item].name+' +'+n+(plum?' · 벌꿀매실 +1':''),'get')
   }else{
    if(!r||!this.count(k))return this.note(TXT.growth38)
    this.give(k,-1);const heat=!this.practice&&s.roster[s.pet]?.kind==='cinder';s.plot={kind:k,ready:s.clock+max(1,r.delay-(heat?10:0))}
@@ -2093,6 +2161,7 @@ class Soundscape {
   beat(t, step) {
     if(['fern','hearth','bough','stove'].includes(this.mode))return playJamip(this,t,step)
     if(['smoke','copper','shower'].includes(this.mode))return playKiln(this,t,step)
+    if(['eaves','raft'].includes(this.mode))return playWing(this,t,step)
     const fight = this.mode === 'battle' || this.mode === 'boss'
     const boss = this.mode === 'boss', bar = Math.floor(step / 6), i = step % 6
     const base = [0, -2, -5, -7, 0, 3, -5, -2][bar]
@@ -2128,7 +2197,7 @@ class Soundscape {
     const t = this.ctx.currentTime
     if (this.next < t) this.next = t + .006
     if (this.next > t + .09) return
-    const beat = mode==='smoke'?.228:mode==='copper'?.149:mode==='shower'?.367:mode==='hearth'?.365:mode==='bough'?.186:mode==='stove'?.16:mode==='fern'?.276:mode === 'boss' ? .16 : mode === 'battle' ? .1875 : .305
+    const beat = mode==='eaves'?.311:mode==='raft'?.176:mode==='smoke'?.228:mode==='copper'?.149:mode==='shower'?.367:mode==='hearth'?.365:mode==='bough'?.186:mode==='stove'?.16:mode==='fern'?.276:mode === 'boss' ? .16 : mode === 'battle' ? .1875 : .305
     this.beat(this.next, this.step)
     this.step = (this.step + 1) % 48
     this.next += beat
@@ -2258,6 +2327,11 @@ function artVector(draw,identity='motion'+(++inkID)){
  return (defs?'<defs>'+defs+'</defs>':'')+'<g stroke-linejoin="round" stroke-linecap="round">'+s+'</g>'
 }
 function portraitArt(d,key){
+ if(key==='doro')return d.G(44,77,0,.574,.574,()=>shelterCrab(d,{t:1.3,joy:1,repair:.27}))
+ if(key==='plumtea')return d.G(50,55,0,.946,.946,()=>wingGift(d,{kind:4,t:1.66,open:1}))
+ if(key==='umbrella')return d.G(50,51,0,.69,.69,()=>wingGift(d,{kind:0,t:.73,open:1}))
+ if(key==='address')return d.G(50,50,.036,.79,.79,()=>wingGift(d,{kind:3,t:1,open:1}))
+ if(key==='plum')return plumPlate(d)
  if(key==='ryu')return d.G(47,98,0,.632,.632,()=>kilnRyu(d,{t:.57,offer:.9,mood:'smile'}))
  if(key==='cinder')return d.G(50,57,0,.741,.741,()=>kilnBee(d,{t:.8,joy:true,heat:.81}))
  if(['sunrice','leafrice','receipt','boot','board'].includes(key))jamInk(d,key)
@@ -2268,7 +2342,7 @@ function portraitArt(d,key){
  else if(SPECIES[key])d.G(50,85,0,.674,.674,()=>creatureArt(d,key,{t:.38,segments:3}))
  else itemArt(d,key)
 }
-function pictureIds(){return [...Object.keys(BOOK),'blade','blade2','suit','rune','egg','on','isol','bio','doram','receipt','boot','board','ryu',...Object.keys(SPECIES)]}
+function pictureIds(){return [...Object.keys(BOOK),'blade','blade2','suit','rune','egg','on','isol','bio','doram','receipt','boot','board','ryu','umbrella','address',...Object.keys(SPECIES)]}
 function inkLibrary(){
  return '<svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>'+pictureIds().map(key=>'<symbol id="art-'+key+'" viewBox="0 0 100 100">'+artVector(d=>portraitArt(d,key),'plate-'+key)+'</symbol>').join('')+'</defs></svg>'
 }
@@ -3803,8 +3877,8 @@ function drawField(d,scene){
 const FOLIO={
  title:'그림 도감',cover:'여울마을 이야기',demo:'그림 도감 · 요리와 장비',
  tabs:['요리','장비','재료','동행'],
- pages:[['broth','grill','soup','tea','tonic','sunrice','leafrice'],['blade','blade2','suit','rune'],['seed','leaf','ore','fish','meat','hide','horn','pearl','wool','bellflower','egg','board','receipt','boot'],['on','isol','mote','ram','lord','hearth','bio','doram','ryu','cinder']],
- notes:{ryu:['류안','한철미를 만든 재배 기술자. 씨앗을 하나씩 셀 때마다 손가락이 입을 먹여 살린 수를 기억한다.'],bio:['비오','잠잎 숲의 견습 우편배달부. 오래된 우편 가방보다 달리는 솥잔등을 더 잘 다룬다.'],doram:['도람','숲의 이동 식당을 맡은 요리사. 그릇을 두 번 두드리고 밥을 낸다.'],receipt:['구휼원 영수증','그을린 작은 글씨가 남은 영수증.'],boot:['노란 장화','크기가 다른 두 짝의 장화. 안쪽에는 새 발자국이 있다.'],board:['키 눈금','글을 배우기 전에는 새 그림을 그렸다.'],egg:['점박이 알','서쪽 둥지의 알을 구조하세요. 볕씨로 데우거나 야영한 뒤 부화실에서 만날 수 있어요.'],on:['온','여울마을의 견습 요리사. 볕날 도끼를 들고 오래된 물길을 찾아 나선다.'],isol:['이솔','숨풀로 부상자를 보살핀다. 물종꽃의 첫 잔에는 동생과의 추억이 담겨 있다.']},
+ pages:[['broth','grill','soup','tea','tonic','sunrice','leafrice','plumtea'],['blade','blade2','suit','rune'],['seed','leaf','ore','fish','meat','hide','horn','pearl','wool','bellflower','egg','board','receipt','boot','plum','umbrella','address'],['on','isol','mote','ram','lord','hearth','bio','doram','ryu','cinder','doro']],
+ notes:{umbrella:['잠잎 우산','비오가 잠잎 셋을 붙여 우산을 꿰맸다. 가루귀와 누룽 모양이 날개를 덮어 준다.'],address:['첫 주소표','발신인 칸에 작은 집게 자국이 있다. 가마턱에서 받은 첫 편지.'],ryu:['류안','한철미를 만든 재배 기술자. 씨앗을 하나씩 셀 때마다 손가락이 입을 먹여 살린 수를 기억한다.'],bio:['비오','잠잎 숲의 견습 우편배달부. 오래된 우편 가방보다 달리는 솥잔등을 더 잘 다룬다.'],doram:['도람','숲의 이동 식당을 맡은 요리사. 그릇을 두 번 두드리고 밥을 낸다.'],receipt:['구휼원 영수증','그을린 작은 글씨가 남은 영수증.'],boot:['노란 장화','크기가 다른 두 짝의 장화. 안쪽에는 새 발자국이 있다.'],board:['키 눈금','글을 배우기 전에는 새 그림을 그렸다.'],egg:['점박이 알','서쪽 둥지의 알을 구조하세요. 볕씨로 데우거나 야영한 뒤 부화실에서 만날 수 있어요.'],on:['온','여울마을의 견습 요리사. 볕날 도끼를 들고 오래된 물길을 찾아 나선다.'],isol:['이솔','숨풀로 부상자를 보살핀다. 물종꽃의 첫 잔에는 동생과의 추억이 담겨 있다.']},
  guide:'화덕 체험은 여정에 저장되지 않습니다.',
  craft:'제작 체험',cook:'조리 체험',taste:'맛보기',again:'다시 체험',needs:'재료',ready:'완성',wear:'착용',more:'이 재료로 만들 수 있어요',
  perm:'영구',time:'95초',blade2:'볕날 도끼 · 뿔 보강',gear:'장착 중',short:'부족',stock:'보유',unarmed:'여행 도끼',herb:'마셔 보기'
@@ -3816,7 +3890,7 @@ function illustratedTitle(g,opt){
  const has=!!g.read()
  return '<div class="title painted"><div><div class="identity">'+crest()+'<h1><small>Monster</small><span>Re:Vellion</span></h1><h3>몬스터 리벨리온</h3><div class="story-hook">'+MAIL_TEXT.subtitle+'</div></div><div class="chapters">'+
  (has?btn('load',UI.continue,'primary'):'')+btn('new',UI.restart+' · '+MAIL_TEXT.heading,has?'':'primary')+
- forestTitleButton(g)+rainTitle(g)+btn('album',picture('broth')+'<span>'+FOLIO.demo+'</span>','folio-entry')+
+ forestTitleButton(g)+wingButtons(g)+btn('album',picture('broth')+'<span>'+FOLIO.demo+'</span>','folio-entry')+
  '<div class="row title-labs">'+btn('impact',picture('blade2')+'<span>타격 연습</span>','drill-start')+btn('drill',picture('lord')+'<span>보스 연습</span>','drill-start')+btn('ferry',picture('mote')+'<span>'+DELIVERY.lesson+'</span>','drill-start')+'</div>'+
  '<div class="row">'+btn('guide',UI.help)+btn('sound',TXT.ui03+optLabel(opt.sound))+'</div></div><small class="imprint">'+UI.chapter+'　/　'+VERSION+'</small></div></div>'
 }
@@ -9125,6 +9199,7 @@ function validParcel(r){
 }
 function validForest(s){
  validCinder(s)
+ wingCheck(s)
  if(s.grove===undefined){
   if(s.roster.some(a=>a.kind==='hearth')||s.eggs.some(a=>a.kind==='hearth'))throw Error('unknown calf')
   return
@@ -9148,14 +9223,14 @@ function readForest(storage,slot=FOREST_SLOT,validateNote=validParcel,blank=blan
 function woodRecord(g){
  const w=g.wood,r=w.base
  if(w.guest){
-  const slot=w.directRain?RAIN_SLOT:FOREST_SLOT
+  const slot=w.wingOnly?WING_SLOT:w.directRain?RAIN_SLOT:FOREST_SLOT
   if(w.blocked)return false
   try{
    const db=g.storage
    if((db.getItem(slot)??null)!==w.a||(db.getItem(slot+'.prev')??null)!==w.b){
     w.notice='다른 창에 새 기록이 있어 이번 창에서는 저장을 멈췄습니다.';w.blocked=true;return false
    }
-   const data=JSON.stringify(w.directRain?validKiln(r):validParcel(r))
+   const data=JSON.stringify(w.wingOnly?wingValidate(r):w.directRain?validKiln(r):validParcel(r))
    if(w.a!==data){
     if(!w.recovered&&w.a){db.setItem(slot+'.prev',w.a);w.b=w.a}
     db.setItem(slot,data);w.a=data;w.recovered=false
@@ -9221,7 +9296,7 @@ function forestReturn(g){
  forestPage(g,'home','',false)
 }
 function forestPet(g){return g.s.roster.find(a=>a.kind==='hearth')}
-function forestMeal(g,k){return !FOREST_FOOD.includes(k)||!!g.s.grove?.end||g.plateDemo}
+function forestMeal(g,k){return g.plateDemo||(k==='plumtea'?seesShelter(g):!FOREST_FOOD.includes(k)||!!g.s.grove?.end)}
 function installGrove(){
  const p=Session.prototype,petName=p.petName,make=p.make,assist=p.assist,roll=p.roll,objective=p.objective,goal=p.goal
  p.petName=function(a){return a?.kind==='hearth'?'누룽':petName.call(this,a)}
@@ -9463,6 +9538,7 @@ function forestKey(g,code){
  return n>=0?forestChoices(g)[n]?.[0]:null
 }
 function forestInput(g,opt,id){
+ if(id==='wings'&&g.screen==='title'){wingStart(g,true);return true}
  if(id==='rain'&&g.screen==='title'){rainEnter(g,true);return true}
  if(activeKiln(g))return kilnAction(g,opt,id)
  if(id==='wood:volcano'&&g.screen==='forest'&&g.wood.r.page==='home'){rainEnter(g,false);return true}
@@ -13138,7 +13214,8 @@ function newKiln(){
 }
 function validKiln(r){
  const n=RAIN_STEPS.indexOf(r?.step),from=x=>n>=RAIN_STEPS.indexOf(x)
- if(!r||typeof r!=='object'||Array.isArray(r)||r.v!==1||n<0||Object.keys(r).length!==14)throw Error('bad rain ledger')
+ if(!r||typeof r!=='object'||Array.isArray(r)||r.v!==1||n<0||Object.keys(r).length!==14+ +(r.wing!==undefined))throw Error('bad rain ledger')
+ if(r.wing!==undefined&&(r.step!=='home'||!wingValidate(r.wing)||r.wing.page==='parcel'))throw Error('early shelter receipt')
  const caps={lead:2,x:1840,pal:1,sites:3,first:2,finds:7,flow:3,medal:3,oath:2,seen:7,best:3,help:1}
  for(let k in caps)if(!Number.isInteger(r[k])||r[k]<0||r[k]>caps[k])throw Error('bad rain '+k)
  if(r.help&&!from('fight')||r.x<80||!!n!==!!r.lead||!n&&(r.x!==960||r.pal||r.sites||r.finds)||
@@ -13158,6 +13235,7 @@ function validCinder(s){
 function rainGift(g,r){
  const s=g.s
  if(!r?.oath||s.roster.some(a=>a.kind==='cinder'))return
+ wingGrant(g,r.wing)
  s.known.cinder=true
  const a=g.addPet('cinder',g.rand(),[r.flow-1,r.first-1,r.oath-1])
  a.heart=2;a.meals=1;a.path=r.first===2?-1:1
@@ -13523,6 +13601,7 @@ function kilnFightStep(g,k,f,dt){
 function rainStep(g,dt){
  const k=activeKiln(g)
  if(!k||g.wood.paused||!(dt>0))return false
+ if(k.wing)return wingStep(g,dt)
  const before=kilnHUDKey(g)
  if(k.life>0){k.life=max(0,k.life-dt);if(!k.life)k.note=''}
  k.age+=dt;k.t+=dt
@@ -13831,6 +13910,7 @@ function kilnFight(d,g,actor,quiet){
 
 ;
 function kilnView(d,scene){
+ if(activeWing(scene.g))return wingView(d,scene)
  const {g,w,h,side,quiet}=scene,k=g.wood.kiln,r=k.r
  const f=k.fight,a=k.walk,play=!!(a||f),t=k.t
  const {G,E,fade,P,L,lin,rad}=d
@@ -14052,11 +14132,13 @@ function rainClear(g){
  const k=activeKiln(g)
  if(!k)return
  k.keys.clear();k.acc=0;k.until=0
+ if(k.wing?.run){k.wing.run.updraft=0;k.wing.run.acc=0}
  if(k.walk)k.walk.jump=0
  if(k.fight){k.fight.charge=0;k.fight.queue=false}
 }
 function rainLive(g){
  const k=activeKiln(g)
+ if(k?.wing)return wingLive(g)
  return !!(k&&!g.wood.paused&&(k.walk||k.fight&&!k.fight.lost&&!k.fight.finish))
 }
 function rainHold(g,key,act,down=true){
@@ -14064,6 +14146,7 @@ function rainHold(g,key,act,down=true){
  if(!k)return false
  if(!down){k.keys.delete(key);return true}
  if(!rainLive(g))return false
+ if(k.wing)return wingPress(g,key,act)
  const w=g.wood,a=k.walk,f=k.fight
  if(act==='left'||act==='right'){
   if(a)a.assist=false
@@ -14095,6 +14178,8 @@ function rainHold(g,key,act,down=true){
 }
 function kilnKeyboard(g,code){
  const k=activeKiln(g)
+ if(k.wing)return wingKey(g,code)
+ if(code==='KeyR'&&k.r.step==='home'&&!k.log&&!k.again&&!g.wood.paused)return 'kiln:tunnel'
  if(code==='Escape')return 'kiln:pause'
  if(rainLive(g)){
   const act={KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',KeyJ:'hit',Space:'hit',ArrowUp:'hit',
@@ -14107,6 +14192,7 @@ function kilnKeyboard(g,code){
 function rainPad(g,axis,key,edge){
  if(!rainLive(g))return false
  const k=activeKiln(g)
+ if(k.wing)return wingPad(g,axis,key,edge)
  if(edge(9)){forestPause(g);return 'draw'}
  let redraw=false
  const move=key[14]?-1:key[15]?1:axis(0)
@@ -14132,6 +14218,8 @@ function kilnHUDKey(g){
 }
 function kilnAction(g,opt,id){
  const k=activeKiln(g),w=g.wood,r=k.r
+ if(k.wing)return wingAction(g,opt,id)
+ if(id==='kiln:tunnel'){wingStart(g,false);return true}
  if(['sound','shake','fps','high'].includes(id)){click(g,opt,id);return true}
  if(id==='kiln:pause'||id==='kiln:resume'){
   rainClear(g);w.paused=!w.paused;w.saved=false;return true
@@ -14173,7 +14261,7 @@ function kilnAction(g,opt,id){
   case 'shut':k.log=0;k.age=0;break
   case 'backEntry':case 'nextEntry':k.log=(k.log+(key==='backEntry'?1:0))%3+1;k.age=0;break
   case 'repeat':case 'duel':
-   k.again=true;k.offer=null;k.r=key==='repeat'?newKiln():{...k.book,medal:0,oath:0,seen:0,best:0,help:0}
+   k.again=true;k.offer=null;k.r=key==='repeat'?newKiln():{...Object.fromEntries(Object.entries(k.book).filter(([key])=>key!=='wing')),medal:0,oath:0,seen:0,best:0,help:0}
    rainPage(g,key==='repeat'?'note':'due','littleBell',false);break
   case 'original':k.again=false;k.log=0;k.r=k.book;rainPage(g,'home','',false);break
  }
@@ -14184,6 +14272,7 @@ function rainTitle(g){
  return btn('rain',picture('cinder')+'<span>3장　'+KILN_TITLE+'</span><small>'+(r.step==='home'?'빗물 일지':r.step==='note'?'바로 시작':'이어서')+'</small>','fern-entry volcano')
 }
 function rainPanel(g,opt){
+ if(activeWing(g))return wingPanel(g,opt)
  const w=g.wood,k=w.kiln,r=k.r,a=k.walk,f=k.fight,play=rainLive(g)
  const [who,text,key]=kilnCaption(g),pal=r.pal?'누룽':forestName(g)
  const mobile=opt.touch,caption=(key,m)=>mobile?m:'<kbd>'+key+'</kbd>'+m
@@ -14209,6 +14298,7 @@ function rainPanel(g,opt){
   title=KILN_UPSHOT[r.flow]
   hint=w.directRain?'2장 완주 뒤 가마턱에서 이 기록을 가져올 수 있다.':w.guest?'여울마을 여정에 이으면 잉걸도 합류한다.':reward
   extra='<div class="forest-badges"><span>갈래 '+forestCount(k.book.seen)+'/3</span><span>징수종 '+('★'.repeat(k.book.best)+'☆'.repeat(3-k.book.best))+'</span></div>'
+  if(!k.again)extra+=btn('kiln:tunnel',(opt.touch?'':'<kbd>R</kbd>')+picture('umbrella')+'잉걸로 날기　·　'+(r.wing?'수로 이어가기':'우산 한 칸'),'next-rain')
  }else if(r.step==='due')hint=KILN_TOOL[r.flow]
  else if(r.step==='note')hint=w.directRain?'제3장 바로 시작　·　별도 저장':'잠잎 숲에서 이어지는 여정'
  else if(r.step==='rain')title='잉걸과 한 식구가 된 날'
@@ -14243,6 +14333,7 @@ function rainPanel(g,opt){
 // After the heat dies the same line returns in longer, widely spaced drops.
 function rainMusic(g){
  const w=g.wood,k=w.kiln
+ if(k.wing)return w.paused?'quiet':k.wing.run?'raft':'eaves'
  if(w.paused||k.fight?.lost||k.fight?.finish||k.r.step==='truth')return 'quiet'
  if(k.fight||k.r.step==='due')return 'copper'
  return k.log||k.preview||['sign','home','rain','down'].includes(k.r.step)?'shower':'smoke'
@@ -14277,6 +14368,1746 @@ function playKiln(a,t,step){
  }else if(!wet&&i===1&&!(bar%2)){
   a.voice(t,720,286,.14,.068,'triangle',.004,-.21,true)
  }
+}
+
+;
+// The last umbrella. A damp brass aqueduct, looking toward morning. 1280 x 720.
+function rainGallery(d){
+ const {P,E,L,G,lin,rad}=d,{sin,cos,PI}=Math
+ let r=seedInk(76285)
+ const n=u=>Math.floor(r()*u),rnd=()=>n(1000)/1000
+ const F=(s,c)=>P(s,c,null),O=(x,y,w,h,c)=>E(x,y,w,h,c,null),B=(x,y,w,h,c)=>rectInk(d,x,y,w,h,c)
+ const deep='#10233a',indigo='#163047',tide='#28556a',jade='#34b69d',sky='#89e7de'
+ const dew='#bdffed',milk='#fffbd5',peach='#ffcb91',sun='#ffe898',ochre='#cf754a'
+ const brass=(x,y,u,v)=>lin(x,y,u,v,'#562e44','#ac5338','#f4994f','#ffda88','#c0673a','#643541')
+ function wash(x,y,w,h,c,a=0){
+  G(x,y,a,w,h,()=>O(0,0,1,1,rad(0,0,1,c,c.slice(0,7)+'00')))
+ }
+ function ribbon(x,y,k,hi,low){
+  G(x,y,0,k,k,()=>{
+   F('M-113 1Q-100 -4 -79 -5Q-74 -17 -45 -11Q-19 -44 2 -22Q21 -26 26 -12Q48 -14 52 -6L107 2L19 5L39 8L-38 9L-28 5Z',lin(0,-23,0,7,hi,low))
+   L('M-82 7L-55 8M-27 11L16 11M45 6L88 6',low,1.2)
+  })
+ }
+ // A sunrise in the jade catchment beyond the dry lock.
+ B(0,0,1280,720,lin(0,77,0,334,'#309ec5','#69d6de','#a7eee1','#ffedbe','#ffbb83','#f2a38a'))
+ wash(677,248,194,150,'#fff5c8ed')
+ wash(676,249,108,103,'#ffe877ae')
+ O(675,249,36,36,lin(660,213,696,284,'#ffffff','#fffed4','#ffde95'))
+ E(675,249,45,45,null,'#fffed695',.9)
+ ribbon(543,189,.97,'#ffe5b3','#fffbd4')
+ ribbon(717,162,.62,'#ffdbaa88','#ffedbf')
+ ribbon(778,229,.91,'#ffc897','#ffefd4')
+ ribbon(607,226,.48,'#ffbc9e','#fffcdf')
+ for(let j=0;j<28;j++)O(446+n(400),155+n(130),5+n(35),.45+r()*.95,j%4?'#ffffdf77':'#ffbc925e')
+ // Translucent washes on the distant wind-cut ridges.
+ F('M379 203Q470 192 505 238L544 215Q592 271 619 250L674 291L729 242L747 255L807 207L892 254L870 362L384 364Z',lin(554,205,556,330,'#7caeb9','#a3b6b7','#fac599'))
+ F('M384 234L481 219L519 265L532 254L589 292L607 282L680 316L761 274L798 230L843 236L863 356L359 357Z',lin(0,243,0,348,'#449da4','#79b9ae','#dae2b6'))
+ for(let j=0;j<3;j++){
+  const y=264+j*16
+  wash(634-n(65),y,220,16,'#ffe9bc99')
+  wash(767,y+11,145,12,'#ffcf91a9')
+ }
+ for(let s of [-1,1])G(s===1?0:1280,s===1?9:-6,0,s,1,()=>{
+  F('M432 216Q487 215 531 268L555 258L578 282L599 286L619 321L620 339L408 346Z',lin(0,229,0,335,'#528693','#469a92','#70b7a0'))
+  for(let j=0;j<37;j++){
+   const x=444+n(157),y=227+.42*(x-444)+n(22)
+   O(x,y,4+n(16),4+n(8),j%3?'#479790':'#61a993')
+  }
+  // A little companion bell on the high escarpment, in silhouette.
+  G(539,s===1?262:270,0,s===1 ? .82:.55,s===1 ? .82:.55,()=>{
+   F('M-24 0L-18 -33L-29 -37L-17 -45Q-15 -69 0 -70Q15 -65 16 -45L27 -37L18 -33L25 0Z','#367986')
+   F('M-24 -58Q-6 -63 -1 -84Q4 -64 23 -59L10 -55L-14 -55Z','#286b7b')
+   L('M-24 -58L18 -59M-25 -38L24 -38M1 -83L1 -94',sun,1.74)
+   for(let j=-1;j<=1;j++)B(j*8-2,-28,3,12,peach)
+  })
+ })
+ // Shallow banks above the waterline.
+ for(let s of [1,-1])G(s===1?0:1280,s===1?0:6,0,s,1,()=>{
+  F('M423 238L457 242Q509 262 553 267L575 273L594 295L613 318L432 319Z',lin(0,237,0,323,'#477d89','#3e9987','#7fc5ab'))
+  for(let j=0;j<5;j++){
+   const x=447+j*23,y=229+10*j,k=1.4-j*.14
+   G(x,y,0,k,k,()=>{
+    F('M-17 1L-6 -8L24 -4L21 19L13 34L-12 29Z',lin(2,5,10,35,'#317887','#3f998b00'))
+    F('M-18 5Q-25 -3 -15 -7Q-11 -19 4 -12Q22 -14 25 0Q12 9 -18 5Z','#4d9b7a')
+    L('M-5 1L6 -3L18 -1','#89ce80',2.14)
+   })
+  }
+  for(let j=0;j<5;j++)G(468+j*3,257-n(6),0,.43+r()*.75,1,()=>{
+   F('M0 0L5 -1L4 31Q5 52 10 60L-3 60Q3 46 1 32Z',lin(0,0,0,65,'#f7fff2','#98ebd9','#d8fffbd2'))
+  })
+  wash(470,311,49,18,'#cbffeda2')
+ })
+ for(let j=0;j<11;j++){
+  const x=486+j*28
+  G(x,292,0,1,1,()=>{
+   F('M0 32L0 0L29 0L29 32L26 32L25 14Q15 -2 4 14L3 32Z','#418b8d')
+   L('M0 0L29 0','#fff1c1',1.7)
+  })
+ }
+ wash(665,300,143,55,'#fff3bb91')
+ wash(650,322,134,26,'#fff3e99c')
+ F('M475 314L490 308L503 311L513 306L538 307L554 313L573 317L467 318Z','#53a5a7')
+ F('M799 310L784 305L770 308L757 304L735 310L728 317L796 318Z','#5aa49e')
+ wash(626,308,174,34,'#ffefb446')
+ // Water carries the light into the gallery.
+ B(0,316,1280,405,lin(0,316,0,714,'#fff4b3','#7cdece','#4fc8c0','#33899f','#275d81','#193a61','#152740'))
+ wash(657,372,119,98,'#ffedaadf')
+ wash(673,491,218,159,'#f8b682bc')
+ wash(661,537,271,87,'#ff9b795a')
+ for(let i=0;i<407;i++){
+  const z=rnd()**1.6,y=319+Math.floor(402*z),x=644+Math.round((rnd()-.5)*(313+822*z))
+  const h=.32+z*rnd()*3.15,w=4+n(19+44*z)
+  O(x,y,w,h,['#2e7f9955','#aaffe968','#ffe9ad4c','#42629339'][i%4])
+ }
+ for(let j=0;j<111;j++){
+  const u=rnd()**2,w=7+n(17+54*u),x=666+Math.round((rnd()-.5)*(10+230*u)),y=318+339*u
+  const c=i=>['#fff8ba','#fff4b7a9','#ffb28696','#fca47b85','#ffdaa829'][i]
+  O(x,y,w,.5+r()*1.73,c(Math.min(4,n(2)+Math.floor(u*5))))
+ }
+
+ // The cross sections of the conduit recede toward the open lock.
+ F('M-1 -2L1281 -2L1281 540L837 331L837 322C837 213 749 125 640 125C531 125 443 213 443 322L443 331L-1 540Z',rad(642,287,654,'#fac478','#538f88','#316a78','#264763','#1a2948'))
+ const pt=(a,r)=>[640+r*sin(a),322+(r-197)*.256-r*cos(a)]
+ const point=(a,r)=>pt(a,r).map(v=>v.toFixed(1)).join(' ')
+ const strip=(a,b,ri,ro,count)=>{
+  let path=''
+  for(let j=0;j<=count;j++)path+=(j?'L':'M')+point(a+(b-a)*j/count,ri)
+  for(let j=count;j>=0;j--)path+='L'+point(a+(b-a)*j/count,ro)
+  return path+'Z'
+ }
+ const edge=(r,c,w)=>{
+  let path=''
+  for(let j=0;j<=48;j++)path+=(j?'L':'M')+point(-PI*.5+PI*j/48,r)
+  L(path,c,w)
+ }
+ // Broad wet tiles with the occasional seam of bright moss.
+ for(let j=0;j<30;j++){
+  const a=PI*(j/30-.5),b=a+PI/30
+  F(strip(a,b,227,791,3),['#0a21494d','#4e919d36','#0b346248','#2375752c','#55e2b71e'][j%5])
+  const R=247+n(67)
+  L('M'+point(a,R)+'L'+point(a,770),'#112d4d66',4)
+  L('M'+point(a+.004,R)+'L'+point(a+.004,729),'#4e999d63',2)
+ }
+ for(let j=0;j<260;j++){
+  const a=PI*(rnd()-.5),z=249+n(503),[x,y]=pt(a,z)
+  if(y<1||x<3||x>1278)continue
+  G(x,y,a,1,1,()=>{
+   O(0,0,1+n(7),7+n(52),j%3?'#61bbb416':'#aed7b511')
+   if(j%4===2)L('M0 -21L2 -4',sky+'4a',.94)
+  })
+ }
+ function arch(r,k,pieces,light){
+  const tone=rad(631,310,r+k+48,'#507684','#3f9190','#22516b','#142743')
+  edge(r+k,deep,10)
+  edge(r,deep,11)
+  F(strip(-PI*.5,PI*.5,r,r+k,80),tone)
+  for(let j=0;j<pieces;j++){
+   const a=(j/pieces-.5)*PI,b=a+PI/pieces,mid=(a+b)*.5
+   let tile=j%5===0?'#316377':'#235470'
+   F(strip(a,b-.006,r+2,r+k-2,4),tile)
+   F(strip(a+.012,b-.016,r+7,r+k-7,4),j%2?'#163854':'#1a4362')
+   L('M'+point(a,r+1)+'L'+point(a,r+k-1),deep,2.66)
+   L('M'+point(a+.018,r+4)+'L'+point(a+.018,r+k-4),'#9fcaaf',1.72)
+   const [x,y]=pt(mid,r+k/2)
+   if(y<0)continue
+   G(x,y,mid,1,1,()=>{
+    if(j%3===0)F('M-14 0L0 -7L14 0L0 7Z','#99482d')
+    E(0,0,4,4,j%4===2?'#5eb9b1':'#d48757',deep,1.7)
+    O(-1,-1,1.6,1.4,peach)
+    if(j%3===0)L('M-6 -2L0 -5L6 -2',sun,1.3)
+   })
+  }
+  edge(r+2,'#e78d55',4.3)
+  edge(r+1,light?milk:peach,2.1)
+  edge(r+k-3,'#5fa8a4',1.67)
+  edge(r+k+6,deep,3.8)
+  if(light){
+   edge(r-5,'#ffdf98',3.35)
+   edge(r+k+11,peach,2.1)
+  }
+ }
+ arch(200,30,15,true)
+ arch(308,41,17,false)
+ arch(493,62,20,false)
+ // The two runnels feed a rain-drop relief at the top of the gate.
+ function badge(x,y,k){
+  G(x,y,0,k,k,()=>{
+   P('M-52 -22L-18 -26L0 -48L18 -27L52 -22L31 7L13 10L0 35L-14 10L-31 7Z',brass(-24,-34,18,12),deep,4)
+   P('M-41 -18L-14 -20L0 -37L15 -21L41 -18L28 -2L9 4L0 25L-10 4L-28 -2Z',indigo,'#da844c',1.8)
+   E(0,-5,21.6,21.6,'#1d636e',peach,2.4)
+   P('M0 -23C-5 -12 -14 -9 -11 1C-8 12 10 12 12 0C12 -8 1 -18 0 -23Z',rad(-1,2,21,dew,'#3bdccc','#2988bb'),milk,1.7)
+   O(-4,-1,2.5,4,milk)
+   for(let i of [-1,1]){
+    O(i*28,-11,4,4,peach)
+    L('M'+(i*25)+' 4L'+(i*26)+' 21',peach,1.35)
+    O(i*26,23,2.8,3.9,sky)
+   }
+   wash(0,0,39,46,'#50fff191')
+  })
+ }
+ badge(640,122,.91)
+ wash(625,274,249,225,'#ffe7b163')
+ wash(645,213,307,157,'#99fff926')
+
+ // Curved copper manifolds, open for the first time in years.
+ function pipe(s,w){
+  L(s,deep,w+6)
+  L(s,'#623746',w)
+  L(s,'#b75f3e',w*.77)
+  L(s,'#ed9c59',w*.52)
+  L(s,'#ffdaa1',w*.21)
+ }
+ function coupler(x,y,a,k){
+  G(x,y,a,k,k,()=>{
+   P('M-12 -18L10 -17L12 16L-12 16Z',lin(0,-18,0,16,'#327e77','#54ab93','#264965','#132e49'),deep,2)
+   L('M-8 -16L-8 14M7 -16L7 13',peach,2)
+   E(0,-5,4.5,4.5,ochre,deep,1.7);O(0,-6,3,2,peach)
+  })
+ }
+ function elbow(x,y,k){
+  G(x,y,0,k,k,()=>{
+   F('M-45 -34L18 -31L49 1L55 49L-45 51Z',lin(24,-28,-17,29,'#274960','#38736b','#122d46'))
+   P('M-54 -26L-32 -33L10 -27L40 -10L48 31L-45 37Z',brass(-35,-10,35,38),deep,3)
+   L('M-41 -18L15 -17L30 -6M-14 25L36 22','#ffe097',2.7)
+   E(-4,2,28,28,'#16475a',deep,3.7)
+   E(-4,2,21,21,indigo,'#eda665',2.7)
+   G(-4,2,.25,1,1,()=>{
+    for(let i=0;i<5;i++)G(0,0,i*PI*.4,1,1,()=>{
+     F('M0 1L-4 -18L5 -17L9 -8Z','#397e76')
+     L('M0 1L-2 -18',peach,1.6)
+    })
+   })
+   E(-4,2,7,7,peach,deep,2.43)
+   O(-4,-1,4,3,milk)
+  })
+ }
+ for(let s of [1,-1])G(s===1?0:1280,0,0,s,1,()=>{
+  F('M-3 270L72 284L80 309L275 318L304 302L422 312L451 329L314 402L-2 501Z',lin(0,305,0,454,'#1b374f','#47645e','#19324b'))
+  pipe('M-24 367L66 353Q112 335 154 336L247 332Q286 325 289 319L343 319L407 320',21)
+  pipe('M-30 280L56 276Q106 266 126 285Q157 305 177 304L270 308L313 298L402 305',12)
+  const flips=[[30,359,-.15,1.1],[174,337,0,.95],[265,328,-.1,.92],[364,319,.05,.74],[216,306,0,.69],[388,304,0,.6]]
+  for(let a of flips)coupler(...a)
+  for(let [x,y,k] of [[413,317,.59],[317,343,.88],[119,392,1.41]]){
+   G(x,y,0,k,k,()=>{
+    // Lock foot and lantern stanchion.
+    P('M-48 62L-48 -24L-30 -32L-24 -92L16 -83L26 -34L38 -22L52 46Z',lin(-33,2,36,20,'#203555','#2e5560','#32696c','#2b3c57'),deep,2.5)
+    P('M-44 -30L-34 -47L17 -48L32 -31L28 -16L-39 -15Z',lin(-34,-47,25,-17,'#275b68','#357978','#1c425c'),deep,2.5)
+    L('M-36 -41L19 -42M-37 -21L28 -21M23 -15L29 38',peach,2.75)
+    F('M-18 -42L-16 -112L-3 -135L12 -122L12 -45Z',brass(-16,-64,11,-63))
+    F('M-15 -61L-15 -108L-11 -114L9 -110L7 -65Z','#11304a')
+    P('M-22 -104Q-1 -144 18 -107L12 -98L-16 -98Z',jade,deep,2.2)
+    F('M-8 -100L6 -100L6 -65L-8 -61Z',lin(-4,-98,-1,-63,'#fffbc0','#ffb151','#e38754'))
+    L('M-9 -92L8 -91M-10 -71L8 -72M-2 -99L-2 -65',indigo,2)
+    wash(0,-85,37,41,'#ffb94f9d')
+   })
+   elbow(x,y+5,k)
+  }
+  // Water caught in the seams and the little floating reflection of each valve.
+  for(let [x,y,k] of [[421,341,.58],[306,415,.97],[114,507,1.41]]){
+   G(x,y,0,k,k,()=>{
+    for(let j=0;j<24;j++)O(n(90)-41,j*3,4+n(14),.6+rnd()*1.74,j%4===0?'#ffe3afbb':j%2?'#6d685e83':'#27716eb7')
+   })
+  }
+ })
+
+ // A few washed banks of ironstone, warmed by the reflected sky.
+ function rock(x,y,k,a){
+  G(x,y,a,k,k,()=>{
+   P('M-48 -2L-31 -21L-8 -25L14 -18L25 -20L46 -5L37 10L-8 19L-43 12Z',lin(-2,-19,6,14,'#315e67','#18475c','#18354c'),indigo,1.45)
+   F('M-48 -2L-31 -21L-8 -25L14 -18L25 -20L43 -5L20 -9L-5 -6L-13 -10L-29 -4Z',lin(-22,-18,29,-6,'#479978','#74bc7f','#619560'))
+   L('M-37 -12L-31 -19L-11 -23M8 -14L27 -17M-2 -2L9 -3L20 -1','#e4e498',1.6)
+   F('M44 -4L35 8L2 13L16 8L29 -4Z','#335a62')
+   L('M-16 -11L-10 -3L-22 8M-10 -4L-4 4M18 -20L13 -10',indigo,1.84)
+  })
+ }
+ for(let s of [1,-1])G(s===1?0:1280,0,0,s,1,()=>{
+  F('M-4 420L92 437L149 408L216 383L298 389L327 353L361 367L396 340L425 351L469 343L484 353L448 370L452 392L406 408L402 431L360 439L349 460L287 458L299 491L220 506L182 544L106 549L-2 620Z',lin(0,361,0,563,'#377464','#1c495b','#235667','#16354e'))
+  for(let j=0;j<12;j++){
+   const y=348+j*10,x=460-2.64*(y-348)+n(18)
+   rock(x,y,.43+(y-344)*.006,.12-rnd()*.25)
+  }
+  for(let j=0;j<7;j++){
+   const y=436+j*18,x=316-2.37*(y-436)+n(24)
+   rock(x,y,.85+(y-411)*.006,.15-rnd()*.27)
+  }
+  F('M-3 509Q52 470 152 483L222 452L289 456L291 470L222 488L213 505L129 546L84 552Z',lin(125,469,133,545,'#f7d695','#e78871','#87bab0','#245d69'))
+  wash(155,489,125,31,'#ffd897c7',-.14)
+  for(let j=0;j<18;j++){
+   const x=73+n(164),y=526-x*.21+n(18)
+   O(x,y,4+n(18),.42+rnd(),j%2?'#ffefbda6':'#63bdb6a4')
+  }
+  for(let j=0;j<5;j++)rock(j*57,570-j*14+n(12),.79+rnd()*.48,-.11)
+  F('M-11 502Q137 445 259 459L231 473L189 482Q133 491 103 530L73 515L32 535L-2 527Z',lin(119,473,126,531,'#f4b769','#ff986c','#fdd4a2','#85bfaa'))
+  L('M26 507Q39 503 97 497L153 486M161 471Q191 463 217 464','#fff9ba',1.82)
+  O(126,493,40,5,'#fff9b791')
+  O(208,469,19,2,'#fef9c675')
+  wash(132,485,129,63,'#ffb17888')
+  wash(443,398,124,27,'#fffac064',-.16)
+  for(let j=0;j<21;j++){
+   const x=226+n(239),y=565-x*.397+n(47)
+   O(x,y,14+n(42),.75+rnd()*2.4,j%2?'#1d506f6b':'#e0ffd182')
+  }
+ })
+ // A low carpet of moss takes root in a broken row of ribs.
+ for(let side of [1,-1])G(side>0?0:1280,0,0,side,1,()=>{
+  F('M2 379L52 366L36 401L11 420L-3 423Z','#21465b')
+  F('M146 383Q155 372 176 366Q213 344 237 357L295 359L308 365L272 394L183 426Z',lin(150,368,173,418,'#64a375','#174752'))
+  L('M152 384Q166 368 186 369L198 365M234 366L254 361','#9fc873',1.67)
+  for(let i=0;i<17;i++){
+   const a=i*.39,x=158+i*7,y=373+9*cos(a)
+   F('M'+x+' '+y+'L'+(x-4)+' '+(y-11)+'L'+(x+7)+' '+(y-5)+'L'+(x+16)+' '+(y-9)+'L'+(x+11)+' '+(y+3)+'Z',i%2?'#347960':'#4c986d')
+  }
+ })
+ // A translucent blade has a dark back, a broad lit plane and a pale midrib.
+ function leaf(x,y,a,k,fresh){
+  G(x,y,a,k,k,()=>{
+   F('M0 0Q-20 -13 5 -40Q15 -29 17 -16Q15 -4 0 0Z',fresh?'#207466':'#12485a')
+   F('M5 -40Q-2 -19 0 -1Q20 -14 5 -40Z',fresh?'#78c877':'#277175')
+   L('M1 -3L5 -36M4 -17L-3 -23M3 -13L12 -21',fresh?'#c8e68f':'#50a999',.95)
+  })
+ }
+ function bud(x,y,a,k,lime){
+  G(x,y,a,k,k,()=>{
+   const tip=lime?'#fff4b4':'#bbfff3',mid=lime?'#dcb956':'#40eace'
+   F('M0 5L-9 1L-15 -14L-4 -9L8 -9L13 -13L7 0Z','#257766')
+   P('M0 1C-17 -2 -10 -23 1 -32Q14 -22 12 -13Q11 -4 0 1Z',lin(-6,-29,2,0,tip,mid,'#1d9d97'),tip,1.17)
+   F('M1 -30Q9 -14 -1 -3Q1 -13 -6 -15Z',tip)
+   L('M-2 -1Q-12 -7 -9 -18M4 -3Q11 -7 10 -16',dew,1)
+   O(-4,-15,2.27,4,milk)
+   wash(0,-16,29,37,mid+'78')
+   for(let i of [-1,1])L('M0 1L'+(i*10)+' -2',jade,2.2)
+  })
+ }
+ function lily(x,y,k,lit){
+  G(x,y,0,k,k,()=>{
+   for(let j=0;j<4;j++)leaf((j-2)*7,1,(j-1.7)*.74,.47+rnd()*.7,j%3)
+   L('M1 0Q-8 -22 8 -36Q15 -45 9 -59M0 0Q15 -12 18 -29','#16475b',4.5)
+   L('M1 0Q-8 -22 8 -36Q15 -45 9 -59M0 0Q15 -12 18 -29','#7fc983',1.8)
+   bud(9,-56,-.29,.84,lit)
+   bud(18,-28,.51,.55,false)
+   leaf(3,-19,-1,.48,true)
+  })
+ }
+ // Moss gathers on the joints where the ceramic lining has split.
+ function braid(x,y,k,count,a){
+  G(x,y,a,k,k,()=>{
+   const len=count*12
+   L('M0 -15Q-29 '+(len*.36)+' 4 '+len,'#153c47',3.3)
+   L('M1 -13Q-27 '+(len*.36)+' 6 '+len,'#58a675',1.35)
+   for(let i=0;i<count;i++){
+    const t=i/count,x=t*(61*t-57),y=t*len
+    leaf(x,y,(i%2?-2.11:2.27)+.39*sin(i),(.83-.42*t)*(.75+rnd()*.34),i%4===1)
+   }
+   bud(4,len,.04+PI,.62,false)
+  })
+ }
+ for(let [x,y,k,m,a] of [[39,10,1.23,13,-.1],[74,15,.92,12,.12],[109,8,1.18,15,.06],[234,21,.72,11,-.1],[268,10,.99,9,.01],[896,8,.7,16,.19],[879,5,.55,15,.12],[1124,10,1.19,13,-.08],[1154,2,1.34,9,.04],[1182,23,1.39,11,.08],[1231,11,.94,10,-.03]])braid(x,y,k,m,a)
+ for(let a of [-1.13,-.94,-.84,-.76,.64,.71,.79,1.11]){
+  const [x,y]=pt(a,217)
+  braid(x,y,.43+rnd()*.17,5+n(4),a*.065)
+ }
+ for(let side of [1,-1])G(side===1?0:1280,side===1?-13:7,0,side,1,()=>{
+  F('M-11 -8L440 -12Q288 10 207 58L125 44Q40 95 -7 171Z',lin(0,0,60,85,'#102d44','#1a5461'))
+  L('M-20 104Q86 -2 210 34Q252 47 308 5','#12374a',14)
+  L('M-17 100Q86 -4 210 29Q252 41 308 1','#287169',3.4)
+  for(let j=0;j<28;j++){
+   const x=j*11,y=40+86*Math.exp(-x*.02)+9*sin(j*.31)-x*.066
+   leaf(x,y,2.68+rnd()*1.32,1.09+rnd()*.74,j%6===3)
+  }
+  for(let j=0;j<12;j++)leaf(36+j*23,0,2.32+rnd()*1.58,.91+rnd()*.46,j%7===1)
+ })
+ // Salvaged ribs and scraps of copper silk. One canopy has turned inside out.
+ function umbrella(x,y,k,a,inside){
+  G(x,y,a,k,k,()=>{
+   G(0,0,0,1,inside?-1:1,()=>{
+    L('M1 -45L1 38Q1 60 17 44',deep,5.8)
+    L('M1 -44L1 38Q1 59 17 44',peach,2.35)
+   })
+   G(0,0,0,1,inside?-1:1,()=>{
+    P('M-67 17Q-56 -24 0 -34Q42 -31 67 15Q47 7 30 18Q12 11 0 18Q-17 9 -36 16Q-54 8 -67 17Z',lin(-13,-31,15,14,'#ffe8a0','#db8552','#ae4b42'),deep,2.63)
+    F('M-36 15Q-30 -19 0 -34Q-16 -15 0 17Q-20 8 -36 15Z','#d96448')
+    F('M29 16Q25 -17 0 -34Q40 -29 65 13Q42 7 29 16Z','#88473e')
+    F('M-66 15Q-47 -12 -25 -22L-32 2L-44 -4L-51 6L-53 2Z','#e2a55a')
+    L('M-66 16Q-55 -23 0 -34Q24 -21 30 17M-36 16Q-27 -26 0 -34Q-12 -10 0 18M1 -34Q41 -27 65 13',peach,2.24)
+    L('M-65 16Q-51 6 -36 15Q-20 8 0 17Q17 10 30 17Q48 6 66 14',sun,1.74)
+    for(let x of [-65,-36,0,30,66])O(x,16,2.23,3.1,peach)
+    O(0,-34,4,5,'#995248')
+    O(0,-36,3,2,peach)
+   })
+   if(inside){
+    L('M0 8L-58 -15M0 10L25 -17M0 16L64 -12',deep,1.6)
+    L('M1 -38Q1 -59 17 -44',peach,3.5)
+   }
+  })
+ }
+ umbrella(434,399,.69,-.36,false)
+ umbrella(1054,491,1.31,.13,true)
+ umbrella(202,486,1.06,.27,false)
+ for(let [x,y,k,v] of [[334,416,.88,0],[397,389,.57,1],[440,372,.37,0],[856,365,.44,0],[885,394,.61,0],[944,429,1.07,1],[165,486,.88,0],[267,476,.78,1],[63,486,1.45,0],[1104,475,1,1],[1186,502,1.54,0]])lily(x,y,k,v)
+
+ // Slack water gathers in the abandoned cloth. A reflected canopy breaks into slivers.
+ for(let [x,y,k] of [[434,419,.52],[1047,539,1.14],[155,538,.73]])G(x,y,0,k,k,()=>{
+  for(let j=0;j<17;j++)O(n(90)-40,4+n(23),7+n(23),.45+rnd()*1.61,j%2?'#ffc293a6':'#c4766477')
+  L('M-75 -1Q-42 18 46 11M43 7Q60 8 79 1','#fff7be',1.63)
+ })
+ function pad(x,y,k,l){
+  G(x,y,0,k,k,()=>{
+   O(-2,3,28,9,'#153a55a9')
+   F('M-23 0C-26 -10 16 -12 24 -5L3 -2L25 1C19 9 -22 11 -23 0Z',lin(0,-8,-3,7,'#6ecc85','#238577','#195266'))
+   L('M-21 -1Q-18 -7 16 -6M22 -5L-3 -1','#b9eab1',1.12)
+   if(l){
+    for(let j=0;j<5;j++)G(0,0,(j-2)*.67,1,j===2?1.21:1,()=>{
+     F('M1 0Q-9 -6 -2 -20Q8 -12 1 0Z',lin(0,-19,0,-1,milk,j%2?'#98f8d1':'#4be4c7','#36a698'))
+    })
+    O(1,-5,3.63,2.49,sun)
+    wash(0,-8,32,24,'#6dfdd984')
+   }
+  })
+ }
+ for(let a of [[480,411,.74,1],[507,417,.55,0],[833,407,.79,0],[794,434,.91,1],[826,422,.86,0],[903,489,1.21,1],[885,503,.89,0],[341,525,1.45,1],[369,543,.96,0],[398,509,.88,0],[445,596,1.27,1],[404,625,1.62,0],[726,624,1.11,0],[763,651,1.66,1],[806,635,1.24,0]])pad(...a)
+ for(let j=0;j<45;j++){
+  const x=363+n(567),y=413+n(273)
+  G(x,y,-.28+rnd()*.6,.47+rnd()*.59,.55,()=>{
+   F('M-5 0Q0 -6 6 -3Q1 5 -5 0Z',j%3?'#ffbe8b':'#c8ffdf')
+   L('M-11 4L6 3','#8ddfdfb2',1.47)
+  })
+ }
+ // Broken arcs and bands of reflected stone in the still center.
+ for(let j=0;j<42;j++){
+  const angle=j/41*2.46-1.23
+  const x=640+254*sin(angle),y=380+144*cos(angle)
+  G(x,y,.11*angle,1,1,()=>{
+   L('M-13 -1L-3 0L6 -2L15 -1','#c4ffde58',1.53)
+   if(j%3===1)L('M-8 4L3 3L11 5','#12557254',1.48)
+  })
+ }
+ for(let p of [[561,403],[713,443],[471,540],[634,609],[868,557]])G(p[0],p[1],0,1,1,()=>{
+  L('M-29 2Q-21 7 13 5M33 0Q26 -5 -8 -4M-14 -3L-22 -1','#fff4c698',1.26)
+  L('M-10 -1Q2 2 13 0','#b2f6dc79',1.03)
+ })
+ // Wild growth in front of the disused towpath leaves the center open.
+ for(let s of [1,-1])G(s===1?0:1280,0,0,s,1,()=>{
+  F('M-8 504L43 523L62 559L189 550L219 579L181 596L279 619L302 662L389 699L418 729L-17 724Z',lin(114,523,126,693,'#256260','#163c51','#102b40'))
+  for(let j=0;j<9;j++)rock(j*37,542+j*18+n(29),1.21+rnd(),-.13)
+  for(let j=0;j<5;j++){
+   const x=42+j*54,y=572+24*j+n(37)
+   lily(x,y,1.65-j*.089+rnd()*.45,j%4===3)
+   for(let m=-1;m<=1;m++)leaf(x+m*11,y+n(17),m*.74-.29,1+n(100)*.015,m===2)
+  }
+  for(let i=0;i<16;i++)leaf(i*23,703+16*sin(i),-1+rnd()*2,1.2+rnd()*1.12,false)
+  F('M-7 617Q41 637 71 670Q161 634 289 691Q335 713 387 724L-3 726Z','#0b2437')
+ })
+ // Warm bands of refraction touch the damp brass, softened by mist.
+ F('M487 143L555 100L825 566L747 623Z',lin(502,180,676,552,'#fbe2a82a','#fbffbf12','#fffedd00'))
+ F('M697 144L720 149L523 549L423 624Z',lin(687,156,538,517,'#eafff332','#ffeda71e','#fff2ce00'))
+ F('M721 135L856 296L980 472L805 449Z',lin(712,194,864,413,'#fcffca22','#ffc48522','#f0ffbf00'))
+ for(let side of [1,-1])G(side===1?0:1280,0,0,side,1,()=>{
+  wash(122,226,88,194,'#eeac702a',.26)
+  wash(236,265,92,204,'#88e8d03c',.38)
+  wash(311,346,74,122,'#ffa85b2b')
+  wash(178,603,306,103,'#368db344')
+  wash(463,193,92,151,'#c5fff048',.28)
+  wash(330,377,40,115,'#ffac5a4a',.9)
+ })
+ // The sunrise diffuses through the vapor at the lock.
+ wash(385,336,325,59,'#a8e9b940',.12)
+ wash(906,341,225,78,'#b4ffe234',-.23)
+ wash(669,438,256,206,'#ffdba13e')
+}
+
+;
+// The rain gate keeper. Local origin is the ground between the walking feet.
+// Cocoon seat (bottom centre, before world scaling or mirroring):
+// const b = Math.max(0, Math.min(1, o.brace || 0))
+// const x = 65 - 8*b, y = -46 - 38*b
+// The scoop counter-rotates at the wrist. Its contact point never bobs or shakes.
+function shelterCrab(d,o={}){
+ const {G,L,lin,rad,fade}=d,{min,max,sin,cos,hypot,atan2}=Math
+ const clamp=x=>max(0,min(1,x||0)),t=o.t||0,b=clamp(o.brace),j=clamp(o.joy)
+ const w=clamp(o.worry),fix=clamp(o.repair),a=o.walk,walking=a!=null
+ const s=walking?sin(a):0,u=walking?cos(a):0,puff=sin(t*3.73),flick=sin(t*4.52)
+ const quake=w*(.63*sin(29*t)+.19*cos(41*t)),hop=max(0,flick)**2*j
+ const y0=.51*puff-1.39*s*s-1.72*hop+.4*quake+2.13*b
+ const ink='#181932',dark='#1d273e',wine='#522637',ox='#83383a',rust='#b95233'
+ const red='#e56232',copper='#c36b34',peach='#ef9948',gold='#ffbf58',honey='#ffdc78'
+ const silk='#ffefb9',milk='#fff8d8',white='#fffef2',coral='#ff735d'
+ const deep='#133a49',blue='#174f60',sea='#20767c',jade='#4fb59d',mint='#a6f2cc',sky='#84fff1'
+ const p=(z,c,l=ink,k=1.48)=>d.P(z,c,l,k),f=(z,c)=>d.P(z,c,null)
+ const e=(x,y,r,h,c,l=null,k=1.11)=>d.E(x,y,r,h,c,l,k),dot=(x,y,r,c)=>d.E(x,y,r,r,c,null)
+ const g=(x,y,r,k,h)=>G(x,y,r,k,k,h)
+ const brass=(x,y,X,Y)=>lin(x,y,X,Y,silk,honey,peach,copper,ox)
+ const shell=(x,y,X,Y)=>lin(x,y,X,Y,mint,jade,sea,deep,dark)
+ function hinge(x,y,k){
+  g(x,y,0,k,()=>{
+   e(0,0,4.3,4.12,brass(-2,-3,2,3),ink,1.29)
+   e(.27,.1,2.38,2.27,sea,wine,.79);dot(-.62,-.78,1.01,milk)
+  })
+ }
+ function drop(x,y,k){
+  g(x,y,-.17,k,()=>{
+   p('M0 -4 Q-5 1 -2 3 Q1 5 2.5 2 Q3.5 -.8 0 -4Z',lin(-1,-3,1,4,white,sky,sea),blue,.82)
+   e(-.65,-.5,.67,1.32,white)
+  })
+ }
+ function link(x,y,X,Y,width,draw){
+  G(x,y,atan2(Y-y,X-x),hypot(X-x,Y-y)/24,width,draw)
+ }
+ function strongArm(){
+  const x=65-8*b,y=-46-38*b
+  const ax=38+4*b+1.46*quake,ay=-11-25*b+.83*flick+y0
+  link(14,-21+y0,ax,ay,1,()=>{
+   p('M-4 -5 Q8 -8 27 -5 L29 4 Q18 10 0 7Z',shell(-4,-6,0,9))
+   L('M6 -4 L7 6 M12 -4 L13 5 M18 -5 L18 5',gold,1.62)
+  })
+  link(ax,ay,x-8,y+16,1,()=>{
+   p('M-5 -3 Q2 -11 11 -8 L18 -11 16 -7 26 -6 28 5 Q19 10 6 8 L-4 4Z',brass(6,-9,8,8))
+   f('M6 -6 L10 -7 16 -4 26 -4 25 -.5 18 .5 15 5 11 5Z',rust)
+   p('M12 6 L15 1 18 4 24 .7 26 5 17 8Z',blue,wine,1.09)
+   L('M1 -5 Q7 -9 13 -6 M17 -4 L22 -4 M10 5 L12 1',milk,1.03)
+   L('M19 -.8 L17 2 M20 4 L23 3',honey,1.3)
+  })
+  hinge(ax,ay,1.32)
+  g(x,y,0,1,()=>{
+   // A shallow notch protects even the smallest cocoon from the two outer teeth.
+   p('M-19 8 Q-22 0 -18 -7 Q-13 -12 -11 -11 Q-11 0 0 0 Q9 0 12 -9 L16 -7 Q25 1 19 11 Q14 23 1 23 Q-15 24 -19 8Z',rad(-7,-7,35,honey,peach,red,ox),ink,1.98)
+   f('M-18 6 C-20 1 -14 -9 -12 -9 Q-14 2 1 2 Q9 2 13 -7 L16 -4 14 1 12 -.5 8 5 Q3 8 -6 5 L-10 2 -13 4Z',silk)
+   p('M-18 11 Q-12 17 -7 15 Q-4 20 3 18 Q16 16 20 4 L21 8 Q17 21 2 23 Q-12 25 -18 11Z',shell(-3,12,0,23),ink,1.16)
+   f('M-17 6 L-13 6 -14 11 -10 10 -9 14 -5 12 -2 18 -11 16Z',rust)
+   L('M-12 -8 Q-14 -3 -12 -1 M-8 3 Q-4 6 2 6 M9 10 Q13 9 14 6 M-3 19 L1 20',milk,1.38)
+   L('M-16 4 L-13 9 M-6 10 L-3 14 M2 13 L4 14 M6 17 L13 14',gold,1.46)
+   // The small movable tooth stays outside the seat.
+   g(14.28,8.7,-.155+.103*w+.044*puff,.97,()=>{
+    p('M-2 3 Q-6 -4 -1 -10 Q5 -13 1 -19 C10 -14 10 -2 3 4Z',lin(1,-16,3,5,silk,gold,copper,ox),ink,1.36)
+    L('M4 -12 L5 -8 M4 -5 L2 0',milk,1.23)
+   })
+   f('M-14 2 Q-8 10 3 8 L9 5 6 9 Q-3 15 -14 2Z',rust)
+   L('M-15 3 Q-9 11 0 9 M-9 6 L-9 4 M-6 8 L-5 6 M2 9 L8 7',honey,1.17)
+   L('M-14 -2 L-13 -5 M-17 1 L-16 -2 M3 4 L6 3 M4 11 L6 10',white,1.09)
+   f('M0 14 Q5 15 11 10 L9 14 4 16 1 16Z M-16 7 L-13 11 -16 10Z',honey)
+   dot(7,12,.79,milk);dot(2,12,.55,silk);dot(-9,9,.65,white)
+   hinge(12.7,11,.85)
+   e(-5,12,2.34,2.25,honey,ox,.94);dot(-5.53,11.16,.94,white)
+   drop(-14,12,.57);drop(4,20,.69);drop(5,6,.48)
+  })
+ }
+ function legs(far,hidden=false){
+  for(let i=0;i<4;i++){
+   if(!far&&hidden!==(i===3))continue
+   const side=i<2?-1:1,phase=((i+(far?1:0))%2?1:-1)
+   const hip=-31+14*i+(far?4:0),hx=hip+quake*.5,hy=-17+y0
+   const knee=hip+side*(i===0?12:9)+s*phase*2.3,ky=hy-3-1.85*max(0,u*phase)
+   const tx=-50+21*i+(far?10:0)+4.4*s*phase,ty=-.96-(far?1.98:0)-6.1*max(0,u*phase)
+   const line=far?dark:ink
+   link(hx,hy,knee,ky,far?.67:.86,()=>{
+    p('M-3 -4 Q10 -11 24 -6 L29 3 Q12 8 0 4Z',far?wine:lin(0,-5,0,6,gold,red,ox),line,1.69)
+    L('M7 -.5 L20 -2',far?rust:gold,1.49)
+   })
+   if(!far)e(tx,ty+.11,1.32,.72,ink)
+   const lift=hypot(tx-knee,ty-ky)
+   G(knee,ky,atan2(knee-tx,ty-ky),side*(far?.81:1),lift/20,()=>{
+    p('M-5 -1 Q-4 -6 2 -5 L7 -1 Q6 11 .1 20 Q-4 17 -5 13 L-3 13 -6 9Z',far?lin(0,0,5,18,ox,wine,ink):lin(-5,-3,6,11,ox,rust,peach,gold),line,1.43)
+    p('M-3 12 L-1 14 4 11 Q3 18 0 20 Q-2 19 -3 12Z',far?dark:blue,line,1.12)
+    L('M-4 4 L0 6 5 4 M-3 9 L2 10',far?copper:ox,1.4)
+    if(!far){
+     p('M-6 -3 L0 -7 7 -4 7 1 2 4 -5 2Z',brass(-4,-6,4,2),ink,1.09)
+     L('M-4 -3 L-.7 -5 3 -4 M4 5 L3 10 M1 15 L.55 17',silk,1.27)
+     dot(-.21,-1.57,1.47,sea)
+    }
+   })
+  }
+ }
+ function chest(){
+  p('M-42 -18 C-46 -41 -30 -44 -5 -39 C11 -48 36 -44 37 -26 C39 -12 23 -6 3 -8 Q-34 -5 -42 -18Z',lin(-2,-41,0,-7,peach,red,ox,wine),ink,2.14)
+  p('M-29 -21 Q-2 -32 16 -26 L25 -15 20 -11 11 -8 -5 -8 -28 -11Z',brass(-4,-26,-6,-7))
+  L('M-11 -23 L-11 -16 -6 -11 M-2 -24 L-1 -11 M7 -27 L7 -17 12 -11 M17 -21 L16 -14',ox,1.46)
+  L('M-7 -20 L-5 -15 M1 -18 L1 -12 M9 -18 L11 -14',honey,1.29)
+  p('M-2 -37 Q2 -43 17 -43 L29 -40 Q39 -41 40 -31 Q42 -22 34 -18 L29 -19 Q23 -13 14 -15 Q4 -11 -1 -20 L-6 -19 -4 -23 -10 -25 -5 -33Z',rad(26,-29,34,gold,peach,red,ox),ink,1.6)
+  f('M-3 -28 Q8 -31 17 -26 Q26 -32 31 -28 Q35 -31 39 -28 Q40 -18 33 -20 L30 -20 Q22 -15 15 -17 Q5 -12 0 -23 L-4 -22Z',lin(9,-29,9,-16,milk,silk,gold))
+  f('M10 -29 Q18 -32 24 -28 L30 -30 24 -25 15 -26Z',gold)
+  L('M15 -25 L16 -26 M26 -26 L28 -27',milk,.93)
+  e(7,-24,4.19,2.74,coral);e(34.5,-25,3.2,2.33,coral)
+  L('M5 -23 L6 -25 M8 -23 L9 -25 M33 -24 L34 -26 M35 -24 L36 -26',silk,.92)
+  dot(2.3,-26.3,1.21,white);dot(37,-29,.8,milk)
+  if(j>.19)G(22,-23,0,1,.41+j*.77,()=>{
+   p('M-5 -.74 Q0 1.14 5 -1 Q4.63 5.2 -.35 5.22 Q-4.04 5 -5 -.74Z',wine,ink,1.09)
+   f('M-3 3 Q-.27 .83 3.2 3 Q.2 6 -3 3Z',coral)
+   f('M-4 .26 L-1 .26 -3 1.64Z',milk)
+  })
+  else G(21,-22+quake*.38,0,1,1,()=>{
+   L(w>.22?'M-4 1 Q-2 -1 0 0 Q2 -2 4 1':'M-4 -.44 Q-1 2.11 0 .23 Q2 1.91 3.9 -.8',wine,1.43)
+   L('M-1.34 2.5 L1 2.32',milk,.89)
+  })
+ }
+ function canopy(){
+  // A lateral hinge lets the fluted plates fold like a rain cape.
+  const r=.028*s+.117*b+.033*hop+.014*quake
+  G(-6,-20,r,1,1,()=>G(6,20,0,1,1,()=>{
+   p('M-55 -22 Q-40 -44 -10 -50 L5 -48 15 -26 Q7 -21 4 -11 L-9 -17 -16 -12 -33 -16 -38 -13 -48 -18Z',shell(-15,-29,-17,-11),ink,1.81)
+   f('M-49 -21 L-39 -20 -36 -16 -25 -21 -16 -16 -9 -22 4 -18 8 -23 3 -14 -9 -19 -16 -13 -31 -17 -38 -15Z',jade)
+   L('M-50 -20 L-40 -16 -36 -18 M-25 -16 L-18 -14 M-15 -15 L-10 -19 M-3 -18 L1 -15',gold,1.38)
+   G(-23,-54,-.05-.12*b,1,1,()=>{
+    p('M-4 1 C-25 2 -28 19 -32 32 L-27 28 -22 31 -17 23 -9 25 5 1Z',shell(-25,1,-14,28))
+    f('M-26 14 Q-22 8 -12 6 L-19 12 -23 15 -21 10Z',mint)
+    L('M-30 26 Q-23 4 -6 3 M-24 25 L-19 18 M-16 13 L-13 11',honey,1.32)
+   })
+   p('M-54 -24 Q-51 -48 -32 -55 L-27 -56 Q-12 -62 1 -53 C11 -48 9 -36 16 -31 L10 -28 8 -23 1 -28 -6 -25 -13 -21 -24 -22 -34 -17 -43 -22 -50 -20Z',brass(-19,-58,-27,-17),ink,1.89)
+   f('M-40 -30 Q-43 -50 -24 -55 Q-8 -59 2 -49 Q-7 -50 -11 -46 Q-7 -33 -13 -26 L-32 -22Z',rad(-22,-51,34,silk,gold,copper,ox))
+   f('M-16 -53 Q-1 -55 4 -42 L1 -43 5 -33 -4 -32 Q-4 -43 -16 -53Z',lin(-6,-53,0,-30,mint,jade,sea,deep))
+   f('M-49 -29 Q-43 -48 -32 -51 Q-42 -40 -42 -27Z M-37 -40 L-34 -44 -36 -36Z','#56aba0')
+   p('M-44 -28 Q-42 -44 -29 -54 Q-12 -61 -1 -37 L2 -26 -6 -19 Q-16 -22 -23 -16 Q-32 -21 -37 -18 L-43 -23Z',rad(-25,-49,36,honey,peach,copper,'#984335'),wine,1.45)
+   f('M-42 -31 Q-39 -45 -27 -53 L-30 -48 -25 -48 Q-31 -45 -29 -37Z',gold)
+   f('M-25 -51 Q-13 -53 -8 -43 L-4 -30 -10 -26 Q-7 -33 -12 -40 L-16 -38 -15 -41Z',peach)
+   f('M-42 -24 L-35 -28 -26 -24 -17 -28 -11 -26 -2 -31 1 -26 -6 -21 Q-15 -24 -23 -18 L-31 -22 -36 -20Z',deep)
+   f('M-38 -24 L-34 -26 -28 -24 -34 -22Z M-19 -24 L-12 -26 -9 -24 -17 -23Z M-5 -25 L-2 -28 -2 -25Z',jade)
+   L('M-48 -32 Q-43 -48 -31 -53 M-39 -34 Q-37 -43 -29 -51 M-20 -53 Q-6 -49 -4 -34 M-14 -52 L-9 -48 M-6 -54 Q4 -48 4 -41',silk,1.34)
+   L('M-52 -24 L-44 -26 M-42 -24 L-35 -20 -31 -21 -23 -18 -16 -21 -7 -20 0 -26 M0 -30 L-1 -34',honey,1.24)
+   L('M-49 -25 L-46 -29 M-39 -25 L-35 -24 M-32 -23 L-28 -22 M-12 -21 L-9 -22 M-4 -45 L-2 -42',silk,.84)
+   f('M-41 -29 L-39 -30 -40 -32 -37 -32 -38 -29Z M-13 -47 L-11 -46 -10 -42 -12 -44Z M-9 -27 L-6 -32 -5 -27Z',copper)
+   for(let [x,y,k] of [[-43,-28,1.14],[-44,-31,.75],[-37,-38,.82],[-14,-32,.73],[-8,-40,.86],[-16,-49,.71],[-20,-51,.87]])dot(x,y,k,milk)
+   // The broken plate is chalk white. A thin coat of gold fills it from the hinge.
+   const crack='M-19 -49 L-25 -47 -26 -44 -31 -43 -33 -39 -32 -36 -34 -33 -29 -30 -28 -27 -23 -26 -19 -28 -16 -27 -11 -33 Q-16 -30 -22 -32 L-25 -35 -24 -37 -26 -39 -24 -43Z'
+   p(crack,white,ox,1.51)
+   L('M-31 -43 L-37 -43 -39 -46 M-33 -34 L-38 -32 -39 -27 M-27 -28 L-25 -25 -26 -23 M-16 -28 L-13 -26',silk,1.2)
+   if(fix>0){
+    fade(fix*.32,()=>f('M-42 -34 Q-40 -49 -20 -53 L-21 -44 -9 -29 -13 -24 Q-29 -20 -42 -34Z',honey))
+    fade(fix,()=>{
+     p(crack,lin(-31,-44,-20,-27,silk,honey,peach,honey,milk),honey,1.36)
+     L('M-31 -43 L-37 -43 -39 -46 M-33 -34 L-38 -32 -39 -27 M-27 -28 L-25 -25 -26 -23 M-16 -28 L-13 -26',gold,1.57)
+     L('M-26 -45 L-30 -40 -29 -36 -30 -34 -26 -32 -23 -29 -19 -30',white,1.29)
+     const seams=[[-25,-27,.96],[-31,-31,.36],[-31,-37,-.08],[-29,-42,-.4],[-24,-45,-.86]]
+     for(let i=0;i<seams.length;i++){
+      const [x,y,r]=seams[i],q=clamp(fix*6-i)
+      if(q>0)g(x,y,r,q,()=>{
+       L('M-3 -1 Q0 1 2 -1',copper,1.62)
+       L('M-3 -1 Q0 -.67 2 -1',milk,.87)
+       dot(-3,-1,.96,honey);dot(2,-1,.87,honey)
+      })
+     }
+     g(-28+3*sin(2.7*t),-42+5*cos(t*2.7),.13,.88+.2*puff,()=>f('M0 -5 Q.56 -1 4.5 0 Q.51 .54 0 5 Q-.7 .62 -4 0 Q-.62 -.66 0 -5Z',white))
+    })
+   }
+   // Hinged crown. Rain beads gather in the runnels and at the eaves.
+   p('M-34 -54 Q-32 -59 -27 -59 L-23 -62 -19 -58 Q-14 -58 -12 -54 L-16 -51 -23 -53 -28 -51Z',brass(-27,-60,-24,-51),ink,1.33)
+   L('M-30 -56 L-25 -57 M-23 -59 L-21 -57 M-18 -55 L-14 -54',milk,1.14)
+   hinge(-5,-24,.82)
+   drop(-46,-23,.82);drop(-13,-41,.78);drop(-10,-35,.46);drop(-36,-47,.58)
+   dot(-43,-37,.91,white);dot(-9,-44,.92,milk)
+  }))
+ }
+ function whiskers(){
+  const curl=.063*flick+.096*sin(t*7.9)*w-.14*j
+  G(18,-37,curl,1,1,()=>{
+   L('M0 -1 C-9 -22 4 -30 9 -26 Q12 -24 10 -22 M4 0 C10 -18 14 -22 20 -21',ink,2.76)
+   L('M0 -1 C-9 -22 4 -30 9 -26 Q12 -24 10 -22 M4 0 C10 -18 14 -22 20 -21',gold,1.03)
+   e(10,-21.96,2.14,2.8,peach,ink,1.11)
+   e(20,-21,2.88,1.93,sky,deep,1.08)
+   dot(19.5,-21.36,.78,white)
+  })
+ }
+ function eye(far){
+  const side=far?1:-1,shy=sin(t*1.57),look=sin(t*4.39)
+  const squeeze=clamp((.09-Math.abs((t+.43)%3.81-.243))/.056)
+  const x=(far?31:10.54)+quake*.54+side*(.27*look+.47*w)
+  const y=-40.5-(far?1.31:0)-1.47*b+1.13*w-1.37*j+.57*side*puff+.63*quake
+  const k=far?.83:1
+  link(far?27:13,-30,x,y,1,()=>{
+   p('M-2 -4 Q8 -3 21 -6 L24 5 Q11 3 -1 5Z',lin(0,-5,2,5,ox,peach,gold,rust),ink,1.02)
+   L('M2 -2 L13 -2',silk,1.03)
+  })
+  G(x,y,side*(w*.082+.033*flick)+.04,k,far?.94:1,()=>{
+   p('M-11 1 Q-12 -10 -6 -12 L-7 -16 -2 -13 2 -13 5 -16 6 -12 Q13 -8 11 3 Q9 12 -.5 12 Q-10 12 -11 1Z',rad(-2,-9,19,honey,peach,red,ox),ink,1.67)
+   f('M-10 3 Q-1 7 10 3 Q9 12 0 11 Q-6 12 -10 3Z',silk)
+   L('M-8 -7 Q-5 -11 0 -11 M4 -10 L7 -8',milk,1.17)
+   L('M-8 9 L-5 10 M6 9 L9 6',honey,.96)
+   if(squeeze>.88||j>.71){
+    e(.4,0,9.13,8.38,silk)
+    L(j>.71?'M-7 1 Q0 -7 7 1':'M-7 -.37 Q-.42 2.84 7 -.87',ink,2.06)
+    L('M-7 .82 L-8 2 M-6 3 L-7 4 M6 3 L7 4',rust,.98)
+    f('M-6 4 Q0 6 7 3 Q3 10 -1 8Z',milk)
+   }else{
+    G(0,.47,0,1,1-.72*squeeze-.13*j,()=>{
+     e(.53,0,9.81,9.96,milk,ink,1.35)
+     G(1.34+shy*.53+.25*look,-.47-b*1.53-w*.64,0,1,1,()=>{
+      e(0,.1,7.82,8.94,lin(0,-7,0,10,ink,dark,blue,jade),ink,1.32)
+      f('M-7 1 Q-5 7 1 6 Q6 5 7 .57 Q7 8 1 8 Q-6 8 -7 1Z',sky)
+      e(0,-1,5.8,6.71,rad(-1,4,9,deep,ink,'#10132a'))
+      e(-2.86,-5.02,2.94,2.47,white)
+      dot(2.01,-3.52,1.12,silk);dot(3.9,2.27,1,white)
+      L('M-4 4 L-3 5 M-1 6 L0 7 M2 5 L3 4',silk,.87)
+      f('M-2 1 L-.86 -.77 0 1 2 2 -.6 2.5 -1 4 -1.9 2.42 -3 2Z',mint)
+     })
+     f('M-9 -1 Q-8 -12 3 -10 Q10 -9 10 -3 Q7 -9 1 -8 Q-6 -8 -9 -1Z',ink)
+     if(w>.14)fade(w,()=>{
+      f('M-8 4 Q-2 8 8 4 Q3 11 -3 9Z',sky)
+      L('M-7 5 Q-1 8 6 5',white,.94)
+      if(!far)drop(-7,7.3+sin(t*4.7)*.68,.71)
+     })
+    })
+   }
+   G(0,-11,-side*(.28*w-.1*j),1,1,()=>{
+    p('M-6 1 Q-2 -2 5 -.42 L6 .47 Q0 .57 -5 2Z',ox,wine,.74)
+   })
+  })
+ }
+ function sieve(){
+  // Forward pincer. Its wide, slotted lower lip lets the water through.
+  const kx=7.6+1.4*s+quake,ky=-8+.4*y0-.82*b
+  const x=32.4-1.7*s+quake,y=-8.4-4*b-2.7*hop-.68*flick-.8*max(0,s)-.49*quake
+  link(-4.6,-18.1+y0,kx,ky,1,()=>{
+   p('M-1 -5 L8 -7 25 -4 27 3 Q16 9 -2 6Z',lin(-1,-5,1,7,honey,peach,red,ox))
+   L('M5 -4 L17 -3 M7 3 L12 3',silk,1.11)
+  })
+  link(kx,ky,x,y,.86,()=>{
+   p('M-.5 -4 Q7 -7 16 -5 L18 -7 24 -4 27 2 19 5 Q9 7 0 4Z',shell(0,-7,0,6))
+   f('M4 0 L9 -2 12 0 16 -3 19 -1 16 3 7 2Z',jade)
+   L('M5 -4 L11 -3 M14 -3 L17 -4 M6 3 Q12 5 17 3',gold,1.38)
+  })
+  hinge(kx,ky,1.13)
+  g(x,y,-.11-.12*b-.12*j+.055*flick,.98,()=>{
+   p('M-5 -4 Q1 -10 7 -8 L14 -5 16 -8 18 -6 24 -9 Q27 -3 22 3 C18 10 1 9 -5 4Z',rad(3,-8,19,silk,gold,red,ox),ink,1.83)
+   // A row of pale grinding teeth and four oval sieve slots.
+   p('M0 -.5 L3 -4 7 -3 11 -5 15 -4 18 -6 23 -7 Q24 -2 18 2 Q8 7 1 3Z',lin(16,-7,18,4,mint,jade,sea,deep),wine,1.27)
+   for(let i=0;i<4;i++)g(5.2+i*4.43,.5-i*i*.36,-.3-.07*i,1,()=>{
+    e(0,0,1.46,2.26,ink,sky,.65);dot(.19,1,.61,jade)
+   })
+   L('M.8 -3 L3 -6 7 -5 10 -7 M8 6 Q15 7 19 3',silk,1.37)
+   g(3,-3,.11-.16*b-.19*j+.061*flick,1,()=>{
+    p('M-4 -.5 C-7 -8 2 -14 10 -10 L16 -9 20 -6 16 -5 14 -6 11 -4 8 -7 6 -4 1 -4Z',brass(6,-12,7,-2),ink,1.4)
+    L('M-2 -6 Q3 -12 11 -8 M15 -7 L17 -6',milk,1.11)
+    f('M0 -4 L4 -7 6 -5 1 -2Z',rust)
+   })
+   hinge(-3,0,.92)
+   L('M3 4 Q8 6 13 3 M15 2 L18 1 M1 -9 L4 -11 M8 -11 L10 -10',silk,1.07)
+   dot(21,-3,1.04,mint);dot(19,.5,.71,sky)
+   drop(12,7.21,.57)
+  })
+ }
+ legs(true);legs(false,true);strongArm()
+ G(.4*quake,y0,0,1,1,()=>{whiskers();chest()})
+ legs(false)
+ G(.4*quake,y0*.42,0,1,1,canopy)
+ G(.4*quake,y0,0,1,1,()=>{eye(true);eye(false)})
+ sieve()
+}
+
+;
+// Small keepsakes of the ash hive. Origin is the centre of each object.
+function wingGift(d,o={}){
+ const {G,P,E,L,lin,rad,fade}=d,{min,max,PI,sin,cos}=Math
+ const t=o.t||0,u=max(0,min(1,o.open??0)),a=u*u*(3-2*u),flick=sin(t*3.74)
+ const ink='#172135',coal='#29374c',slate='#475d6d',silver='#a0beb4'
+ const berry='#60313a',rust='#a44328',coral='#e85631',red='#c5322b',orange='#f8872b',amber='#ffaf2f',gold='#ffdb6a'
+ const pale='#fff0bd',milk='#fff9d6',white='#fffef5',mint='#bbf3df',ice='#71fff4',jade='#2bbda6',sea='#18766f',deep='#143d54'
+ const R=(p,c,b=ink,w=1.26)=>P(p,c,b,w),F=(p,c)=>P(p,c,null),D=(x,y,r,c)=>E(x,y,r,r,c,null)
+ const star=(x,y,k,c=milk)=>starInk(d,x,y,k,c)
+ const brass=(x=-7,y=-8,X=6,Y=10)=>lin(x,y,X,Y,rust,gold,milk,amber,rust)
+ const mirror=fn=>{for(let s of [-1,1])G(0,0,0,s,1,()=>fn(s))}
+ function jewel(x,y,k){
+  G(x,y,0,k,k,()=>{
+   R('M0 -9L8 -3 7 4 0 9 -7 4 -8 -3Z',brass(),berry,1.18)
+   R('M0 -6L5 -2 4 3 0 6 -5 2 -5 -2Z',lin(-4,-4,2,5,white,ice,jade,deep),deep,.94)
+   F('M-5 -2L0 0 0 6 -4 2Z',sea)
+   F('M0 0L4 -2 3 2 0 5Z',jade)
+   star(0,-1,.55,white)
+  })
+ }
+ function patch(x,y,k){
+  G(x,y,.13,k,k,()=>{
+   R('M-12 -9L-1 -12 10 -8 12 2 7 11 -4 9 -11 5Z',lin(0,-9,2,9,'#4ecc9f',sea,deep),ink,1.33)
+   L('M-9 -9L-7 6 M4 -9L6 8 M-10 -4L10 -4 M-9 4L9 5',jade,1.22)
+   L('M-11 -7L-8 -5M-9 -10L-4 -8 M1 -11L0 -8 M7 -10L5 -7 M12 -4L8 -3M12 2L8 1M9 7L6 5M4 11L3 7M-2 10L-2 7M-9 8L-7 4 M-13 1L-9 1',pale,1.1)
+   R('M-3 5Q-8 0 -7 -5L-3 -3 -2 -8 1 -5 6 -9 6 -3 9 -4Q7 4 1 5Z',lin(-5,-9,4,6,'#ff9959',red,berry),berry,1.2)
+   L('M-5 8L4 -5 M-1 2L-3 -2M0 1L5 0',gold,1.05)
+  })
+ }
+ function umbrella(){
+  // The slider draws the two ranks of brass stretchers out from the kingpin.
+  const theta=.102+1.113*a,w=.13+.87*sin(theta)/.937,h=1.25-.25*a
+  const hinge=32-11*a,emerge=max(0,min(1,(a-.11)/.39))
+  R('M-3 -32L3 -32 3 35 -3 35Z',brass(-3,0,3,0),berry,1.32)
+  for(let q of [-1,1])G(0,0,0,q,1,()=>{
+   L('M1 33L10 35 12 40',ink,5)
+   L('M1 33L10 35 12 40',gold,2.15)
+  })
+  R('M-6 27Q1 29 6 27L6 36 3 41 -3 41 -6 36Z',lin(-4,29,6,35,amber,berry,orange),ink,1.32)
+  L('M-5 31Q1 34 5 31 M-5 36Q1 38 5 36',gold,1.25)
+  G(0,hinge,0,w,1,()=>{
+   R('M-64 -12Q-39 4 0 1Q40 5 64 -12L26 -32 -28 -32Z',lin(0,-26,0,3,ink,berry,rust),ink,1.7)
+   mirror(()=>{
+    L('M0 3L63 -12M0 3L37 -15',ink,4.4)
+    L('M0 3L63 -12M0 3L37 -15',amber,2.3)
+    L('M3 1L31 -12M18 -2L31 -5',milk,1.08)
+    D(36,-6,2.4,berry);D(36,-6,1.45,gold)
+   })
+  })
+  // Alternating leaf panels pleat inward. The patch stays on the centre panel.
+  G(0,-35,0,w*1.009,h,()=>{
+   R('M-65 44Q-61 27 -43 19Q-33 5 -3 2L3 2Q33 5 43 19Q61 27 65 44Q47 37 40 48Q22 40 0 52Q-22 40 -40 48Q-47 37 -65 44Z',lin(-3,3,6,48,milk,gold,orange,red),ink,1.9)
+   mirror(s=>{
+    R('M2 3Q39 7 46 19Q58 23 65 44Q54 37 40 48Q40 18 2 3Z',lin(33,10,45,45,pale,amber,orange,rust),berry,1.15)
+    F('M34 12Q45 14 49 24L45 22 48 28 43 26Q41 18 34 12Z',pale)
+    R('M1 4Q38 11 40 48Q26 40 13 47Q18 20 1 4Z',lin(20,5,27,48,milk,gold,'#ffba26','#ed7622'),rust,1.32)
+    L('M7 6Q39 14 40 46 M47 21Q60 30 62 39',gold,1.74)
+    L('M42 42Q48 36 59 38 M16 42Q26 37 36 42',pale,1.33)
+    L('M45 35L48 33 M50 34L52 31 M54 34L56 32 M23 11L25 15 M28 14L30 18',rust,.92)
+    R('M37 47L40 43 43 47 40 51Z',brass(38,42,42,50),berry,1.05)
+    E(64,44,2.27,2.54,gold,berry,.96)
+    if(emerge)fade(emerge,()=>{if(s<0){
+     // Mote's ears and collar in the gold embroidery.
+     G(26,30,.12,1,1,()=>{
+      R('M-6 -2L-9 -10 -3 -5 0 -8 3 -5 9 -10 6 -2Q12 6 0 8Q-12 6 -6 -2Z',pale,rust,1.11)
+      L('M-5 0L-3 2 M5 0L3 2M-2 4L0 5 2 4',berry,1.22)
+      star(0,-2,.47,coral)
+     })
+    }else{
+     // Nurung's warm little lid and both seed leaves.
+     G(26,30,-.1,1,1,()=>{
+      F('M0 -5Q-8 -5 -7 -10Q-2 -11 0 -5Q3 -11 8 -10Q8 -5 0 -5Z',sea)
+      R('M-8 -1Q-6 -7 0 -6Q6 -6 8 -1L6 5Q0 9 -6 5Z',pale,rust,1.11)
+      L('M-9 -1L9 -1 M-4 1L-4 3M4 1L4 3 M-1 4L1 4',berry,1.29)
+     })
+    }})
+   })
+   R('M0 2Q18 20 14 47L0 53 -14 47Q-18 20 0 2Z',lin(-14,20,15,37,pale,gold,'#ffaa28',orange),rust,1.32)
+   L('M-11 45L0 49 10 45 M-5 16L0 9 5 16',milk,1.3)
+   if(emerge)fade(emerge,()=>{patch(0,30,.95);star(-12,16,.57,white);star(34,19,.43,white)})
+  })
+  if(emerge<.975)G(0,-33,0,(.95+2.28*a)*(1-emerge),1-.12*a,()=>{
+   R('M0 -1Q-10 13 -11 36L-13 52 -8 53 -4 58 0 55 5 58 10 53 13 54 11 32Q10 14 0 -1Z',lin(-11,19,12,32,rust,orange,gold,amber,rust),berry,1.15)
+   mirror(()=>{
+    R('M0 -1L5 21 7 52 4 57 0 55Z',lin(0,1,1,52,milk,gold,amber,orange),rust,.91)
+    L('M1 10L4 24 6 50 M8 23L10 41',pale,1.17)
+    L('M4 55L6 52M8 51L11 48',gold,.96)
+   })
+   star(0,22,.56,milk)
+  })
+  G(0,hinge,0,1,1,()=>jewel(0,1,.76))
+  if(emerge<.81)G(0,7+13*emerge,-.16*emerge,(1+.77*a)*(1-emerge),1-emerge*.83,()=>{
+   R('M-13 -3Q1 2 13 -4L14 3Q1 9 -14 4Z',lin(-12,2,13,3,deep,jade,sea),ink,1.23)
+   L('M-12 1L-5 3 M6 2L11 0',pale,1.22)
+   jewel(1,2,.62)
+  })
+  R('M-9 -30L-4 -36 0 -43 4 -36 9 -30 0 -32Z',brass(-7,-42,9,-30),berry,1.13)
+  jewel(0,-37,.73)
+ }
+ function cradle(){
+  const pulse=.5+.5*sin(4.3*t),awake=max(0,min(1,(a-.16)/.59)),hands=max(0,(a-.23)/.77)
+  const ember=rad(-3,-1,23,milk,gold,amber,coral,berry)
+  R('M-22 7C-24 -6 -17 -23 -11 -24L-14 -27 -5 -26Q1 -31 5 -26L11 -28 10 -23Q22 -14 22 7Q23 27 6 29Q-14 34 -22 7Z',lin(-19,-20,17,14,slate,ink,coal,'#251c31'),ink,1.65)
+  E(0,2,20,19,ember,berry,1.4)
+  G(0,1.6-3.2*a+.39*flick,0,.92+.06*a,.91+.05*a,()=>{
+   R('M-18 -4C-16 -16 12 -17 17 -8L18 -1Q22 12 0 14Q-23 12 -18 -4Z',rad(-4,-5,22,white,milk,'#ffc880'),berry,1.33)
+   R('M-19 -3Q-17 -16 -6 -17L-8 -19 -2 -18 5 -20 4 -17Q15 -16 18 -5L12 -8 10 -5 4 -8 0 -5 -5 -8 -10 -5 -14 -7Z',lin(0,-19,1,-6,slate,coal,ink),ink,1.14)
+   R('M-4 -13L0 -17 5 -13 0 -7Z',lin(-1,-16,0,-9,milk,gold,orange),berry,.86)
+   star(0,-13,.46,white)
+   mirror(s=>{
+    G(7,-1,0,1,1,()=>{
+     if(awake>.08)G(0,0,0,1,.12+.88*awake,()=>{
+      E(0,0,4.31,5.48,ink,ink,.91)
+      E(-.1,.41,3.68,4.74,lin(0,-5,0,5,coal,berry,orange,milk),null)
+      E(-.42,-.6,2.28,3.66,ink,null)
+      D(s*-1.33,-2.64,1.36,milk);D(s*1.64,1.75,.71,gold)
+      star(-s*1.44,2.63,.29,milk)
+     })
+     if(awake<.64)fade(1-awake/.64,()=>L('M-4 -1Q0 3 4 -1L5 -2',ink,1.86))
+     L('M-2 -7Q0 -9 4 -6',berry,1)
+     E(6,6,3.69,1.85,'#ff9770',null)
+     L('M4 6L5 5M6 7L7 6',pale,1)
+    })
+   })
+   F('M-1.8 3Q0 2 1.8 3Q0 6 -1.8 3Z',coral)
+   if(a>.38)R('M-3 6Q0 8 3 6Q0 13 -3 6Z',berry,berry,.71)
+   else L('M-2 6L2 6',berry,1.1)
+  })
+  G(0,-2.7*a,0,1,1,()=>{
+   R('M-22 -5Q-22 -18 -11 -23Q-6 -29 4 -26L12 -27 10 -25Q20 -20 22 -5L17 -10 12 -8 7 -12 3 -10 0 -15 -5 -10 -8 -12 -14 -8 -17 -11Z',lin(-11,-25,12,-8,slate,coal,ink),ink,1.55)
+   F('M-17 -17Q-12 -24 0 -24L-9 -20 -4 -20 -13 -17Z M4 -24L10 -23 15 -18 10 -20Z','#88958d')
+   L('M-18 -13L-12 -16 -9 -15 -4 -17 M0 -21L5 -17 12 -14 16 -15',amber,1.64)
+   L('M-15 -19L-10 -21 M7 -19L11 -17 M-5 -23L-3 -24',silver,.91)
+   star(-8,-16,.27+.16*pulse);star(10,-15,.32)
+  })
+  G(0,-2+2*a,0,1,1,()=>{
+   R('M-22 -2Q-21 8 -11 7L-6 11 1 9 5 11 14 6 17 8 22 0C24 19 12 30 1 30C-16 30 -24 13 -22 -2Z',lin(-14,4,8,32,slate,coal,ink,'#482842'),ink,1.55)
+   R('M-18 16Q-7 23 18 9L20 13Q8 29 -10 26Z',lin(-9,18,13,21,coral,gold,orange),berry,.86)
+   F('M-18 18Q-4 26 16 16L11 22 -3 27 -12 24Z',coal)
+   L('M-19 9Q-11 18 6 18 M-17 13L-10 17M-10 24L-3 25 M2 24L12 21',silver,1)
+   L('M-17 5L-14 11 -7 13 M-3 14L0 11 2 14 M16 13L17 11',gold,1.28)
+   star(6,19,.42+.17*pulse);star(-12,12,.33)
+  })
+  if(hands>.08)mirror(s=>G(11,9+1.35*s*flick-.8*a,.13*s*flick,hands,hands,()=>{
+   R('M-4 -2Q2 -6 6 -1L5 3Q3 6 -2 4Q-6 2 -4 -2Z',lin(1,-3,0,5,milk,gold,orange),berry,1.23)
+   L('M-1 1L-2 4M2 2L2 4',rust,.83)
+   D(0,-2,.96,white)
+  }))
+ }
+ function fan(){
+  fade(.31+.11*flick,()=>E(0,-3,22.4,22.65,rad(0,-3,22,pale,gold,amber),null))
+  R('M0 15L-21 -9Q-15 -21 0 -23Q15 -21 21 -9Z',lin(-18,-11,17,4,amber,berry,deep,jade),ink,1.55)
+  R('M-20 -10Q-12 -11 -10 -18Q-5 -16 0 -22Q5 -16 10 -18Q12 -11 20 -10L0 12Z',rad(0,9,28,ink,sea,jade,ice),berry,1.21)
+  mirror(()=>{
+   L('M1 12L20 -10M1 12L10 -17',ink,4.48)
+   L('M1 12L20 -10M1 12L10 -17',gold,2.61)
+   L('M5 6L16 -7 M5 -3L9 -15',milk,.84)
+   R('M9 -19L20 -13 21 -8 17 -10 11 -11Z',brass(11,-17,18,-9),berry,.96)
+   E(11,-17,2.81,2.96,amber,berry,1)
+   D(11,-17,1.27,milk)
+  })
+  R('M-2 -22L2 -22 2 17 -2 17Z',brass(-2,0,2,0),berry,1.12)
+  R('M-7 12L7 12 5 20 2 25 -2 25 -5 20Z',brass(0,12,1,25),ink,1.52)
+  L('M-4 17L4 17M-3 21L3 21',berry,1.1)
+  jewel(0,7,1.12)
+  R('M0 -25L5 -21 1 -14 -4 -21Z',gold,berry,1.04)
+  star(-12,-18,.69+.19*flick,white)
+  star(13,-4,.54-.18*flick,white)
+  star(1,6,.57+.18*sin(t*5.6),white)
+ }
+ function tag(){
+  // Address cut from an old honey card. A drop-shaped eyelet takes the cord.
+  R('M-54 -4Q-44 -26 -11 -31L-5 -33 0 -39 6 -33Q44 -26 55 -5L56 2Q46 -2 42 2L40 28 31 37 -32 37 -41 30 -43 2Q-49 -2 -56 3Z',lin(-42,-29,33,38,pale,gold,orange,rust),ink,1.92)
+  R('M-39 -4L39 -4 38 27 31 33 -30 33 -38 27Z',lin(-36,5,36,30,'#fac568',pale,'#ffe29b'),berry,1.21)
+  L('M-35 9L-35 26 -29 30 -15 30M21 30L30 30 35 25 35 9',rust,1.03)
+  L('M-34 4L-29 4 M-12 5L-7 5M2 6L7 6 M-31 27L-21 27M0 28L7 28',amber,.88)
+  L('M-36 16L-36 25 -30 31 20 31M32 28L36 25 36 11',milk,.97)
+  mirror(()=>{
+   R('M0 -33Q36 -31 54 -5L56 2Q41 -3 32 4Q24 -1 17 3Q9 -2 0 4Z',lin(9,-32,13,4,pale,gold,orange,coral),berry,1.3)
+   R('M2 -31Q31 -21 32 4Q25 0 16 3L0 -27Z',lin(1,-30,30,2,'#86e7b8',jade,sea,deep),deep,1.08)
+   R('M0 -32Q13 -21 17 3L0 5Z',lin(0,-28,8,6,gold,pale,amber,orange),berry,.92)
+   L('M4 -28Q28 -14 29 0M34 -1Q40 -5 51 -3M2 -3L14 -2',gold,1.12)
+   L('M21 -21L26 -15M28 -13L32 -8M35 -7L37 -6 M17 -13L18 -10',milk,.91)
+   star(40,-10,.57,milk)
+   E(53,1,2.91,3.26,gold,berry,1.05)
+  })
+  E(0,-29,6.12,5.63,brass(0,-34,1,-23),berry,1.26)
+  E(0,-29,3.38,3.07,deep,ink,.95)
+  L('M-2 -28Q-2 -32 1 -31',ice,1.07)
+  G(0,-10,0,1,1,()=>jewel(0,0,.82))
+  // A pair of proud antennae above the threshold.
+  G(-15,17,0,1,1,()=>{
+   R('M-12 7L-12 -2 -1 -10 11 -3 11 8Z',pale,sea,1.37)
+   R('M-15 -1Q-7 -9 -2 -11L13 -3 10 0 -1 -7 -12 1Z',jade,deep,1.1)
+   R('M-6 7L-6 2Q-1 -4 4 2L4 7Z',deep,berry,.94)
+   L('M-4 -1L-5 -4 M1 -1L3 -4',berry,1.05)
+   D(-5,-4,1.36,ink);D(3,-4,1.36,ink)
+   E(-3,3,1.02,1.34,milk,null);E(1,3,1.02,1.34,milk,null)
+   L('M-14 8L12 8 M7 0L7 3',rust,1.22)
+   star(-16,-6,.42,sea)
+  })
+  // Pincer seal, printed even before the fresh vermilion layer lands.
+  G(18,16,-.18,1,1,()=>{
+   E(0,0,14.1,14.1,pale,rust,1.14)
+   fade(.68+.32*a,()=>{
+    E(0,0,12.28,12.28,null,red,1.73)
+    R('M-2 5C-8 4 -12 -3 -5 -9L-4 -2 -1 -5 1 -1Q7 -3 4 -9C14 -5 9 4 4 6L4 9 -3 9Z',red,berry,.8)
+    L('M-6 -2Q-5 3 -1 3M5 2L7 -2 M-2 7L2 7',pale,1.09)
+    D(-10,8,.87,red);D(10,8,1.07,red)
+    D(-11,-10,.95,red);D(4,-13,1.29,red)
+   })
+   star(8,-10,.41+.09*flick,milk)
+  })
+ }
+ function teaTime(){
+  // Porcelain saucer, dimpled plums and a slow trail in the honey.
+  E(-11,21,33,13,deep,ink,1.65)
+  E(-11,17,34,14.7,lin(-12,2,-12,32,silver,milk,mint,jade),ink,1.51)
+  E(-11,16,30.33,11.35,null,sea,1.18)
+  E(-11,16,27.19,9.37,lin(-12,7,-12,28,berry,rust,amber,gold),rust,1.03)
+  L('M-39 22Q-30 31 -7 30 M-34 18Q-26 23 -20 22',white,1.36)
+  L('M-36 24L-34 27 M-33 26L-31 28 M-29 28L-26 30M-24 29L-21 31',sea,.91)
+  R('M-39 12Q-37 19 -28 19Q-29 23 -34 23C-38 30 -43 24 -39 20Q-44 16 -39 12Z',lin(-40,19,-31,20,orange,gold,rust),rust,.8)
+  E(-38,22,1.11,1.77,white,null)
+  // The teacup sits behind the last plum.
+  G(22,1,0,1,1,()=>{
+   E(1,18,19.66,7.42,sea,ink,1.12)
+   E(0,16,20.35,7.33,mint,deep,1.04)
+   E(1,16,14,5.24,sea,null)
+   R('M12 -7C25 -12 26 4 14 8L8 6Z',brass(14,-7,15,10),ink,1.26)
+   R('M14 -4Q23 -6 14 5Z',deep,berry,1.1)
+   R('M-17 -10Q-17 11 -8 15L-7 18Q0 21 8 18L9 15Q17 10 16 -10Z',lin(-17,0,16,-2,deep,jade,mint,jade,deep),ink,1.48)
+   F('M-14 -1Q0 4 14 -1L13 6Q1 13 -12 6Z',sea)
+   L('M-14 -1Q-2 5 14 -1M-11 8Q0 15 11 8M-6 16L6 16',gold,1.18)
+   L('M-12 3L-9 5 M10 3L12 2M-5 12L-2 13',milk,1.13)
+   star(1,6,.75,pale)
+   E(0,-10,16.74,6.94,brass(-16,-10,16,-10),ink,1.23)
+   E(0,-10,14.81,5.57,milk,berry,.97)
+   E(0,-9,13.44,4.47,rad(0,-8,13,amber,rust,berry),null)
+   F('M-4 -8Q-1 -13 5 -11Q4 -8 0 -8Q3 -7 8 -8Q7 -5 -4 -8Z',gold)
+   L('M-10 -8L-6 -7 M7 -11L11 -10',pale,1.11)
+   for(let j=0;j<3;j++){
+    const k=(t*.73+j/3)%1
+    G(-7+6*j+sin(4*k)*2,-15-11*k,.22*flick,1,1,()=>fade(.95-.84*k,()=>{
+     L('M0 0C-6 -6 6 -6 1 -11',pale,1.81)
+     L('M0 -2Q-3 -4 0 -6',white,.87)
+    }))
+   }
+  })
+  function plum(x,y,angle,c){
+   G(x,y,angle,1,1,()=>{
+    R('M-10 2Q-12 -7 -6 -9L-1 -8Q5 -12 9 -5C16 5 5 14 -4 10Q-9 9 -10 2Z',rad(-4,-3,15,gold,c,coral,berry),berry,1.16)
+    L('M-2 -6Q4 -3 4 4L2 8 M-4 -7L1 -6',rust,.94)
+    F('M-9 3Q-7 10 1 9Q-2 12 -6 9Z',amber)
+    E(-5,-3,2.98,1.49,milk,null)
+    D(-7,.35,.92,pale)
+    L('M-7 6Q-4 9 -1 9M5 -6L7 -4',gold,1.12)
+   })
+  }
+  R('M-34 -23L-30 -19 -11 9 -12 10 -34 -19Z',gold,berry,.94)
+  E(-33,-22,3.66,3.57,jade,deep,1.02)
+  D(-34,-23,1.04,milk)
+  plum(-16,-1,.4,red);plum(-27,8,-.36,orange);plum(-8,12,.25,'#ef5133')
+  R('M-18 -10Q-30 -9 -30 -16Q-21 -18 -18 -10Q-13 -22 -3 -19Q-6 -9 -18 -10Z',lin(-11,-21,-14,-8,'#def474','#88c940',sea),deep,1.11)
+  L('M-25 -14L-18 -10 -9 -16 M-18 -10L-17 -6',pale,1)
+  F('M-26 0Q-22 4 -20 4L-18 10Q-18 14 -20 10L-21 6Z',gold)
+  star(-17,3,.57+.09*flick,white);star(0,13,.44,milk)
+ }
+ switch(o.kind){
+  case 1:cradle();break
+  case 2:fan();break
+  case 3:tag();break
+  case 4:teaTime();break
+  default:umbrella()
+ }
+}
+
+;
+// Chapter III postscript. Two journeys can share the eaves without sharing a save.
+const WING_SLOT=SLOT+'/eaves'
+const WING_PAGES=['parcel','ledge','wall','choose','tea','seal','porch']
+const WING_TITLE='우산 한 칸 빌려 드려요'
+BOOK.plum={name:'벌꿀매실',tip:'잉걸과 함께 텃밭에서 작물을 수확할 때 하나씩 얻는다. 매실의 신맛은 꽃꿀 아래 잠들어 있다.'}
+BOOK.plumtea={name:'우산꽃 매실차',tip:'물에 띄우면 접혀 있던 잎이 작은 우산처럼 펼쳐진다.'}
+FOOD.plumtea={needs:{plum:1,leaf:1},method:'꽃꿀 절임 우리기',stat:'cap',gain:8,boost:'ward',power:5,label:'기력',effect:'받는 피해 −5',energy:20,flavor:'물',note:'매실을 살짝 터뜨리고 숨풀을 띄운다. 찻잔 위에서 작은 우산 하나가 펼쳐진다.'}
+SPECIES.doro={name:'도롱집게',food:'잔뿌리와 매화 꽃잎',role:'큰 집게로 새끼를 물 위에 받치고 등으로 새는 물길을 틀어막는다.',body:'두 개의 물갈퀴와 반달 갑각',hint:'비 갠 뒤 수로를 따라 날아 잉걸의 마지막 동생을 찾자.',hp:53,size:.92,element:'물',color:'#85ece6'}
+function wingBlank(){return {v:1,page:'parcel',road:0,ribs:0,lights:0,medal:0,home:0,cup:0,read:0,high:0}}
+function wingValidate(r){
+ const index=WING_PAGES.indexOf(r?.page)
+ if(!r||typeof r!=='object'||Array.isArray(r)||r.v!==1||Object.keys(r).length!==10||index<0)throw Error('bad shelter note')
+ const bounds={road:2,ribs:7,lights:3,medal:3,home:3,cup:2,read:7,high:3}
+ for(let key in bounds)if(!Number.isInteger(r[key])||r[key]<0||r[key]>bounds[key])throw Error('bad shelter '+key)
+ if(!index&&(r.lights||r.ribs)||!!index!==!!r.road||!!index!==!!r.medal||r.medal>1+ +(r.ribs===7)+ +(r.lights===3)||
+    !!r.home!==(index>=4)||!!r.cup!==(index>=5)||!!r.read!==!!r.cup||!!r.high!==!!r.cup||
+    r.cup&&(!(r.read&(1<<(r.home-1)))||r.high<r.medal)||r.home===3&&r.ribs!==7)throw Error('impossible shelter')
+ return r
+}
+function wingRead(store){return readForest(store,WING_SLOT,wingValidate,wingBlank)}
+function seesShelter(g){return !!g.s.grove?.kiln?.wing?.cup}
+function wingGrant(g,record){
+ if(!record?.cup||g.s.known.doro)return
+ g.s.known.doro=true
+ g.give('plum',1)
+}
+function wingCheck(s){
+ const unlocked=!!s.grove?.kiln?.wing?.cup
+ if(!!s.known.doro!==unlocked||!unlocked&&(s.inv.plum||s.inv.plumtea||s.ate.plumtea||s.made.plumtea||s.buff?.key==='plumtea'))throw Error('invalid shelter gift')
+}
+function activeWing(g){return activeKiln(g)?.wing}
+function wingStart(g,solo=false){
+ if(g.practice||activeWing(g))return
+ if(solo){
+  if(g.screen!=='title')return
+  const info=wingRead(g.storage)
+  g.wood={...info,base:info.r,wingOnly:true,guest:true,t:0,age:0,paused:false,peek:-1,kiln:{keys:new Map(),age:0,t:0}}
+  g.screen='forest'
+ }else if(!activeKiln(g)||g.wood.paused||activeKiln(g).again||activeKiln(g).log||activeKiln(g).r.step!=='home')return
+ const w=g.wood,k=w.kiln,book=solo?w.base:k.book.wing||wingBlank()
+ rainClear(g)
+ const a=k.wing={r:book,book,solo,again:false,offer:null,preview:false,t:0,age:0,choice:0,run:null,leaf:0,tip:'',life:0}
+ if(!solo&&!k.book.wing&&!w.blocked){
+  const other=wingRead(g.storage)
+  if(!other.blocked&&!other.recovered&&other.r.page==='porch')a.offer=other
+ }
+ w.paused=w.saved=false
+}
+function wingCommit(g){
+ const w=g.wood,k=w.kiln,a=k.wing
+ if(a.book.page==='parcel'||a.preview)return false
+ if(!a.solo)k.book.wing=a.book
+ return a.solo?woodRecord(g):rainWrite(g)
+}
+function wingReturn(g){
+ const w=g.wood,k=w.kiln,a=k.wing
+ if(!a)return
+ if(!a.again&&!a.preview&&a.book.page!=='parcel')wingCommit(g)
+ rainClear(g)
+ if(a.solo){g.screen='title';g.wood=null;return}
+ k.wing=null;w.paused=w.saved=false;k.age=0
+}
+function wingAdopt(g){
+ const w=g.wood,k=w.kiln,a=k.wing
+ if(a.solo||a.again||!a.preview||!a.offer||k.book.wing||w.blocked)return
+ const copy=wingRead(g.storage)
+ if(copy.blocked||copy.recovered||copy.a!==a.offer.a||copy.b!==a.offer.b){
+  w.notice='다른 창에서 수로 기록이 바뀌었다. 수첩을 다시 펼쳐 보자.';return
+ }
+ const old=g.s,record={...copy.r}
+ let ok
+ if(w.guest){
+  k.book.wing=record
+  ok=woodRecord(g)
+  if(!ok)delete k.book.wing
+ }else{
+  g.s=JSON.parse(JSON.stringify(old));g.s.grove.kiln.wing=record
+  wingGrant(g,record)
+  ok=woodRecord(g)
+  if(ok){w.r=w.base=g.s.grove;k.r=k.book=w.base.kiln}
+  else g.s=old
+ }
+ if(!ok){w.notice='수로 기록을 옮기지 못했다. 원래 수첩을 지켜 뒀다.';return}
+ a.r=a.book=record;a.preview=false;a.offer=null;a.age=0;g.beep('join')
+}
+function wingPage(g,page,cue='littleBell',write=true){
+ const w=g.wood,a=w.kiln.wing
+ rainClear(g);a.age=0;a.run=null;a.tip='';a.life=0;a.leaf=0
+ w.saved=w.paused=false;a.r.page=page
+ if(cue)g.beep(cue)
+ if(write&&!a.again)wingCommit(g)
+}
+function wingDrink(g,cup){
+ const w=g.wood,a=w.kiln.wing,r=a.r
+ if(r.page!=='tea'||r.cup||![1,2].includes(cup))return
+ r.cup=cup;r.read=a.book.read|(1<<(r.home-1));r.high=max(a.book.high,r.medal)
+ if(a.again){a.book.read=r.read;a.book.high=r.high}
+ else if(!w.guest)wingGrant(g,r)
+ wingPage(g,'seal','callBack',false);wingCommit(g)
+}
+
+;
+// Flying in the rain gallery. Units are logical ink pixels. The bee covers 154/s.
+// q.y measures altitude relative to the centre of the tunnel, positive downwards.
+const WING_SPEED=154,WING_SPAN=19.75
+const WING_SIGNS=['우산살','갈라진 관','빗물 장막','우산살','갈라진 관','빗물 장막','갈라진 관','우산살','빗물 장막']
+const WING_MAP=[
+ [[1.85,-54,0],[3.79,-37,1],[5.74,0,2],[7.69,59,0],[9.56,34,1],[11.63,0,2],[13.54,-48,1],[15.46,-60,0],[17.67,0,2]],
+ [[1.85,56,0],[3.79,36,1],[5.74,0,2],[7.69,-53,0],[9.56,-43,1],[11.63,0,2],[13.54,33,1],[15.46,58,0],[17.67,0,2]]
+]
+function wingLaunch(g,road){
+ const k=activeKiln(g),a=k.wing
+ rainClear(g)
+ a.age=0;a.life=0;a.tip='';a.offer=null
+ a.run={road,t:0,y:0,v:0,idx:0,ribs:0,lights:0,manual:0,started:false,auto:false,used:false,shield:0,cd:0,
+  bump:0,hit:0,spoke:0,spark:0,who:0,veil:0,paused:0,acc:0,both:0,stem:0,updraft:0,drive:0}
+ g.beep('fanRice')
+}
+function wingLive(g){
+ const a=activeWing(g)
+ return !!(a?.run&&!g.wood.paused&&a.run.t<WING_SPAN)
+}
+function wingNext(q){
+ const row=WING_MAP[q.road-1][q.idx]
+ return row?{after:row[0]-q.t,alt:row[1],kind:row[2]}:null
+}
+function wingHint(a,msg,sec=1.02){a.tip=msg;a.life=sec}
+function wingOpen(g,a,q){
+ q.started=true
+ if(q.cd>0||q.shield||q.bump>.21)return
+ q.shield=.91;q.cd=1.34;g.beep('softKnock')
+}
+function wingPress(g,id,act){
+ if(!wingLive(g))return false
+ const k=g.wood.kiln,a=k.wing,q=a.run
+ if(act==='lift'||act==='dive'){
+  q.drive=act==='lift'?-1:1
+  q.auto=false;q.started=true;q.v=99*q.drive;q.updraft=.112
+  k.keys.set(id,q.drive)
+  a.tip='';g.beep('fanRice')
+ }else if(act==='open'){
+  wingOpen(g,a,q)
+ }else if(act==='guideWind'){
+  q.auto=!q.auto;q.started=true
+  k.keys.clear();q.updraft=0
+  wingHint(a,q.auto?'똑이가 앞에서 길을 읽어 준다.':'잉걸에게 다시 맡겼다.',.85)
+  if(q.auto)q.used=true
+  g.beep('littleBell')
+ }else return false
+ return true
+}
+function wingResolve(g,a,q,s){
+ const dy=abs(q.y-s.alt),safe=s.kind===0?dy<=36:s.kind===1?dy<=52:!!q.shield
+ q.who=s.kind
+ if(s.kind===0){
+  const n=q.idx===0?0:q.idx===3?1:2
+  if(safe){
+   q.ribs|=1<<n;q.spoke=.69;wingHint(a,'황동 우산살 '+forestCount(q.ribs)+' / 3');g.beep('find')
+  }else wingHint(a,'빗나갔다. 수로 입구에서 다시 찾을 수 있다.')
+ }else if(s.kind===1&&safe){
+  q.veil=.36;wingHint(a,'좁은 관을 통과했다!',.71);g.beep('get')
+ }else if(q.shield){
+  const perfect=q.shield>=.61
+  if(s.kind===2){q.lights++;if(perfect&&!q.auto)q.manual++}
+  q.spark=.48;q.paused=.042
+  wingHint(a,perfect?'마지막 빗방울까지 튕겨 냈다!':'우산이 한 번 버텼다.',.8)
+  g.beep(perfect?'parry':'join')
+ }else{
+  q.hit++;q.bump=.44;q.paused=.053
+  wingHint(a,s.kind===1?'똑이가 날개를 받쳐 줬다.':'빗줄기가 닿기 전에 우산을 펴자.',1.06)
+  g.beep('heavy')
+ }
+ q.idx++
+}
+function wingAdvance(g,a,q,dt){
+ if(!q.started)return
+ if(q.paused>0){q.paused=max(0,q.paused-dt);return}
+ const k=g.wood.kiln,s=wingNext(q)
+ for(const name of ['shield','cd','bump','spoke','spark','veil'])q[name]=max(0,q[name]-dt)
+ let motion=rainMove(k)
+ if(q.auto){
+  if(s?.kind===2&&s.after<=.53&&!q.cd)wingOpen(g,a,q)
+  const alt=s?.kind===2||!s?0:s.alt
+  motion=clamp((alt-q.y)/21,-1,1)
+ }else if(q.updraft>0&&abs(motion)<.05)motion=q.drive
+ q.updraft=max(0,q.updraft-dt)
+ const drag=motion?1140:1480
+ q.v+=clamp(158*motion-q.v,-dt*drag,dt*drag)
+ q.y=clamp(q.y+q.v*dt,-98,99)
+ if(q.y>=99||q.y<=-98)q.v=0
+ q.t+=dt
+ if(s){
+  if(s.after>.88&&s.after<=.88+dt)g.beep(s.kind===2?'warn':'softKnock')
+  if(s.after<=dt+1e-10)wingResolve(g,a,q,s)
+ }
+ if(q.t>=WING_SPAN){
+  const medal=1+ +(q.ribs===7)+ +(q.lights===3&&q.manual>=1&&!q.used&&!q.hit)
+  // Commit on arrival, never on a retry, paused screen or discarded attempt.
+  Object.assign(a.r,{road:q.road,ribs:q.ribs,lights:q.lights,medal})
+  wingPage(g,'ledge','callBack')
+ }
+}
+function wingAlignment(q,s){
+ return !s||s.kind===2?0:s.alt<q.y-23?-1:s.alt>q.y+23?1:0
+}
+function wingHUD(a){
+ const q=a.run
+ if(!q)return a.r.page
+ const s=wingNext(q)
+ return [q.idx,wingAlignment(q,s),q.started,q.auto,s?.kind===2&&s.after<=.86,q.ribs,q.lights,!!q.cd,!!q.shield,q.hit,a.tip].join('/')
+}
+function wingStep(g,dt){
+ const k=g.wood.kiln,a=k.wing,q=a.run
+ if(g.wood.paused||!a||dt<=0)return false
+ const before=wingHUD(a)
+ k.t+=dt;a.age+=dt;a.t+=dt
+ if(a.life>0){a.life=max(0,a.life-dt);if(!a.life)a.tip=''}
+ if(q){
+  q.acc+=min(.12,dt)
+  while(q===a.run&&q.acc>=1/120-1e-10){
+   q.acc-=1/120
+   wingAdvance(g,a,q,1/120)
+  }
+ }
+ return before!==wingHUD(a)
+}
+
+;
+const WING_ROADS=['','가마 밑길','꽃비 수로']
+const WING_END=['','문 두드리는 집','떠내려가지 않는 주소','우산 한 칸 빌려 드려요']
+const WING_LETTER=['',
+ '새벽마다 창문을 톡톡 치는 녀석이 생겼다. 문을 열면 도롱집게가 창틀에 물 한 찻잔을 얹어 놓고 뒷걸음질 쳤다.\n비 없는 날엔 그 찻잔을 받으러 마을 사람들이 우산을 들고 나갔다.',
+ '수로를 건넌 이들은 되도록 길을 돌아갔다. 낮잠 자는 집게의 등을 밟지 않으려고.\n결국 마을에서 제일 넓은 다리 위로 개미 한 줄만 조심조심 건넜다.',
+ '다음 큰비에 길을 잃은 온이 작은 처마 밑에 머리를 들이밀었다.\n집게가 자기 몸을 반 뼘 옮겼다. 옆자리의 서른여덟 마리가 똑같이 반 뼘씩 움직였다. 온은 어깨까지 들어갈 수 있었다.']
+function wingNarrate(g){
+ const w=g.wood,k=w.kiln,a=k.wing,r=a.r,q=a.run
+ if(w.paused)return ['수로　·　잠시 멈춤',q?'계속하기로 돌아오면 이 자리에서 난다. 수로를 나가면 이번 비행만 입구부터 시작한다.':a.again?'다른 집의 이야기를 보고 있다. 첫 번째 집과 찻잔은 그대로다.':'수로에서 내린 결정은 저장할 수 있다.','umbrella']
+ if(a.preview)return ['바로 시작의 수로 기록',WING_END[a.offer.r.home]+'　·　'+('★'.repeat(a.offer.r.high))+'\n가마턱 수첩에 첫 집과 찻잔을 옮긴다. 원래 기록도 남는다.','doro']
+ if(a.leaf){
+  const seen=a.book.read&(1<<(a.leaf-1))
+  return ['첫 주소로 온 편지　'+a.leaf+' / 3',seen?WING_LETTER[a.leaf]:a.leaf===3?'우산살 세 개를 모아 두 집을 잇는다.':'수로를 한 번 더 날아 다른 집을 마련해 보자.',seen?'doro':'address']
+ }
+ if(q){
+  if(!q.started)return ['잉걸로 날아 보자','위나 아래를 누르면 출발! 점선 사이로 날아 우산살을 줍고 빗줄기 앞에서 우산을 펴자.','cinder']
+  const s=wingNext(q),rain=s?.kind===2,open=rain&&s.after<=.86
+  const where=!s?'수문이 보인다':rain?open?q.shield?'우산을 활짝!':'지금 우산 펴기!':'빗줄기가 다가온다':['▲ 위로','◆ 그대로','▼ 아래로'][wingAlignment(q,s)+1]+'　·　'+WING_SIGNS[q.idx]
+  return [where,q.auto?'똑이가 길을 잡고 있다. 방향을 누르면 다시 조종한다.':a.tip||(!s?'저기, 누가 고치를 들고 간다!':rain?'금색 테두리가 모이면 우산을 펴자.':'손을 떼면 높이가 유지된다.'),rain?'umbrella':'cinder']
+ }
+ switch(r.page){
+  case 'parcel':
+   return ['비오　·　하나가 비어요','“아까는 분명 서른여덟이었는데.”\n비오가 들것을 기울였다. 물방울이 또르르 굴러갔다. 그 끝에서 잉걸이 볕씨만 한 우산을 펴고 날아올랐다.','bio']
+  case 'ledge':
+   return ['수문 끝　·　고치를 훔친 녀석','마지막 고치가 달아났다! 물살을 거슬러서, 옆걸음으로.\n잉걸이 날갯짓을 멈췄다. 고치 아래로 커다란 집게 하나가 보인다.','cinder']
+  case 'wall':
+   return ['도롱집게　·　반달 모양의 금','등을 떼면 물이 쏟아진다. 몸으로 터진 수로를 막은 채 고치를 머리 위로 받치고 있었다.\n비오가 속삭였다. “온, 우리 얘한테 고맙단 말 좀 해 줘. 일단 내가 울고 올게.”','doro']
+  case 'choose':
+   return ['이솔　·　손이 하나 모자라','“고치는 내가 받을게. 저 등 좀 봐. 껍질에 금이 갔어.”\n'+(r.ribs===7?'황동 우산살이 세 개다. 같이 잠들 수 있는 처마도 만들 수 있다.':'살대가 조금 더 있으면 둘이 같이 살 집도 만들 수 있을 텐데.'),'isol']
+  case 'tea':{
+   const saved=['','잉걸이 작은 우산을 등 위에 얹었다. 금이 간 틈으로 다정한 노란 불빛이 새어 나왔다.','비오는 자기 가방을 비웠다. 물이 안 새는 우편 가방을 수문에 걸자 그 안으로 파란 발 두 개가 쏙 들어갔다.','우산살 셋을 맞대고 집게와 고치가 비를 피할 지붕을 세웠다. 물길이 잦아들었다.'][r.home]
+   return ['물가에 차린 식탁',saved+'\n온이 우산꽃 매실차를 따랐다. 따뜻할 때 누구한테 먼저 줄까?','plumtea']
+  }
+  case 'seal':
+   return ['수로 첫 번째 번지',r.cup===1?'도롱집게는 차를 입에 대지 않았다. 잔을 조심조심 고치에 기울였다. 안에서 작은 앞발이 쑥 나왔다.\n“아. 너도 누가 먼저 먹을지 정해 놨구나.”':'잉걸이 동생을 덥히며 한 모금 마셨다. 남은 차를 비오에게 가져다줬다.\n“난 괜찮아.” 잉걸이 다시 밀었다. “나 울고 온 거, 너한테만 들켰다.”','address']
+  case 'porch':return [WING_END[r.home],
+   a.solo?'“수취인은 도롱집게. 첫 편지는 누가 보냈을까?”\n주소표를 뒤집었다. 작은 발자국이 서른여덟 개. 맨 끝엔 아직 마르지 않은 검댕이 묻어 있었다.':'비오가 첫 주소표를 종이에 눌러 찍었다. “우리 우편 가방엔 사람이랑 짐승 칸이 따로 없어요. 배달할 곳만 있으면 돼요.”\n'+(k.book.oath===1?'구휼원에서 류안이 발신인 도장을 빌려 왔다.':'증인 칸에 온과 이솔이 나란히 쓴 글씨가 마르기도 전이었다.'),'address']
+ }
+}
+function wingMenu(g){
+ const w=g.wood,a=activeWing(g),r=a.r
+ const c=(id,title,sub='',img='')=>['kiln:'+id,title,sub,img]
+ const back=c('sailBack',a.solo?'시작 화면으로':'가마턱으로')
+ if(w.paused)return [c('wake','계속하기'),...(a.again?[c('firstPorch','첫 집으로')]:!a.preview&&r.page!=='parcel'?[c('fileWing','수첩에 쓰기')]:[]),back]
+ if(a.preview)return [c('skipNest','취소'),c('takeNest','이 수첩으로 잇기')]
+ if(a.leaf)return [c('letterL','앞장'),c('letterR','뒷장'),c('fold','닫기')]
+ if(a.run)return []
+ switch(r.page){
+  case 'parcel':return [c('under','가마 밑길','먼저 위로','cinder'),c('over','꽃비 수로','먼저 아래로','umbrella'),...(a.offer&&!a.again?[c('bringNest','완주한 수로 가져오기')]:[])]
+  case 'ledge':return [c('observe','집게의 등을 본다')]
+  case 'wall':return [c('holdIt','고치를 받아 준다')]
+  case 'choose':return [c('build1','우산을 씌워 준다','움직이는 집'),c('build2','가방을 걸어 둔다','수문의 집'),...(r.ribs===7?[c('build3','지붕을 잇는다','두 식구의 처마')]:[]),c('againFlight',r.ribs===7?'한 번 더 난다':'살대를 더 찾는다',r.ribs===7?'비행 다시 하기':'이번 비행에서 놓친 살대 '+(3-forestCount(r.ribs)))]
+  case 'tea':return [c('pour1','도롱집게에게','큰 잔','doro'),c('pour2','잉걸에게','작은 잔','cinder')]
+  case 'seal':return [c('postWing','우산 뒤에 주소를 쓴다')]
+  case 'porch':return [c('mailWing','편지를 읽는다','첫 주소','address'),c('newFlight','다르게 날아 본다','첫 기록 유지'),back]
+ }
+ return []
+}
+
+;
+function wingAction(g,opt,id){
+ const k=g.wood.kiln,w=g.wood,a=k.wing,r=a.r
+ if(['sound','shake','fps','high'].includes(id)){click(g,opt,id);return true}
+ if(id==='kiln:pause'||id==='kiln:wake'){
+  rainClear(g);w.paused=!w.paused;w.saved=false
+  if(a.run)a.run.updraft=0
+  return true
+ }
+ if(!id?.startsWith('kiln:'))return true
+ const key=id.slice(5)
+ if(wingLive(g)){
+  if(wingPress(g,'click',key))k.keys.delete('click')
+  return true
+ }
+ if(!wingMenu(g).some(row=>row[0]===id))return true
+ switch(key){
+  case 'sailBack':wingReturn(g);break
+  case 'fileWing':w.saved=wingCommit(g);break
+  case 'bringNest':a.preview=true;break
+  case 'takeNest':wingAdopt(g);break
+  case 'skipNest':a.preview=false;w.notice='';break
+  case 'under':case 'over':wingLaunch(g,key==='under'?1:2);break
+  case 'observe':wingPage(g,'wall','settle');break
+  case 'holdIt':wingPage(g,'choose','twoTaps');break
+  case 'build1':case 'build2':case 'build3':r.home=+key.slice(-1);wingPage(g,'tea','cook');break
+  case 'againFlight':wingLaunch(g,r.road);break
+  case 'pour1':case 'pour2':wingDrink(g,key==='pour1'?1:2);break
+  case 'postWing':wingPage(g,'porch','join');break
+  case 'mailWing':a.leaf=r.home;a.age=0;break
+  case 'letterL':case 'letterR':a.leaf=(a.leaf+(key==='letterL'?1:0))%3+1;a.age=0;g.beep('twoTaps');break
+  case 'fold':a.leaf=0;a.age=0;break
+  case 'newFlight':a.again=true;a.r=wingBlank();wingPage(g,'parcel','fanRice',false);break
+  case 'firstPorch':a.again=false;a.r=a.book;wingPage(g,'porch','',false);break
+ }
+ return true
+}
+function wingKey(g,code){
+ if(code==='Escape')return 'kiln:pause'
+ if(wingLive(g)){
+  const name={KeyJ:'lift',KeyW:'lift',ArrowUp:'lift',KeyK:'dive',KeyS:'dive',ArrowDown:'dive',KeyL:'open',Space:'open',KeyF:'guideWind'}[code]
+  if(name){wingPress(g,code,name);return 'kiln:refresh'}
+  return null
+ }
+ const n=/^Digit[1-4]$/.test(code)?+code[5]-1:['KeyJ','KeyK','KeyL','KeyU'].indexOf(code)
+ return wingMenu(g)[n]?.[0]
+}
+function wingPad(g,axis,key,edge){
+ const k=g.wood.kiln,a=k.wing,q=a.run
+ if(edge(9)){forestPause(g);return 'draw'}
+ const amount=key[12]?-1:key[13]?1:axis(1)
+ let changed=false
+ if(amount){
+  if(q.auto||!q.started)changed=true
+  q.auto=false;q.started=true;k.keys.set('padx',amount)
+ }else k.keys.delete('padx')
+ for(let [btn,id] of [[2,'lift'],[0,'dive'],[1,'open'],[5,'guideWind']]){
+  if(edge(btn)){wingPress(g,'pad'+btn,id);changed=true}
+  if(!key[btn])k.keys.delete('pad'+btn)
+ }
+ return changed?'draw':true
+}
+function wingButtons(g){
+ const rec=wingRead(g.storage).r
+ return '<div class="wing-entry">'+rainTitle(g)+btn('wings',picture('umbrella')+'<span>잉걸 비행<small>'+(rec.page==='porch'?'편지함':rec.page==='parcel'?'바로 날기':'이어서')+'</small></span>','flight-entry')+'</div>'
+}
+function wingPanel(g,opt){
+ const w=g.wood,k=w.kiln,a=k.wing,r=a.r,q=a.run,fly=wingLive(g)
+ const label=(key,text)=>opt.touch?text:'<kbd>'+key+'</kbd>'+text
+ const c=(id,text,cl='')=>btn('kiln:'+id,text,cl)
+ const [who,text,icon]=wingNarrate(g)
+ const title=w.paused?'수로의 처마':a.leaf?WING_END[a.leaf]:q?WING_ROADS[q.road]:WING_TITLE
+ const hint=w.paused?w.saved?'기록을 남겼다.':'':a.leaf||a.preview||q?'':r.page==='parcel'?a.again?'첫 번째 집과 찻잔을 바꾸지 않는다.':a.solo?'수로 바로 시작　·　따로 저장':'잉걸이 직접 날아간다.':
+  r.page==='choose'?'우산살 '+forestCount(r.ribs)+' / 3　·　물막이 '+r.lights+' / 3':
+  r.page==='porch'?(a.solo?'3장 완주 후 가마턱에서 이 기록을 연결할 수 있다.':w.guest?'본편에 이으면 여울마을 화덕에 새 요리가 열린다.':'우산꽃 매실차 해금　·　잉걸과 함께 밭을 수확하면 벌꿀매실 +1'):''
+ const pause=w.paused?'':btn('sound',opt.sound?'소리 끄기':'소리 켜기','fern-small')+c('pause','Ⅱ 정지','fern-small')
+ const options=w.paused?'<div class="fern-options">'+btn('sound',opt.sound?'소리 끄기':'소리 켜기')+btn('shake','흔들림 '+(opt.shake?'끄기':'켜기'))+btn('high','고대비 '+(opt.high?'끄기':'켜기'))+(opt.touch?btn('fps',opt.fps+' FPS'):'')+'</div>':''
+ const action=wingMenu(g)
+ let controls,bar=''
+ if(fly){
+  const cue=wingNext(q),warn=cue?.kind===2&&cue.after<=.86
+  const key=(id,key,lead,sub,cl)=>c(id,label(key,'<span>'+lead+'<small>'+sub+'</small></span>'),cl)
+  bar='<div class="rain-strip">우산살 '+forestCount(q.ribs)+' / 3　·　빗줄기 '+q.lights+' / 3　·　'+min(9,q.idx)+' / 9</div>'
+  controls='<div class="wing-deck"><div>'+key('lift','J','▲ 위로','눌러서 상승')+key('dive','K','▼ 아래로','눌러서 하강')+'</div><div>'+
+   key('guideWind','F',q.auto?'직접 조종':'비행 맡기기',q.auto?'자동 비행 중':'길잡이 호출',q.auto?'active':'')+
+   key('open','L',q.shield?'펼쳤다':q.cd?'접는 중':'우산 펴기',q.shield?'비를 막는 중':q.cd?'잠깐만':warn?'지금!':'빗줄기 앞에서',warn||q.shield?'active':'primary')+'</div></div>'
+ }else{
+  controls='<div class="jam-buttons n'+action.length+'">'+action.map(([id,name,desc,img],i)=>btn(id,label(['J','K','L','4'][i],(img?picture(img):'')+'<span>'+name+(desc?'<small>'+desc+'</small>':'')+'</span>'),i?'':'primary')).join('')+'</div>'
+  if(!w.paused&&r.page==='porch'&&!a.leaf)bar='<div class="rain-strip">편지 '+forestCount(a.book.read)+' / 3　·　최고 '+('★'.repeat(a.book.high)+'☆'.repeat(3-a.book.high))+'</div>'
+ }
+ const alert=w.notice?'<div role="status" class="jam-warn">'+w.notice+'</div>':''
+ return '<div class="jamip kiln wings u-'+(w.paused?'pause':a.leaf?'mail':q?'run':r.page)+(fly?' field-mode':'')+(w.paused?' j-pause':'')+(opt.side?' jam-side':'')+'"><div class="jam-nav"><div><small>'+(a.again?'다른 집':a.solo?'수로 이야기':'제3장　·　후일담')+'</small><strong>'+title+'</strong></div><div>'+pause+'</div></div>'+bar+
+  '<div class="jam-base"><div class="jam-paper"><div class="jam-voice">'+picture(icon)+'<b>'+who+'</b></div><p aria-live="polite">'+text.replaceAll('\n','<br>')+'</p>'+alert+options+(hint?'<div class="jam-hint">'+hint+'</div>':'')+controls+'</div></div></div>'
+}
+
+;
+function plumPlate(d){
+ const {G,E,L,P,lin,rad}=d
+ E(50,77,40,11,'#1520396e',null)
+ G(46,48,.23,1,1,()=>{
+  L('M-18 22Q-10 -39 22 -33','#58353d',5)
+  P('M-1 -22Q-31 -20 -32 -3Q-13 2 -1 -22Z',lin(-33,-19,-24,1,'#9ad061','#277960'),'#1a3846',1.8)
+  L('M-28 -6L-10 -14','#d9ed88',1.9)
+  P('M9 -31Q21 -43 40 -32 Q26 -13 9 -31Z','#70bd61','#163e48',2)
+  L('M15 -29L32 -33','#fcdb7e',1.7)
+ })
+ for(const [x,y,z] of [[32,56,.92],[64,47,1.07],[53,71,.91]]){
+  G(x,y,-.35,z,z,()=>{
+   P('M0 -19C14 -25 26 -8 19 7Q14 24 0 21Q-14 24 -20 9C-28 -11 -11 -24 0 -19Z',rad(-5,-6,33,'#ffde7d','#ffc341','#ec6736','#a03c50'),'#532743',2.5)
+   L('M2 -16Q-7 -8 -3 6','#cf6628',1.8)
+   L('M-14 -5Q-15 -11 -8 -14','#fffbc4',3.5)
+   E(10,8,2,2,'#ffce65',null)
+   P('M5 -19Q17 -17 20 -3Q17 -7 14 -3Q12 10 9 3Q7 -8 2 -10Z','#ffa818','#ffdd71',1.4)
+  })
+ }
+ starInk(d,79,24,.94,'#fffccc')
+}
+// Sky behind the culvert is a single cached painting. The flight course,
+// petals and foreground lips cross it at three different speeds.
+function wingView(d,scene){
+ const {g,w,h,side,quiet}=scene,a=activeWing(g),q=a.run,t=a.t
+ const {G,E,L,fade,lin}=d
+ const vw=side?w*.59:w,x=vw/2,port=vw<h,ground=h*(side?q?.76:.84:port?q?.591:.532:q?.629:.56)
+ const z=min(vw/554,h/(side?q?612:505:q?692:585)),span=x/z+40
+ const scale=max(ground/497,vw/1240,min(vw/556,h/605))
+ const move=quiet?0:q?sin(q.t*.42)*17:sin(t*.34)*4
+ const sh=quiet?0:q?.bump||0
+ rectInk(d,0,0,w,h,lin(0,0,0,h,'#093b43','#174958','#0a2135'))
+ G(x,ground,0,scale,scale,()=>G(-640+move,-min(502,96+ground/scale),0,1,1,()=>d.layer('story-gallery',1280,720,rainGallery)))
+ rectInk(d,0,0,w,ground*.42,lin(0,0,0,ground*.42,'#062338a4','#06233800'))
+ rectInk(d,0,ground-45*z,w,h,lin(0,ground-45*z,0,ground+133*z,'#10273700','#10273775','#082337'))
+ G(x+sh*z*10*sin(t*89),ground+sh*z*9*cos(t*127),0,z,z,()=>{
+  for(let i=0;i<32;i++){
+   const u=t*(quiet?.24:1)+i
+   const xx=((i*337+2000-(q?q.t*56:0))%1154+1154)%1154/1154*2*span-span,yy=-(i*113+u*19)%469
+   fade(.46+.29*sin(u*4),()=>E(xx+19*sin(u*1.4),yy,2.2,1.55,i%3?'#c3ffff':'#fff4a2',null))
+   if(i%5===0)starInk(d,xx,yy,.41+.13*sin(u*3),'#fffbb6')
+  }
+  if(q)wingRide(d,a,q,span,quiet)
+  else wingDrama(d,g,a,span,quiet)
+ })
+ if(side)rectInk(d,vw,0,w-vw,h,'#061d2caf')
+}
+function wingShape(d,kind,x,y,k,open,t,turn=0){
+ d.G(x,y,turn,k,k,()=>wingGift(d,{kind,t,open}))
+}
+function wingTunnel(d,xx,yy,side,t){
+ const {P,E,G,L,lin}=d
+ G(xx,yy,0,1,side,()=>{
+  P('M-24 -1324L24 -1324 24 -33 30 -27 30 -17 38 -10 38 -3 30 1 -30 1 -38 -3 -38 -10 -30 -17 -30 -27 -24 -33Z',
+   lin(-24,0,24,0,'#123c54','#438485','#245265','#102944'),'#14203a',3)
+  L('M-19 -1280L-19 -38','#79cdb6',2.5)
+  L('M11 -1275L11 -32','#15334b',8)
+  for(let i=0;i<9;i++)G(0,-47-61*i,0,1,1,()=>{
+   P('M-26 -12L26 -12 27 2 -27 2Z','#864f40','#192d40',2)
+   L('M-23 -10L24 -10','#ffc964',2.8)
+   for(let n of [1,-1])E(n*18,-5,2.6,2.6,'#ffc57d',null)
+  })
+  P('M-35 -20L35 -20 39 -2 34 2 -34 2 -39 -2Z',lin(0,-18,0,3,'#e6903d','#8c4739','#ffb45a'),'#132941',2.6)
+  L('M-36 0L35 0','#ffea96',3.8)
+  for(let m=-1;m<=1;m++)G(20*m,-9,0,1,1,()=>L('M-6 -4L0 2 6 -4','#ffe390',2.7))
+  E(0,1,7,3.3,'#ccffff',null)
+  if(side>0)E(0,4+((t*3.1)%1)*10,2.5,4.5,'#c1fffc',null)
+ })
+}
+function wingGate(d,q,n,xx,yy,t,quiet){
+ const {P,E,G,L,lin,rad,fade}=d,v=WING_MAP[q.road-1][n],s=v[2],age=v[0]-q.t
+ const glow=age<=.86&&age>0
+ if(s===0){
+  if(age<=0&&(q.ribs&(1<<(n===0?0:n===3?1:2))))return
+  E(xx,yy,48,48,rad(xx,yy,46,'#fffabcda','#ffbf356e','#ffd34f00'),null)
+  E(xx,yy,34,34,'#162b43c4','#fff0a5',2.2)
+  wingShape(d,2,xx,yy+sin(t*4)*1.3,1.06,1,t,.092*sin(t*5))
+  for(let i=0;i<4;i++)starInk(d,xx+cos(1.571*i+t)*38,yy+sin(1.571*i+t)*38,.74,'#fff4ab')
+ }else if(s===1){
+  wingTunnel(d,xx,yy-82,1,t)
+  wingTunnel(d,xx,yy+82,-1,t)
+  E(xx,yy,25,54,'#165e6c80','#e2fdce',2.3)
+  for(let i of [-1,1])G(xx+i*6,yy,0,1,1,()=>{L('M-4 -12L4 0 -4 12','#0f485d',7.5);L('M-4 -12L4 0 -4 12','#fffaaa',3.8)})
+ }else{
+  G(xx,0,0,1,1,()=>{
+   P('M-21 -340L21 -340 21 9 -21 9Z',lin(-21,0,21,0,'#227eb4a9','#7ddfffad','#1776b675'),null)
+   for(let j=-2;j<=2;j++){
+    const x=j*9
+    for(let m=0;m<8;m++){
+     let p=quiet?0:((t*(178+31*(j+2))+j*31+190)%41)
+     G(x,-351+41*m+p,0,1,1,()=>L('M-1 -18L-1 11',j%2?'#d9ffff':'#97eeff',j%2?3.7:2.5))
+    }
+   }
+   G(0,-336,0,1,1,()=>{
+    P('M-6 -995L6 -995 6 -31 27 -21 34 -6 32 4 -32 4 -34 -6 -27 -21 -6 -31Z',lin(-21,0,26,0,'#243956','#39788a','#113552'),'#142039',2.6)
+    L('M-32 0L32 0M-25 -17L25 -17','#ffb84b',4)
+    E(0,-9,18,17,'#403049','#f69546',2)
+    P('M0 -24Q-20 2 0 3Q19 2 0 -24Z','#72fafd','#16375d',1.7)
+    L('M-6 -6L-4 -11','#f1ffff',2.7)
+    for(let j of [-1,1])G(0,0,0,j,1,()=>{
+     L('M7 -43Q31 -19 36 -10','#163047',5)
+     L('M7 -43Q31 -19 36 -10','#ffa953',2)
+    })
+   })
+   L('M-21 -328L-21 -6 M21 -328L21 -6',glow?'#fff19b':'#cffcff',3.2)
+   E(0,-3,39,9,'#dfffff8e','#d3faff',2)
+   const k=glow?1+.068*cos(t*10):1
+   G(0,-160,0,k,k,()=>{
+    E(0,0,31,31,'#17314f',glow?'#ffda61':'#90f9ff',3)
+    wingShape(d,0,0,0,.39,1,t)
+    if(glow)E(0,0,31+age*28,31+age*28,null,'#fff2a2',2.8)
+   })
+  })
+ }
+}
+function wingRide(d,a,q,range,quiet){
+ const {P,E,L,G,fade,rad,lin}=d,t=quiet?a.t*.52:a.t
+ const xx=-139,mid=-156,yy=mid+q.y,bob=sin(t*5)
+ const path=WING_MAP[q.road-1]
+ for(let n=0;n<path.length;n++){
+  const [mark,y,kind]=path[n],x=(mark-q.t)*WING_SPEED+xx
+  if(x< -range-70||x>range+76)continue
+  const prev=path[n-1]||[0,0],length=(mark-prev[0])*WING_SPEED
+  if(q.t<mark)for(let j=1;j<10;j++){
+   const p=j/10,tx=x-length*(1-p),dy=mid+prev[1]+(y-prev[1])*easeHit(p)
+   if(tx>xx+24)E(tx,dy,3.4,3.4,j%3?'#fff6d3':'#aaffd4','#105074',1.2)
+  }
+  wingGate(d,q,n,x,y+mid,t,quiet)
+ }
+ const last=xx+(WING_SPAN-q.t)*WING_SPEED
+ if(last<range+200)G(last+117,1,0,1,1,()=>{
+  E(0,0,97,16,'#0e3047ab',null)
+  G(0,0,0,-1.17,1.17,()=>{
+   shelterCrab(d,{t,brace:1,walk:t*8,worry:.62})
+   wingShape(d,1,57,-104,.68,.18,t)
+  })
+ })
+ // A reflected wake and the tall mouth of the channel delimit the flying area.
+ rectInk(d,-range,4,range*2,1270,lin(0,2,0,115,'#157985','#0d465b','#0d263b','#092036'))
+ for(let i=0;i<23;i++){
+  const x=(((137*i+5555-q.t*(171+i%4*32))%1537)+1537)%1537/1537*2*range-range
+  const y=(i*19)%88+6
+  G(x,y,0,.8+i%3*.38,1,()=>L('M0 0Q14 -3 38 -1',i%3?'#72d5c58e':'#fdcf89aa',2.3))
+ }
+ L('M-'+range+' 4L'+range+' 4','#8ce4db',3)
+ E(xx,5,54,6,'#082d45b0',null)
+ if(q.auto)G(xx-86,yy+29,0,.57,.57,()=>creatureArt(d,'mote',{t}))
+ if(q.started){
+  for(let i=0;i<7;i++){
+   const v=quiet?i/7:((q.t*2.53+i*.149)%1)
+   fade(1-v,()=>E(xx-24-113*v,yy+7+24*v*cos(i*2.1+q.t)+v*q.v*.088,5-v*4,5-v*4,i%2?'#ffc547':'#fff9cf',null))
+  }
+ }
+ if(q.shield){
+  E(xx,yy,72,66,'#68fbee3a','#aaffea',3.6)
+  wingShape(d,0,xx,yy-55,.98,clamp((.91-q.shield)*16+.32),t,-.11)
+ }
+ G(xx+(quiet?0:-sin(PI*q.bump/.44)*15),yy+2*bob,clamp(q.v/600,-.25,.25),.835,.835,()=>{
+  kilnBee(q.bump>.395&&!quiet?porcelain(d):d,{t,heat:q.shield?.8:.64,joy:!!q.spoke,dash:q.started?.42+abs(q.v)*.003:0})
+ })
+ if(q.cd)G(xx,yy+43,0,1,1,()=>{
+  L('M-27 0L27 0','#192b44',7)
+  L('M-27 0L'+(-27+54*(1-q.cd/1.34))+' 0',q.shield?'#72ffe7':'#ffdb79',4)
+ })
+ if(q.bump||q.spark)G(xx+15,yy,0,.715,.715,()=>shardRain(d,1-max(q.bump/.44,q.spark/.48),!!q.spark,!!q.spark))
+ if(q.spoke)fade(q.spoke/.69,()=>wingShape(d,2,xx+43,yy-46-72*(.69-q.spoke),.92,1,t,-.35))
+ const s=wingNext(q)
+ if(s?.kind===2&&s.after<.86&&!q.shield)for(let i of [1,-1])G(xx,yy,0,i,1,()=>{
+  P('M49 0L63 -10 59 0 63 10Z','#ffdf62','#813733',1.9)
+ })
+}
+function wingBench(d,t,range,rain){
+ const {E,P,L,lin,G,fade}=d
+ const dark='#133244'
+ for(let i=-ceil(range/97);i<=ceil(range/97);i++){
+  G(i*97,0,0,1,1,()=>{
+   P('M-53 -25L46 -25 53 12 -52 12Z',lin(0,-28,0,13,'#a17f60','#c79766','#775145'),dark,2)
+   L('M-46 -23L44 -23M-50 9L47 9','#ffe29a',2)
+   L('M-24 -15L-2 -15 M-12 0Q22 -6 43 0M5 -11L22 -11','#976458',2)
+   E(-39,-3,4,3,'#bc8970','#6b4940',1.2)
+   P('M-49 12L49 12 48 48 -45 49Z','#215067',dark,2)
+   P('M-43 23L32 23 26 41 -34 41Z','#1b3c51','#4c979b',1.9)
+   L('M-49 16L49 16','#ffb855',3.4)
+   E(44,27,7.5,7.5,'#f3a34d',dark,2)
+   E(44,27,3.8,3.8,'#664343','#ffe7a4',1.7)
+   if(rain&&i%2===0){
+    E(11,0,24,5,'#c8fff88e',null)
+    L('M-3 -1L13 -1','#e6ffef',1.4)
+   }
+  })
+ }
+ for(let i=0;i<13;i++){
+  const n=(i*157)%643-336
+  fade(.4+.3*sin(t*2+i),()=>E(n,75+12*sin(i*1.7+t),16+i%5,1.5,'#96faf3',null))
+ }
+}
+function wingDrama(d,g,a,range,quiet){
+ const {G,E,P,L,fade,lin,rad}=d,t=a.t,s=a.age,r=a.r,p=r.page
+ const sc=quiet?1:easeHit(s/.86),breath=3*sin(t*4)
+ const gift=(id,x,y,k=1,op=1,rot=0)=>wingShape(d,id,x,y,k,op,t,rot)
+ const person=(id,x,k,dir,o={})=>{
+  E(x,3,36*k,7*k,'#1b1d335c',null)
+  G(x,3,0,k*dir,k,()=>{
+   if(id==='bio')postKid(d,{t,letter:false,...o})
+   else peopleArt(d,id,{t,offDuty:true,style:forestStyle(g),...o})
+  })
+ }
+ const fly=(x,y,z,dir=1,joy=true)=>{
+  E(x,y,64*z,64*z,rad(x,y,64*z,'#ffe56b91','#fff68c00'),null)
+  G(x,y+breath,0,z*dir,z,()=>kilnBee(d,{t,joy,dash:.31,heat:.89}))
+ }
+ const town=(x,y,z,home,o={})=>{
+  E(x,y+1,68*z,9*z,'#1025346d',null)
+  G(x,y,0,-z,z,()=>{
+   if(home===2){
+    P('M-62 -46Q-21 -119 23 -64L67 -47 34 -9 -41 -3Z','#7d3746','#312441',2)
+    L('M-53 -52Q-30 -118 37 -65','#5a293a',9)
+    L('M-53 -52Q-30 -118 37 -65','#ca8949',4)
+    P('M-65 -71L-12 -93 48 -74 48 -49 -60 -41Z','#d47546','#432134',2.2)
+    P('M-43 -71L-13 -85 18 -77 16 -63 -43 -57Z','#edcca2','#664340',1.7)
+    L('M-31 -74L-9 -68 7 -77','#9f6c4c',2)
+   }
+   shelterCrab(d,{t,joy:home?.86:0,repair:home?1:0,...o})
+   if(o.carry){
+    const u=o.brace||0
+    gift(1,65-8*u,-66-38*u,.67,.16)
+   }
+   if(home===1||home===3)gift(0,home===3?19:-12,home===3?-114:-91,home===3?1.54:.99,quiet?1:.39+.61*sc,.055*sin(t*2))
+  })
+ }
+ const wall=p==='wall'||p==='ledge'
+ wingBench(d,t,range,wall||p==='choose')
+ if(a.preview||a.leaf){
+  const choice=a.leaf||a.offer.r.home
+  if(a.preview||a.book.read&(1<<(choice-1))){
+   town(105,4,1.51,choice,{joy:1})
+   person('bio',-177,1.29,1,{wave:true,mood:'smile'})
+   gift(3,-70,-126+breath,1.29,1,-.113)
+   fly(-139,-222,.83)
+   leafHeart(d,12,-207,.84)
+  }else{
+   gift(0,0,-181,1.7,1)
+   G(0,-98,.06,1.45,1.45,()=>kilnPaper(d,{kind:0,t}))
+  }
+  return
+ }
+ if(p==='parcel'){
+  person('on',-189,1.29,1)
+  person('bio',-75,1.46,1,{mood:'shout',wave:true})
+  G(91,-23,.02,1,1,()=>{
+   P('M-94 -26L101 -26 79 29 -78 29Z','#965742','#482b3b',2.6)
+   for(let i=0;i<5;i++)gift(1,-72+i*36,-24-(i%2)*7,.72,.47+.26*sin(t*3+i),-.16+i*.074)
+   P('M-105 -21L-8 -7 112 -24 98 -7 42 16 -26 20 -94 4Z',lin(0,-19,0,22,'#e88c42','#a34238'),'#49293c',2.8)
+   L('M-97 -16Q1 7 108 -20','#fff0ac',2.5)
+   for(let i=0;i<9;i++)G(-77+i*19,-1+10*cos((i-4)*.38),.45,1,1,()=>L('M-4 1L2 1','#ffbf5b',2.4))
+  })
+  const y=-134+21*(1-sc)+breath
+  fly(96,y,1.29)
+  gift(0,96,y-79,1.29,.23+.77*sc,-.095)
+  for(let j=0;j<3;j++)G(182+8*j,y-12+j*20,.31*j,1,1,()=>L('M0 -12L14 -23','#ffbf4a',4))
+  return
+ }
+ if(wall||p==='choose'){
+  // The crack and the moon-shaped fracture line up when the watcher braces.
+  const cx=p==='ledge'?129-37*sc:96
+  G(cx+33,-8,0,1,1,()=>{
+   P('M-98 0L-106 -150 -84 -193 -76 -255 73 -255 61 -211 100 -178 95 0Z',
+   lin(-77,-150,81,-175,'#114054','#50838a','#27546b','#133144'),'#143149',3)
+   P('M-97 -196L-96 -215 83 -215 94 -197Z','#c8874f','#2b354b',3)
+   L('M-95 -213L82 -213','#ffe188',2)
+   E(-9,-103,77,77,'#833e3a','#17263e',4)
+   E(-9,-103,67,67,'#10354a','#f1a75b',5)
+   for(let i=0;i<10;i++){
+    const a=i*TAU/10
+    E(-9+cos(a)*72,-103+sin(a)*72,4,4,'#ffd27f','#743741',1.4)
+   }
+   L('M30 -172L1 -133 22 -116 -13 -78 1 -51','#6be5ff',9)
+   L('M30 -172L1 -133 22 -116 -13 -78 1 -51','#e8ffff',3)
+   for(let j=0;j<14;j++){
+    const v=quiet?.51:(t*1.42+j*.25)%1
+    E(-33+28*cos(j*177)*(1+v)-76*v,-110+v*v*77+37*cos(j*7),3.8,6.5,'#adfff2',null)
+   }
+  })
+  if(p==='ledge')fly(-122,-132,1.39,1,false)
+  else person(p==='wall'?'bio':'isol',-166,p==='wall'?1.61:1.41,1,{mood:'cry'})
+  if(p==='choose'){
+   for(let i=0;i<3;i++){
+    const x=-103+i*48,dy=-208-(i%2)*16
+    if(r.ribs&(1<<i))gift(2,x,dy,.93,1,.23*(i-1))
+    else E(x,dy,19,19,'#123b5491','#e2e39c',2)
+   }
+   gift(1,-106,-73,.91,.42)
+  }
+  const lift=p==='ledge'?.68+.26*sc:p==='wall'?.93:1-sc*.52
+  town(cx,2,1.58,0,{brace:lift,worry:.7,carry:p!=='choose',walk:p==='ledge'&&sc<1?t*6:null})
+  return
+ }
+ const home=r.home
+ const stand=x=>G(x,0,0,1,1,()=>{
+  E(0,3,61,8,'#10293a65',null)
+  for(let v of [-1,1])G(36*v,0,0,v,1,()=>{
+   P('M-4 -20L9 -20 13 3 -3 3Z','#905342','#401e32',2)
+   L('M7 -12L8 0','#db9862',2)
+  })
+  P('M-58 -22L54 -22 57 -12 49 -6 -53 -6Z','#8e443c','#582a38',1.8)
+  E(0,-23,58,10.5,'#a26345','#3c2333',2)
+  E(0,-22,52,7.7,'#e49b59','#ffec9e',1.5)
+  L('M-44 -10L39 -10','#ebb36e',1.8)
+ })
+ if(p==='tea'){
+  town(128,4,1.34,home)
+  person('on',-181,1.43,1)
+  stand(-76);gift(1,18,-28,.91,.64)
+  gift(4,-77,-54,1.12,.94)
+  fly(-64,-160,1.06)
+  return
+ }
+ if(p==='seal'){
+  if(r.cup===1)town(125,2,1.58,home,{brace:.46,joy:1})
+  else person('bio',119,1.65,-1,{mood:'smile',wave:true})
+  stand(-12);gift(1,-134,-39,1.29,sc)
+  fly(-110,-141,1.19)
+  gift(4,-12,-55,1.14,1,0)
+  leafHeart(d,22,-182+breath,.98)
+  return
+ }
+ town(127,2,1.24,home)
+ person('bio',-167,1.52,1,{wave:true,mood:'smile'})
+ gift(3,-29,-125,1.35,sc,-.072)
+ fly(-63,-233,.87)
+ gift(1,15,-23,.72,1)
+ for(let i=0;i<3;i++)starInk(d,-78+42*i,-200-9*(i%2),.76+.17*sin(t*4+i),i<r.medal?'#ffcf4f':'#92a5ac')
+}
+
+;
+function playWing(a,t,step){
+ const light=a.mode==='eaves',i=step%6,j=floor(step/6)
+ const hz=n=>146.83238*Math.pow(2,n/12)
+ const root=[2,5,7,0,-2,2,5,0][j],ring=[[21,24,26],[29,24,21],[19,21,24],[21,19,16],[14,17,21],[19,17,14],[16,19,21],[17,16,14]][j]
+ if(!i){
+  const base=hz(root-7)
+  a.voice(t,base,base*.999,light?2.13:1.09,.089,'triangle',.124,-.23,true)
+  if(light)a.voice(t,hz(root+5),hz(root+5)*1.002,2.36,.044,'sine',.28,.32,true)
+ }
+ if(i===0||i===1||i===4){
+  const n=ring[i===4?2:i]
+  if(i!==1||!light||j%2===0)a.bell(t,hz(n),light?.044:.036,i===0?-.21:.26,true)
+  if(i===4&&light)a.voice(t+.11,hz(n-12),hz(n-12),.56,.042,'sine',.011,-.23,true)
+ }
+ if(i===2||i===5){
+  const f=hz(root+(i===2?12:7))
+  a.voice(t,f*1.006,f,.39,.049,'triangle',.012,-.12,true)
+ }
+ if(!light&&i%3===0)a.voice(t,148,57,.138,.11,'sine',.002,.02,true)
+ if(!light&&i%2===0)a.voice(t,2166,1030,.11,.049,'noise',.004,.21,true)
 }
 
 ;
@@ -14664,7 +16495,7 @@ function boot(){
   immediate={id,at:e.timeStamp,pointer:e.pointerId}
   select(id);return true
  })
- ui.addEventListener('click',e=>{let b=e.target.closest('button');if(b&&!b.disabled){if(immediate&&e.detail>0&&e.timeStamp-immediate.at<1000&&(e.pointerId===immediate.pointer||immediate.id===b.dataset.id)){immediate=null;return}if(activeKiln(g)&&e.detail>0&&/^kiln:(left|right|hit|link|bond|switch)$/.test(b.dataset.id))return;if(rideRoad(g)&&e.detail>0&&RIDE_KEYS.includes(b.dataset.id?.slice(5)))return;focus=false;select(b.dataset.id)}})
+ ui.addEventListener('click',e=>{let b=e.target.closest('button');if(b&&!b.disabled){if(immediate&&e.detail>0&&e.timeStamp-immediate.at<1000&&(e.pointerId===immediate.pointer||immediate.id===b.dataset.id)){immediate=null;return}if(activeKiln(g)&&e.detail>0&&/^kiln:(left|right|hit|link|bond|switch|lift|dive|open|guideWind)$/.test(b.dataset.id))return;if(rideRoad(g)&&e.detail>0&&RIDE_KEYS.includes(b.dataset.id?.slice(5)))return;focus=false;select(b.dataset.id)}})
  function regain(){
   inFocus=!document.hidden&&(!document.hasFocus||document.hasFocus())
   resync=true;last=0;nextDraw=-1
@@ -14799,6 +16630,7 @@ function boot(){
   requestAnimationFrame(loop)
  }
  if(/(?:[?&])play=impact(?:&|$)/.test(window.location?.search||''))enterStrike(g)
+ else if(/(?:[?&])play=wing(?:&|$)/.test(window.location?.search||''))wingStart(g,true)
  else if(/(?:[?&])play=rain(?:&|$)/.test(window.location?.search||''))rainEnter(g,true)
  else if(/(?:[?&])play=forest(?:&|$)/.test(window.location?.search||''))forestEnter(g,true)
  renderUi();requestAnimationFrame(loop)
